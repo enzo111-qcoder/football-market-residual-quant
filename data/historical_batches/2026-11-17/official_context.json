@@ -1,0 +1,71 @@
+{
+  "scope": "Beijing 2026-11-17 00:00–06:00",
+  "official_schedule_url": "https://www.uefa.com/uefanationsleague/news/02a2-1fea18abbcbc-456e846509e7-1000--2026-27-uefa-nations-league-all-the-league-phase-fixtures-a/",
+  "time_conversion": "CET UTC+1 plus 7 hours equals Beijing UTC+8",
+  "matches": [
+    {
+      "home": "Estonia",
+      "away": "Bulgaria",
+      "home_zh": "爱沙尼亚",
+      "away_zh": "保加利亚",
+      "kickoff_utc": "2026-11-16T17:00:00Z",
+      "kickoff_beijing": "2026-11-17T01:00:00+08:00"
+    },
+    {
+      "home": "Iceland",
+      "away": "Luxembourg",
+      "home_zh": "冰岛",
+      "away_zh": "卢森堡",
+      "kickoff_utc": "2026-11-16T17:00:00Z",
+      "kickoff_beijing": "2026-11-17T01:00:00+08:00"
+    },
+    {
+      "home": "Lithuania",
+      "away": "Liechtenstein",
+      "home_zh": "立陶宛",
+      "away_zh": "列支敦士登",
+      "kickoff_utc": "2026-11-16T17:00:00Z",
+      "kickoff_beijing": "2026-11-17T01:00:00+08:00"
+    },
+    {
+      "home": "Germany",
+      "away": "Netherlands",
+      "home_zh": "德国",
+      "away_zh": "荷兰",
+      "kickoff_utc": "2026-11-16T19:45:00Z",
+      "kickoff_beijing": "2026-11-17T03:45:00+08:00"
+    },
+    {
+      "home": "Greece",
+      "away": "Serbia",
+      "home_zh": "希腊",
+      "away_zh": "塞尔维亚",
+      "kickoff_utc": "2026-11-16T19:45:00Z",
+      "kickoff_beijing": "2026-11-17T03:45:00+08:00"
+    },
+    {
+      "home": "North Macedonia",
+      "away": "Slovenia",
+      "home_zh": "北马其顿",
+      "away_zh": "斯洛文尼亚",
+      "kickoff_utc": "2026-11-16T19:45:00Z",
+      "kickoff_beijing": "2026-11-17T03:45:00+08:00"
+    },
+    {
+      "home": "Switzerland",
+      "away": "Scotland",
+      "home_zh": "瑞士",
+      "away_zh": "苏格兰",
+      "kickoff_utc": "2026-11-16T19:45:00Z",
+      "kickoff_beijing": "2026-11-17T03:45:00+08:00"
+    },
+    {
+      "home": "Gibraltar",
+      "away": "Malta",
+      "home_zh": "直布罗陀",
+      "away_zh": "马耳他",
+      "kickoff_utc": "2026-11-16T19:45:00Z",
+      "kickoff_beijing": "2026-11-17T03:45:00+08:00"
+    }
+  ]
+}

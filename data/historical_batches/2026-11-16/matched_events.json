@@ -1,0 +1,48 @@
+{
+  "events" : [
+    {
+      "away_team" : "Albania",
+      "commence_time" : "2026-11-15T17:00:00Z",
+      "event_id" : "083c61d3c0c86e7d75ee8ac8f6f66461",
+      "home_team" : "Belarus",
+      "index" : 1
+    },
+    {
+      "away_team" : "San Marino",
+      "commence_time" : "2026-11-15T17:00:00Z",
+      "event_id" : "b37cfed1f792e0804c4f1e6a1c951f65",
+      "home_team" : "Finland",
+      "index" : 2
+    },
+    {
+      "away_team" : "Italy",
+      "commence_time" : "2026-11-15T19:45:00Z",
+      "event_id" : "9cb05a2b01f14b556d7c79f7d060f2b9",
+      "home_team" : "Belgium",
+      "index" : 3
+    },
+    {
+      "away_team" : "Turkey",
+      "commence_time" : "2026-11-15T19:45:00Z",
+      "event_id" : "c31db8a4f0558632e2b6422676a32efc",
+      "home_team" : "France",
+      "index" : 4
+    },
+    {
+      "away_team" : "Czech Republic",
+      "commence_time" : "2026-11-15T19:45:00Z",
+      "event_id" : "cc7a8f5fed10407a56df29e87f73d7e3",
+      "home_team" : "Croatia",
+      "index" : 5
+    },
+    {
+      "away_team" : "England",
+      "commence_time" : "2026-11-15T19:45:00Z",
+      "event_id" : "bef3dd0d3dad6760e4e531bc9565fb8c",
+      "home_team" : "Spain",
+      "index" : 6
+    }
+  ],
+  "matched_count" : 6,
+  "matching" : "exact alias plus UTC kickoff"
+}

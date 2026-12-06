@@ -1,0 +1,62 @@
+{
+  "events" : [
+    {
+      "away_team" : "Bulgaria",
+      "commence_time" : "2026-11-16T17:00:00Z",
+      "event_id" : "916289ed44f8362ac93035147b7c7fce",
+      "home_team" : "Estonia",
+      "index" : 1
+    },
+    {
+      "away_team" : "Luxembourg",
+      "commence_time" : "2026-11-16T17:00:00Z",
+      "event_id" : "ac7d106a75439c4ad8a33b2668bd68df",
+      "home_team" : "Iceland",
+      "index" : 2
+    },
+    {
+      "away_team" : "Liechtenstein",
+      "commence_time" : "2026-11-16T17:00:00Z",
+      "event_id" : "13eb6e805b513e9d1fbad120c68cd1a0",
+      "home_team" : "Lithuania",
+      "index" : 3
+    },
+    {
+      "away_team" : "Netherlands",
+      "commence_time" : "2026-11-16T19:45:00Z",
+      "event_id" : "55a62e5cc433daeb03502b34db05647e",
+      "home_team" : "Germany",
+      "index" : 4
+    },
+    {
+      "away_team" : "Serbia",
+      "commence_time" : "2026-11-16T19:45:00Z",
+      "event_id" : "f0a77086c85d161afcfc2f275e9e29fa",
+      "home_team" : "Greece",
+      "index" : 5
+    },
+    {
+      "away_team" : "Slovenia",
+      "commence_time" : "2026-11-16T19:45:00Z",
+      "event_id" : "629f5b2cbc2b6986661cb280d37b0ecb",
+      "home_team" : "North Macedonia",
+      "index" : 6
+    },
+    {
+      "away_team" : "Scotland",
+      "commence_time" : "2026-11-16T19:45:00Z",
+      "event_id" : "2b656115b7829be9f778b0c011f7d722",
+      "home_team" : "Switzerland",
+      "index" : 7
+    },
+    {
+      "away_team" : "Malta",
+      "commence_time" : "2026-11-16T19:45:00Z",
+      "event_id" : "f0a93cd3f73adad3a27da716b533a3e3",
+      "home_team" : "Gibraltar",
+      "index" : 8
+    }
+  ],
+  "matched_count" : 8,
+  "matching" : "exact alias plus UTC kickoff"
+}

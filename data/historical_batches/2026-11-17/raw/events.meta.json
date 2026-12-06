@@ -1,0 +1,20 @@
+{
+  "authentication" : "private x-api-key header",
+  "capture_started_utc" : "2026-11-16T13:52:44.657Z",
+  "credentials_persisted" : false,
+  "estimated_max_credits" : 0,
+  "http_status" : 200,
+  "received_at_utc" : "2026-11-16T13:52:46.239Z",
+  "redirects_allowed" : false,
+  "request_index" : 1,
+  "request_url_without_credentials" : "https:\/\/api.the-odds-api.com\/v4\/sports\/soccer_uefa_nations_league\/events?commenceTimeFrom=2026-11-16T16:00:00Z&commenceTimeTo=2026-11-16T22:00:00Z&dateFormat=iso",
+  "response_bytes" : 1646,
+  "response_metadata" : {
+    "date" : "Mon, 16 Nov 2026 13:52:46 GMT",
+    "x-requests-last" : "0",
+    "x-requests-remaining" : "285",
+    "x-requests-used" : "215"
+  },
+  "response_sha256" : "423cf9a5867cf5d179c0f83dd628bddfb8b0d48f5eb01ba9decbecf348037832",
+  "success" : true
+}

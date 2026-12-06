@@ -1,0 +1,51 @@
+{
+  "recorded_at_utc": "2026-11-15T13:29:01.008852+00:00",
+  "used_for_probability_adjustment": false,
+  "notes": [
+    {
+      "match": "白俄罗斯—阿尔巴尼亚",
+      "fact": "名义主队白俄罗斯在布达佩斯Illovszky Rudolf Stadion比赛。阿尔巴尼亚不败即小组第一直接升级；白俄罗斯须胜。",
+      "sources": [
+        "https://www.uefa.com/uefanationsleague/match/2047905--belarus-vs-albania/matchinfo/",
+        "https://www.uefa.com/uefanationsleague/news/02ab-2209792f2fda-6a523d4500bb-1000--nations-league-latest-on-quarter-final-qualification-prom/"
+      ]
+    },
+    {
+      "match": "芬兰—圣马力诺",
+      "fact": "芬兰、圣马力诺已分别锁定小组第三和第四。芬兰足协确认Kairinen、Suhonen伤缺，Miettinen、Ståhl缺阵，Marhiev、Tenho停赛，Hyryläinen转U21；Eremenko、Hoskonen补招。",
+      "sources": [
+        "https://www.sttinfo.fi/tiedote/72503483/roman-eremenko-tekee-paluun-huuhkajiin?publisherId=69819199"
+      ]
+    },
+    {
+      "match": "比利时—意大利",
+      "fact": "比利时须胜才能晋级八强；意大利不败即可晋级。",
+      "sources": [
+        "https://www.uefa.com/uefanationsleague/news/02ab-2209792f2fda-6a523d4500bb-1000--nations-league-latest-on-quarter-final-qualification-prom/"
+      ]
+    },
+    {
+      "match": "法国—土耳其",
+      "fact": "法国不败即可晋级八强；土耳其已锁定小组第四。FFF确认Upamecano因个人原因离队。",
+      "sources": [
+        "https://www.uefa.com/uefanationsleague/news/02ab-2209792f2fda-6a523d4500bb-1000--nations-league-latest-on-quarter-final-qualification-prom/",
+        "https://www.fff.fr/article/17770-les-bleus-a-bordeaux-sans-upamecano.html"
+      ]
+    },
+    {
+      "match": "克罗地亚—捷克",
+      "fact": "克罗地亚不败确保小组第三；捷克不胜则第四。",
+      "sources": [
+        "https://www.uefa.com/uefanationsleague/news/02ab-2209792f2fda-6a523d4500bb-1000--nations-league-latest-on-quarter-final-qualification-prom/"
+      ]
+    },
+    {
+      "match": "西班牙—英格兰",
+      "fact": "双方均已晋级八强；西班牙不败确保小组第一。",
+      "sources": [
+        "https://www.uefa.com/uefanationsleague/news/02ab-2209792f2fda-6a523d4500bb-1000--nations-league-latest-on-quarter-final-qualification-prom/"
+      ]
+    }
+  ],
+  "limits": "赛前资讯只做事实记录，不加入未经验证的概率修正。未取得完整正式首发。"
+}

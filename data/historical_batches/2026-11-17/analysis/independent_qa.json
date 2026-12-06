@@ -1,0 +1,833 @@
+{
+  "status": "PASS",
+  "created_at_utc": "2026-11-16T13:55:37.970058+00:00",
+  "forecast_count_verified": 7,
+  "models_verified": 14,
+  "expected_failed_inputs_verified": 1,
+  "check_count": 33736,
+  "maximum_numeric_absolute_difference": 3.3306690738754696e-14,
+  "maximum_probability_absolute_difference": 4.440892098500626e-16,
+  "maximum_residual_difference_pp": 3.3306690738754696e-14,
+  "maximum_probability_mass_error": 2.220446049250313e-16,
+  "maximum_conditional_mass_error": 1.5543122344752192e-15,
+  "maximum_true_tail_mass": 5.062575727505862e-60,
+  "retained_constraint_age_seconds_range": [
+    1.138,
+    59.579
+  ],
+  "prediction_created_at_utc": "2026-11-16T13:53:04.150884+00:00",
+  "prediction_locked_at_utc": "2026-11-16T13:53:24.470842+00:00",
+  "derived_forecasts_verified": true,
+  "source_sha256": {
+    "football_live_20261116/snapshot_20261116_evening/analysis/today_predictions.json": "a58f94ad96bca83d7204f7479ec6c00e365b151e4b8f5e5f7d3aac15a98fa1d1",
+    "football_live_20261116/snapshot_20261116_evening/analysis/prediction_lock.json": "6371e2220120cf739e5b3f0e251c7c287655e8c284489e426bbcd7b1e38eedc0",
+    "football_live_20261116/snapshot_20261116_evening/official_context.json": "5f9732282104066e1c09c491eee93ead73e499aa5742647de011061746979cdb",
+    "football_live_20261116/snapshot_20261116_evening/analysis/derived_forecasts.json": "1ec05778df8d51bd138495123407d3919879aa45d1cfd09e1d445aa663fd1a7d",
+    "football_live_20261116/snapshot_20261116_evening/analysis/frozen_model.py": "eca100734e5354d87af716f22bbd1973abf14bde6bcdf56d5fb89fd58a025763",
+    "football_live_20261116/scripts/analyze_frozen.py": "98409ea74c4e48a41f61097798349117178b44105f20d9c2f2841f2684f807e2",
+    "football_live_20261116/snapshot_20261116_evening/raw/quotes_01.json": "f516e7341ba8a7ef650c7d70b4ba00a80a34e77c76a7dd6d7ceb33dd512d5d52",
+    "football_live_20261116/snapshot_20261116_evening/raw/quotes_01.meta.json": "4ede1e672095436695eedc2706e8e3a0f2b9318b6b4db2466f7d3f4d07be9072",
+    "football_live_20261116/snapshot_20261116_evening/raw/quotes_02.json": "a2697af8b2ff75113d15ed381aa82d61f2ea56561701f8311c12e0cf67dd7e4d",
+    "football_live_20261116/snapshot_20261116_evening/raw/quotes_02.meta.json": "afa02ecde8e8849380d96758119cddef788e6e95c16ccbe6bff0018a9747ee4a",
+    "football_live_20261116/snapshot_20261116_evening/raw/quotes_03.json": "94760646e24a4b35a3eb714537b451075f8464ec9a2c3d896aa5852119c0ee19",
+    "football_live_20261116/snapshot_20261116_evening/raw/quotes_03.meta.json": "850704a77dea5ddccaffa1d7fb152c636190b9f30617b39c353963e9a359b4b6",
+    "football_live_20261116/snapshot_20261116_evening/raw/quotes_04.json": "bab224507792d5903abb404a5a0ca23d03e9d09897b541f23dd0d8418ba8d880",
+    "football_live_20261116/snapshot_20261116_evening/raw/quotes_04.meta.json": "4db2e28ab258bb342bbe15a345823c99a2a5b917842b1bcc6802b7761257ad12",
+    "football_live_20261116/snapshot_20261116_evening/raw/quotes_05.json": "4e28183767eee8fcde86011b700281da28fbae49190c5d20ee85c271b2b0aaf7",
+    "football_live_20261116/snapshot_20261116_evening/raw/quotes_05.meta.json": "4b377e655d11c8f8a05f2e8990817a86bfbecb5c526fb78f0d6a86494f845cc5",
+    "football_live_20261116/snapshot_20261116_evening/raw/quotes_06.json": "beb5dde3d4d0b9e72fb46ee63ee0898bb657e951715bec4786e872e72849b023",
+    "football_live_20261116/snapshot_20261116_evening/raw/quotes_06.meta.json": "913f7232386ea35e11248e4df6785d3ac46680e0812000301340efedfe46a04b",
+    "football_live_20261116/snapshot_20261116_evening/raw/quotes_07.json": "4bfb8cd7c25bd5ed76c5070ea2c69dabaf3f9a8a296aefa98ced937777370656",
+    "football_live_20261116/snapshot_20261116_evening/raw/quotes_07.meta.json": "3239288e67a91c6734a8dd61f5775b5d03b451ba1fa27b169748e1c98e507d76",
+    "football_live_20261116/snapshot_20261116_evening/raw/quotes_08.json": "14e9561e8f9be7766fc1b0934a5fc643ce71134a2bf5298b8e5d9ecf01678730",
+    "football_live_20261116/snapshot_20261116_evening/raw/quotes_08.meta.json": "405816be19f1a5079c672e06fd243a6a1619b7ed6efd21f0f3514f2f126a6827"
+  },
+  "sources_unchanged": true,
+  "audit_script_sha256": "0e3f48f47e3790ff17aa4aca067af88fdbb4b32edbe02f49912afc272313fee1",
+  "methods": {
+    "PMF": "Independent scipy total distribution and binomial conditional probabilities with analytic per-total draw-tilt normalization; T<=80, all 3321 score cells; no production module imported.",
+    "markets": "Raw Pinnacle completeness, leg pairing, duplicate line, timestamp and proportional devig checks; integer-quarter settlement and newest-per-point extraction.",
+    "selection": "Independent full-PMF ranking compared with frozen Top5/Top3 and derived global Top2; no scenario replacement.",
+    "tail": "Independent scipy survival function and original omitted-tail bound.",
+    "scope": "This validates calculation and provenance, not match accuracy or historical calibration."
+  },
+  "refit_performed": false,
+  "network_or_credentials_used": false,
+  "production_model_changed": false,
+  "warnings": [],
+  "errors": [],
+  "matches": [
+    {
+      "match_zh": "爱沙尼亚—保加利亚",
+      "event_id": "916289ed44f8362ac93035147b7c7fce",
+      "status": "PASS",
+      "models": {
+        "nb_draw_tilt": {
+          "status": "PASS",
+          "parameters": {
+            "mu": 2.2769700316518335,
+            "s": 0.6277714881298049,
+            "inverse_shape_phi": 0.03149411449199747,
+            "within_total_draw_delta": 0.13185198239651189
+          },
+          "probability_sum": 1.0,
+          "omitted_tail_mass": 2.7095594580458334e-69,
+          "maximum_conditional_mass_error": 1.2212453270876722e-15,
+          "optimizer_success": true,
+          "boundary_flags": [],
+          "all_start_objective_spread": 1.463672932855431e-18,
+          "largest_absolute_residual": {
+            "group": "OU",
+            "label": "OU:2.5",
+            "difference_pp": 0.5662750626034996
+          },
+          "top5": [
+            {
+              "home": 1,
+              "away": 0,
+              "probability": 0.1479290511034514
+            },
+            {
+              "home": 1,
+              "away": 1,
+              "probability": 0.12917207516686602
+            },
+            {
+              "home": 0,
+              "away": 0,
+              "probability": 0.11091041253056656
+            },
+            {
+              "home": 2,
+              "away": 0,
+              "probability": 0.0954702376715086
+            },
+            {
+              "home": 0,
+              "away": 1,
+              "probability": 0.08771250621567293
+            }
+          ],
+          "top1_to_top2_probability_gap_pp": 1.8756975936585374,
+          "top3_to_top4_probability_gap_pp": 1.5440174859057978
+        },
+        "poisson": {
+          "status": "PASS",
+          "parameters": {
+            "mu": 2.261306584049109,
+            "s": 0.618331056305977,
+            "inverse_shape_phi": 0.0,
+            "within_total_draw_delta": 0.0
+          },
+          "probability_sum": 1.0000000000000002,
+          "omitted_tail_mass": 9.331899396846688e-94,
+          "maximum_conditional_mass_error": 1.4432899320127035e-15,
+          "optimizer_success": true,
+          "boundary_flags": [],
+          "all_start_objective_spread": 2.4665599424045226e-18,
+          "largest_absolute_residual": {
+            "group": "EU",
+            "label": "D",
+            "difference_pp": -1.5669794129187842
+          },
+          "top5": [
+            {
+              "home": 1,
+              "away": 0,
+              "probability": 0.14571609889713885
+            },
+            {
+              "home": 1,
+              "away": 1,
+              "probability": 0.1257632656486818
+            },
+            {
+              "home": 0,
+              "away": 0,
+              "probability": 0.1042142311086719
+            },
+            {
+              "home": 2,
+              "away": 0,
+              "probability": 0.10187275409468474
+            },
+            {
+              "home": 0,
+              "away": 1,
+              "probability": 0.08994422806051637
+            }
+          ],
+          "top1_to_top2_probability_gap_pp": 1.9952833248457091,
+          "top3_to_top4_probability_gap_pp": 0.23414770139871532
+        }
+      },
+      "nb_poisson_top3_same_set": true,
+      "nb_poisson_top3_same_order": true,
+      "prediction_and_lock_pre_kickoff": true
+    },
+    {
+      "match_zh": "冰岛—卢森堡",
+      "event_id": "ac7d106a75439c4ad8a33b2668bd68df",
+      "status": "PASS",
+      "models": {
+        "nb_draw_tilt": {
+          "status": "PASS",
+          "parameters": {
+            "mu": 2.9082729193865564,
+            "s": 0.8268491472033108,
+            "inverse_shape_phi": 0.018777126109934605,
+            "within_total_draw_delta": -0.17053677415134513
+          },
+          "probability_sum": 1.0,
+          "omitted_tail_mass": 1.8320170580473318e-68,
+          "maximum_conditional_mass_error": 9.992007221626409e-16,
+          "optimizer_success": true,
+          "boundary_flags": [],
+          "all_start_objective_spread": 2.6834003769016235e-18,
+          "largest_absolute_residual": {
+            "group": "OU",
+            "label": "OU:1.5",
+            "difference_pp": 0.9955634542710867
+          },
+          "top5": [
+            {
+              "home": 2,
+              "away": 0,
+              "probability": 0.1633697050408686
+            },
+            {
+              "home": 1,
+              "away": 0,
+              "probability": 0.13433949078843857
+            },
+            {
+              "home": 3,
+              "away": 0,
+              "probability": 0.12305021566732559
+            },
+            {
+              "home": 2,
+              "away": 1,
+              "probability": 0.07730400346307079
+            },
+            {
+              "home": 4,
+              "away": 0,
+              "probability": 0.07555246799429831
+            }
+          ],
+          "top1_to_top2_probability_gap_pp": 2.9030214252430047,
+          "top3_to_top4_probability_gap_pp": 4.57462122042548
+        },
+        "poisson": {
+          "status": "PASS",
+          "parameters": {
+            "mu": 2.8930743255030613,
+            "s": 0.8328721460043105,
+            "inverse_shape_phi": 0.0,
+            "within_total_draw_delta": 0.0
+          },
+          "probability_sum": 1.0,
+          "omitted_tail_mass": 2.3230592596048208e-85,
+          "maximum_conditional_mass_error": 1.1102230246251565e-15,
+          "optimizer_success": true,
+          "boundary_flags": [],
+          "all_start_objective_spread": 9.0801931945661e-19,
+          "largest_absolute_residual": {
+            "group": "OU",
+            "label": "OU:1.5",
+            "difference_pp": 1.5645103948850547
+          },
+          "top5": [
+            {
+              "home": 2,
+              "away": 0,
+              "probability": 0.16084206771506288
+            },
+            {
+              "home": 1,
+              "away": 0,
+              "probability": 0.1335032117837324
+            },
+            {
+              "home": 3,
+              "away": 0,
+              "probability": 0.12918625902306666
+            },
+            {
+              "home": 4,
+              "away": 0,
+              "probability": 0.07782054358101834
+            },
+            {
+              "home": 2,
+              "away": 1,
+              "probability": 0.07776927949807318
+            }
+          ],
+          "top1_to_top2_probability_gap_pp": 2.733885593133048,
+          "top3_to_top4_probability_gap_pp": 5.1365715442048305
+        }
+      },
+      "nb_poisson_top3_same_set": true,
+      "nb_poisson_top3_same_order": true,
+      "prediction_and_lock_pre_kickoff": true
+    },
+    {
+      "match_zh": "立陶宛—列支敦士登",
+      "status": "EXPECTED_INPUT_FAILURE",
+      "raw_file": "raw/quotes_03.json",
+      "input_issues": [
+        "missing required btts"
+      ],
+      "pinnacle_market_keys": [
+        "alternate_spreads",
+        "alternate_totals",
+        "h2h",
+        "spreads",
+        "totals"
+      ],
+      "no_forecast_fabricated": true
+    },
+    {
+      "match_zh": "德国—荷兰",
+      "event_id": "55a62e5cc433daeb03502b34db05647e",
+      "status": "PASS",
+      "models": {
+        "nb_draw_tilt": {
+          "status": "PASS",
+          "parameters": {
+            "mu": 3.5244417410611035,
+            "s": 0.5839269851986243,
+            "inverse_shape_phi": 0.02274027625050131,
+            "within_total_draw_delta": 0.05593211156027713
+          },
+          "probability_sum": 0.9999999999999998,
+          "omitted_tail_mass": 5.062575727505862e-60,
+          "maximum_conditional_mass_error": 1.2212453270876722e-15,
+          "optimizer_success": true,
+          "boundary_flags": [],
+          "all_start_objective_spread": 8.063753657860939e-19,
+          "largest_absolute_residual": {
+            "group": "EU",
+            "label": "H",
+            "difference_pp": 0.4062363304193073
+          },
+          "top5": [
+            {
+              "home": 1,
+              "away": 1,
+              "probability": 0.0917121478973945
+            },
+            {
+              "home": 2,
+              "away": 1,
+              "probability": 0.08878937426368146
+            },
+            {
+              "home": 2,
+              "away": 2,
+              "probability": 0.066726890413967
+            },
+            {
+              "home": 1,
+              "away": 0,
+              "probability": 0.06420464589537862
+            },
+            {
+              "home": 1,
+              "away": 2,
+              "probability": 0.06326623630804014
+            }
+          ],
+          "top1_to_top2_probability_gap_pp": 0.2922773633713058,
+          "top3_to_top4_probability_gap_pp": 0.2522244518588415
+        },
+        "poisson": {
+          "status": "PASS",
+          "parameters": {
+            "mu": 3.4969330287077853,
+            "s": 0.5813083698266464,
+            "inverse_shape_phi": 0.0,
+            "within_total_draw_delta": 0.0
+          },
+          "probability_sum": 1.0,
+          "omitted_tail_mass": 5.96592687506543e-79,
+          "maximum_conditional_mass_error": 1.2212453270876722e-15,
+          "optimizer_success": true,
+          "boundary_flags": [],
+          "all_start_objective_spread": 1.2197274440461925e-19,
+          "largest_absolute_residual": {
+            "group": "OU",
+            "label": "OU:4.5",
+            "difference_pp": -1.0524969602649592
+          },
+          "top5": [
+            {
+              "home": 2,
+              "away": 1,
+              "probability": 0.09163062796090722
+            },
+            {
+              "home": 1,
+              "away": 1,
+              "probability": 0.09015229093675237
+            },
+            {
+              "home": 2,
+              "away": 2,
+              "probability": 0.06707987759929586
+            },
+            {
+              "home": 1,
+              "away": 2,
+              "probability": 0.0659976339342942
+            },
+            {
+              "home": 2,
+              "away": 0,
+              "probability": 0.06258338775351557
+            }
+          ],
+          "top1_to_top2_probability_gap_pp": 0.14783370241548133,
+          "top3_to_top4_probability_gap_pp": 0.10822436650016476
+        }
+      },
+      "nb_poisson_top3_same_set": true,
+      "nb_poisson_top3_same_order": false,
+      "prediction_and_lock_pre_kickoff": true
+    },
+    {
+      "match_zh": "希腊—塞尔维亚",
+      "event_id": "f0a77086c85d161afcfc2f275e9e29fa",
+      "status": "PASS",
+      "models": {
+        "nb_draw_tilt": {
+          "status": "PASS",
+          "parameters": {
+            "mu": 3.058260282384141,
+            "s": 0.7195789512384994,
+            "inverse_shape_phi": 0.02697636861187291,
+            "within_total_draw_delta": 0.09869614589653312
+          },
+          "probability_sum": 1.0,
+          "omitted_tail_mass": 3.3031121826939985e-62,
+          "maximum_conditional_mass_error": 1.1102230246251565e-15,
+          "optimizer_success": true,
+          "boundary_flags": [],
+          "all_start_objective_spread": 4.472333961502706e-19,
+          "largest_absolute_residual": {
+            "group": "OU",
+            "label": "OU:1.75",
+            "difference_pp": 0.5073762958430095
+          },
+          "top5": [
+            {
+              "home": 2,
+              "away": 0,
+              "probability": 0.10782848383514099
+            },
+            {
+              "home": 1,
+              "away": 0,
+              "probability": 0.10761897255782713
+            },
+            {
+              "home": 2,
+              "away": 1,
+              "probability": 0.09380413099986862
+            },
+            {
+              "home": 1,
+              "away": 1,
+              "probability": 0.09275959504910603
+            },
+            {
+              "home": 3,
+              "away": 0,
+              "probability": 0.08023586734405339
+            }
+          ],
+          "top1_to_top2_probability_gap_pp": 0.020951127731387575,
+          "top3_to_top4_probability_gap_pp": 0.10445359507625651
+        },
+        "poisson": {
+          "status": "PASS",
+          "parameters": {
+            "mu": 3.028585339897437,
+            "s": 0.7139531617801176,
+            "inverse_shape_phi": 0.0,
+            "within_total_draw_delta": 0.0
+          },
+          "probability_sum": 1.0000000000000002,
+          "omitted_tail_mass": 8.284202171583145e-84,
+          "maximum_conditional_mass_error": 8.881784197001252e-16,
+          "optimizer_success": true,
+          "boundary_flags": [],
+          "all_start_objective_spread": 1.5720931501039814e-18,
+          "largest_absolute_residual": {
+            "group": "OU",
+            "label": "OU:1.75",
+            "difference_pp": 1.2965703066946221
+          },
+          "top5": [
+            {
+              "home": 2,
+              "away": 0,
+              "probability": 0.11310744112403076
+            },
+            {
+              "home": 1,
+              "away": 0,
+              "probability": 0.10461925809771108
+            },
+            {
+              "home": 2,
+              "away": 1,
+              "probability": 0.09798692856577565
+            },
+            {
+              "home": 1,
+              "away": 1,
+              "probability": 0.09063346909761245
+            },
+            {
+              "home": 3,
+              "away": 0,
+              "probability": 0.08152286981859211
+            }
+          ],
+          "top1_to_top2_probability_gap_pp": 0.8488183026319651,
+          "top3_to_top4_probability_gap_pp": 0.7353459468163224
+        }
+      },
+      "nb_poisson_top3_same_set": true,
+      "nb_poisson_top3_same_order": true,
+      "prediction_and_lock_pre_kickoff": true
+    },
+    {
+      "match_zh": "北马其顿—斯洛文尼亚",
+      "event_id": "629f5b2cbc2b6986661cb280d37b0ecb",
+      "status": "PASS",
+      "models": {
+        "nb_draw_tilt": {
+          "status": "PASS",
+          "parameters": {
+            "mu": 2.4185616686371594,
+            "s": 0.2770168803867423,
+            "inverse_shape_phi": 0.034184892681535066,
+            "within_total_draw_delta": -0.0007593618178458692
+          },
+          "probability_sum": 1.0,
+          "omitted_tail_mass": 4.0888648377002143e-66,
+          "maximum_conditional_mass_error": 1.1102230246251565e-15,
+          "optimizer_success": true,
+          "boundary_flags": [],
+          "all_start_objective_spread": 1.6974540262976179e-18,
+          "largest_absolute_residual": {
+            "group": "OU",
+            "label": "OU:1.5",
+            "difference_pp": 0.5309970550946064
+          },
+          "top5": [
+            {
+              "home": 0,
+              "away": 1,
+              "probability": 0.15811938287131022
+            },
+            {
+              "home": 0,
+              "away": 2,
+              "probability": 0.1320904059255114
+            },
+            {
+              "home": 1,
+              "away": 1,
+              "probability": 0.10114619752188177
+            },
+            {
+              "home": 0,
+              "away": 0,
+              "probability": 0.09790372330952837
+            },
+            {
+              "home": 1,
+              "away": 2,
+              "probability": 0.08730211852257916
+            }
+          ],
+          "top1_to_top2_probability_gap_pp": 2.6028976945798696,
+          "top3_to_top4_probability_gap_pp": 0.32424742123534217
+        },
+        "poisson": {
+          "status": "PASS",
+          "parameters": {
+            "mu": 2.3926509116264545,
+            "s": 0.27762255453292717,
+            "inverse_shape_phi": 0.0,
+            "within_total_draw_delta": 0.0
+          },
+          "probability_sum": 0.9999999999999998,
+          "omitted_tail_mass": 7.938796056931269e-92,
+          "maximum_conditional_mass_error": 1.1102230246251565e-15,
+          "optimizer_success": true,
+          "boundary_flags": [],
+          "all_start_objective_spread": 1.9922214919421144e-18,
+          "largest_absolute_residual": {
+            "group": "OU",
+            "label": "OU:1.5",
+            "difference_pp": 1.1873268710911988
+          },
+          "top5": [
+            {
+              "home": 0,
+              "away": 1,
+              "probability": 0.15795320016077072
+            },
+            {
+              "home": 0,
+              "away": 2,
+              "probability": 0.13650292286926674
+            },
+            {
+              "home": 1,
+              "away": 1,
+              "probability": 0.10492102262045037
+            },
+            {
+              "home": 0,
+              "away": 0,
+              "probability": 0.09138710335500715
+            },
+            {
+              "home": 1,
+              "away": 2,
+              "probability": 0.09067259317029623
+            }
+          ],
+          "top1_to_top2_probability_gap_pp": 2.1450277291503923,
+          "top3_to_top4_probability_gap_pp": 1.3533919265443242
+        }
+      },
+      "nb_poisson_top3_same_set": true,
+      "nb_poisson_top3_same_order": true,
+      "prediction_and_lock_pre_kickoff": true
+    },
+    {
+      "match_zh": "瑞士—苏格兰",
+      "event_id": "2b656115b7829be9f778b0c011f7d722",
+      "status": "PASS",
+      "models": {
+        "nb_draw_tilt": {
+          "status": "PASS",
+          "parameters": {
+            "mu": 2.7552954471110045,
+            "s": 0.63035601655092,
+            "inverse_shape_phi": 0.022221833807107825,
+            "within_total_draw_delta": 0.12636809424132708
+          },
+          "probability_sum": 1.0,
+          "omitted_tail_mass": 4.154408214226574e-68,
+          "maximum_conditional_mass_error": 1.5543122344752192e-15,
+          "optimizer_success": true,
+          "boundary_flags": [],
+          "all_start_objective_spread": 8.165397611531455e-19,
+          "largest_absolute_residual": {
+            "group": "OU",
+            "label": "OU:1.5",
+            "difference_pp": 0.39679132369396797
+          },
+          "top5": [
+            {
+              "home": 1,
+              "away": 1,
+              "probability": 0.1182137818895955
+            },
+            {
+              "home": 1,
+              "away": 0,
+              "probability": 0.11285969948270101
+            },
+            {
+              "home": 2,
+              "away": 1,
+              "probability": 0.09462977166068788
+            },
+            {
+              "home": 2,
+              "away": 0,
+              "probability": 0.08882994852543187
+            },
+            {
+              "home": 0,
+              "away": 0,
+              "probability": 0.0689593877617216
+            }
+          ],
+          "top1_to_top2_probability_gap_pp": 0.53540824068945,
+          "top3_to_top4_probability_gap_pp": 0.5799823135256079
+        },
+        "poisson": {
+          "status": "PASS",
+          "parameters": {
+            "mu": 2.7402279796971976,
+            "s": 0.6222415601797301,
+            "inverse_shape_phi": 0.0,
+            "within_total_draw_delta": 0.0
+          },
+          "probability_sum": 1.0,
+          "omitted_tail_mass": 3.328116896044106e-87,
+          "maximum_conditional_mass_error": 1.3322676295501878e-15,
+          "optimizer_success": true,
+          "boundary_flags": [],
+          "all_start_objective_spread": 1.6805133673525319e-18,
+          "largest_absolute_residual": {
+            "group": "EU",
+            "label": "D",
+            "difference_pp": -1.276095034533059
+          },
+          "top5": [
+            {
+              "home": 1,
+              "away": 1,
+              "probability": 0.11394117480665257
+            },
+            {
+              "home": 1,
+              "away": 0,
+              "probability": 0.11007275093018991
+            },
+            {
+              "home": 2,
+              "away": 1,
+              "probability": 0.09713962185994776
+            },
+            {
+              "home": 2,
+              "away": 0,
+              "probability": 0.09384162854724727
+            },
+            {
+              "home": 0,
+              "away": 1,
+              "probability": 0.06682438673190416
+            }
+          ],
+          "top1_to_top2_probability_gap_pp": 0.386842387646269,
+          "top3_to_top4_probability_gap_pp": 0.32979933127004757
+        }
+      },
+      "nb_poisson_top3_same_set": true,
+      "nb_poisson_top3_same_order": true,
+      "prediction_and_lock_pre_kickoff": true
+    },
+    {
+      "match_zh": "直布罗陀—马耳他",
+      "event_id": "f0a93cd3f73adad3a27da716b533a3e3",
+      "status": "PASS",
+      "models": {
+        "nb_draw_tilt": {
+          "status": "PASS",
+          "parameters": {
+            "mu": 2.199960676714215,
+            "s": 0.26768292255135273,
+            "inverse_shape_phi": 0.05809075500379685,
+            "within_total_draw_delta": -0.041632367593243666
+          },
+          "probability_sum": 0.9999999999999998,
+          "omitted_tail_mass": 4.2266838698554167e-60,
+          "maximum_conditional_mass_error": 9.992007221626409e-16,
+          "optimizer_success": true,
+          "boundary_flags": [],
+          "all_start_objective_spread": 8.436448154652831e-19,
+          "largest_absolute_residual": {
+            "group": "AH",
+            "label": "AH:0.75",
+            "difference_pp": 0.3436982230428043
+          },
+          "top5": [
+            {
+              "home": 0,
+              "away": 1,
+              "probability": 0.18019969064936028
+            },
+            {
+              "home": 0,
+              "away": 2,
+              "probability": 0.13839780741016636
+            },
+            {
+              "home": 0,
+              "away": 0,
+              "probability": 0.12614529048415793
+            },
+            {
+              "home": 1,
+              "away": 1,
+              "probability": 0.09705099701626572
+            },
+            {
+              "home": 1,
+              "away": 2,
+              "probability": 0.07937235979267221
+            }
+          ],
+          "top1_to_top2_probability_gap_pp": 4.180188323919373,
+          "top3_to_top4_probability_gap_pp": 2.909429346789215
+        },
+        "poisson": {
+          "status": "PASS",
+          "parameters": {
+            "mu": 2.1653563355311958,
+            "s": 0.266531130263336,
+            "inverse_shape_phi": 0.0,
+            "within_total_draw_delta": 0.0
+          },
+          "probability_sum": 1.0,
+          "omitted_tail_mass": 3.061138224037003e-95,
+          "maximum_conditional_mass_error": 1.5543122344752192e-15,
+          "optimizer_success": true,
+          "boundary_flags": [],
+          "all_start_objective_spread": 7.860465750519907e-19,
+          "largest_absolute_residual": {
+            "group": "OU",
+            "label": "OU:3.5",
+            "difference_pp": -1.7610494409233957
+          },
+          "top5": [
+            {
+              "home": 0,
+              "away": 1,
+              "probability": 0.182183379140978
+            },
+            {
+              "home": 0,
+              "away": 2,
+              "probability": 0.14467377656780184
+            },
+            {
+              "home": 0,
+              "away": 0,
+              "probability": 0.1147090524027012
+            },
+            {
+              "home": 1,
+              "away": 1,
+              "probability": 0.10514438111579491
+            },
+            {
+              "home": 1,
+              "away": 2,
+              "probability": 0.08349628145350832
+            }
+          ],
+          "top1_to_top2_probability_gap_pp": 3.7509602573176037,
+          "top3_to_top4_probability_gap_pp": 0.9564671286906288
+        }
+      },
+      "nb_poisson_top3_same_set": true,
+      "nb_poisson_top3_same_order": true,
+      "prediction_and_lock_pre_kickoff": true
+    }
+  ]
+}

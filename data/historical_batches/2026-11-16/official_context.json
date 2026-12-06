@@ -1,0 +1,55 @@
+{
+  "scope": "Beijing 2026-11-16 00:00–06:00",
+  "official_schedule_url": "https://www.uefa.com/uefanationsleague/news/02a2-1fea18abbcbc-456e846509e7-1000--2026-27-uefa-nations-league-all-the-league-phase-fixtures/",
+  "time_conversion": "CET UTC+1 plus 7 hours equals Beijing UTC+8",
+  "matches": [
+    {
+      "home": "Belarus",
+      "away": "Albania",
+      "home_zh": "白俄罗斯",
+      "away_zh": "阿尔巴尼亚",
+      "kickoff_utc": "2026-11-15T17:00:00Z",
+      "kickoff_beijing": "2026-11-16T01:00:00+08:00"
+    },
+    {
+      "home": "Finland",
+      "away": "San Marino",
+      "home_zh": "芬兰",
+      "away_zh": "圣马力诺",
+      "kickoff_utc": "2026-11-15T17:00:00Z",
+      "kickoff_beijing": "2026-11-16T01:00:00+08:00"
+    },
+    {
+      "home": "Belgium",
+      "away": "Italy",
+      "home_zh": "比利时",
+      "away_zh": "意大利",
+      "kickoff_utc": "2026-11-15T19:45:00Z",
+      "kickoff_beijing": "2026-11-16T03:45:00+08:00"
+    },
+    {
+      "home": "France",
+      "away": "Turkey",
+      "home_zh": "法国",
+      "away_zh": "土耳其",
+      "kickoff_utc": "2026-11-15T19:45:00Z",
+      "kickoff_beijing": "2026-11-16T03:45:00+08:00"
+    },
+    {
+      "home": "Croatia",
+      "away": "Czechia",
+      "home_zh": "克罗地亚",
+      "away_zh": "捷克",
+      "kickoff_utc": "2026-11-15T19:45:00Z",
+      "kickoff_beijing": "2026-11-16T03:45:00+08:00"
+    },
+    {
+      "home": "Spain",
+      "away": "England",
+      "home_zh": "西班牙",
+      "away_zh": "英格兰",
+      "kickoff_utc": "2026-11-15T19:45:00Z",
+      "kickoff_beijing": "2026-11-16T03:45:00+08:00"
+    }
+  ]
+}

@@ -1,0 +1,166 @@
+{
+  "schema_version": 1,
+  "files": [
+    {
+      "path": "README_zh.txt",
+      "bytes": 2748,
+      "sha256": "24dcd911d475b643be932863c835b9db6eea985a5ae548d85fce7aa21729056c"
+    },
+    {
+      "path": "analysis/derived_forecasts.json",
+      "bytes": 1636272,
+      "sha256": "628947349b3933aec7c48121e212923643115145c35944495af88a9f36ab416b"
+    },
+    {
+      "path": "analysis/forecast_report.html",
+      "bytes": 1009271,
+      "sha256": "b74e564c96ac4a65248396910478ba00b4f8474e650b21dcb398419d5df1bfa5"
+    },
+    {
+      "path": "analysis/frozen_model.py",
+      "bytes": 9309,
+      "sha256": "eca100734e5354d87af716f22bbd1973abf14bde6bcdf56d5fb89fd58a025763"
+    },
+    {
+      "path": "analysis/independent_qa.json",
+      "bytes": 23148,
+      "sha256": "6abba3a6397cd454133a9263f3594f8bff225376338b9e1270db2909b7ca4f8d"
+    },
+    {
+      "path": "analysis/market_reference_only.json",
+      "bytes": 1309,
+      "sha256": "8f7cb76625e6ea11b5db46770bd7f121f6bdcfb22f1e029943b40ccdc8c7ee5f"
+    },
+    {
+      "path": "analysis/prediction_lock.json",
+      "bytes": 567,
+      "sha256": "b914f28027e67d11c3f18a357805316409b61b939f5c00fa4db64db1112daa74"
+    },
+    {
+      "path": "analysis/today_predictions.json",
+      "bytes": 497024,
+      "sha256": "59b26569b648f1dae56f76a99f7df21ce099a5dbea33c0431b6a938225aa5435"
+    },
+    {
+      "path": "capture_summary.json",
+      "bytes": 2275,
+      "sha256": "e0efcdeed964b32c091e3cf1e423c60964daf0adfeb85092c5c3eb23b61e10fb"
+    },
+    {
+      "path": "matched_events.json",
+      "bytes": 1271,
+      "sha256": "3d951a1840d220a456b1549780cee5c6c8be1823afbf0db1b8a20fa8a97675e8"
+    },
+    {
+      "path": "official_context.json",
+      "bytes": 1636,
+      "sha256": "ac6a6a10099a72daa020e2ff655e4e48d3f117047ac3d4bb99ce5e493e9beacb"
+    },
+    {
+      "path": "public_context.json",
+      "bytes": 2521,
+      "sha256": "c9b5dd69517bf52cb831e7742be13c814d8ba3f1413f0b5532aabc488a813bb0"
+    },
+    {
+      "path": "raw/events.json",
+      "bytes": 1218,
+      "sha256": "6260be59929b362e79b99941dbc0864fff54295c5fe3481cf16ab4db50af95c4"
+    },
+    {
+      "path": "raw/events.meta.json",
+      "bytes": 816,
+      "sha256": "cfb71e9abe4999a0bf827151701401b6b2bc33d3cae3d602071cc6784a7c2648"
+    },
+    {
+      "path": "raw/quotes_01.json",
+      "bytes": 7039,
+      "sha256": "7138ce02c114a50da761cde9d303e3753958f34e57cab33632233bf7999a3500"
+    },
+    {
+      "path": "raw/quotes_01.meta.json",
+      "bytes": 952,
+      "sha256": "ccc3edbb9f976a59caa334aaa295e50e1a9cf2c6ebfb92e35c6baf83b44ae221"
+    },
+    {
+      "path": "raw/quotes_02.json",
+      "bytes": 11723,
+      "sha256": "2118c5162be9ae23ef20c7eea9f45f8986545eefa6264f3f0fe88f507f2e0b5c"
+    },
+    {
+      "path": "raw/quotes_02.meta.json",
+      "bytes": 953,
+      "sha256": "dad8dd2eb923265488a36342a0b404265091810e886a20e39cd36e0e27a1b921"
+    },
+    {
+      "path": "raw/quotes_03.json",
+      "bytes": 14915,
+      "sha256": "3405b8e9276ccf13ba9a10a7da17c8440c141c781975eedbbf9907f380b1f9a1"
+    },
+    {
+      "path": "raw/quotes_03.meta.json",
+      "bytes": 953,
+      "sha256": "b530894fbb8d532a6c239d2186352b7d0ddfd45d317c8ad3d573dd844343b858"
+    },
+    {
+      "path": "raw/quotes_04.json",
+      "bytes": 15927,
+      "sha256": "6226d220e3d2ca37286982b249372155c539450d8d1b1e1f28e260b6ebce3409"
+    },
+    {
+      "path": "raw/quotes_04.meta.json",
+      "bytes": 953,
+      "sha256": "3d52b63f8db0a1adace05c8149b840204aa7981f9cc5aa995c785d4510ddf693"
+    },
+    {
+      "path": "raw/quotes_05.json",
+      "bytes": 15912,
+      "sha256": "e04529a2ea92fccf6d4faa41946d5036b82ce47dadf52f445a14c7f4b693b117"
+    },
+    {
+      "path": "raw/quotes_05.meta.json",
+      "bytes": 953,
+      "sha256": "6bde4ccdc48c01402e975eeace01c44a6ccf6a385870c13de794a1c9cb216648"
+    },
+    {
+      "path": "raw/quotes_06.json",
+      "bytes": 15155,
+      "sha256": "f16cb8fe5ab2367d8b37e9b92f1a324cca994a73b4d9c4125a5a169e15b766ad"
+    },
+    {
+      "path": "raw/quotes_06.meta.json",
+      "bytes": 953,
+      "sha256": "933fc8c069e5c72a9c44b45e3e147ea5eafdcc5c72822f24e5b7eed0ee35210b"
+    },
+    {
+      "path": "requests/capture_plan.json",
+      "bytes": 1611,
+      "sha256": "850eac37297c0226afee4e93aab89fe8da4ba7323e704b35fa038c0e89bd335c"
+    },
+    {
+      "path": "scripts/LiveBatchFetch.swift",
+      "bytes": 17224,
+      "sha256": "a0964af3ddeadd0be63c6df01ddc8f3b066c47eacb2e37e3461da2705de1780c"
+    },
+    {
+      "path": "scripts/analyze_frozen.py",
+      "bytes": 28642,
+      "sha256": "98409ea74c4e48a41f61097798349117178b44105f20d9c2f2841f2684f807e2"
+    },
+    {
+      "path": "scripts/build_forecast_report.py",
+      "bytes": 27861,
+      "sha256": "6c52bc9974f1693d9546d085195f57fbf7443695df3ee416d5e8b46e03a51ecc"
+    },
+    {
+      "path": "scripts/derive_forecast.py",
+      "bytes": 21405,
+      "sha256": "7c2fc59fdc3ad6d595dbaae350286fd9dea5db1a8a769d3481cf8fa9401e6d5d"
+    },
+    {
+      "path": "scripts/package_forecast.py",
+      "bytes": 3155,
+      "sha256": "cc40367990eaa80d99b427cbe6920af0c55e1e20bef0d1f1bec3b2e3aa1a881e"
+    }
+  ],
+  "note": "Manifest excludes itself; no credentials are included."
+}

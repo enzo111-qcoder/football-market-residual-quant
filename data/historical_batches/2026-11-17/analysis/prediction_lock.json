@@ -1,0 +1,12 @@
+{
+  "locked_at_utc": "2026-11-16T13:53:24.470842+00:00",
+  "purpose": "Pre-match forecasts with unchanged model and eligibility rules; do not revise using outcomes",
+  "prediction_file": "analysis/today_predictions.json",
+  "prediction_sha256": "a58f94ad96bca83d7204f7479ec6c00e365b151e4b8f5e5f7d3aac15a98fa1d1",
+  "model_file": "analysis/frozen_model.py",
+  "model_sha256": "eca100734e5354d87af716f22bbd1973abf14bde6bcdf56d5fb89fd58a025763",
+  "primary_model": "nb_draw_tilt",
+  "logic_selection_applied": false,
+  "successful_forecasts": 7,
+  "failed_matches": 1
+}

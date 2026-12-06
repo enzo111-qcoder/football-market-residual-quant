@@ -1,0 +1,423 @@
+{
+  "schema_version": 1,
+  "backfilled_at_utc": "2026-11-16T09:03:53.566648+00:00",
+  "match_date_beijing": "2026-11-16",
+  "result_scope": "90 minutes plus stoppage time; no extra time/penalties",
+  "source_prediction_sha256": "59b26569b648f1dae56f76a99f7df21ce099a5dbea33c0431b6a938225aa5435",
+  "source_derived_sha256": "628947349b3933aec7c48121e212923643115145c35944495af88a9f36ab416b",
+  "source_model_sha256": "eca100734e5354d87af716f22bbd1973abf14bde6bcdf56d5fb89fd58a025763",
+  "matches": [
+    {
+      "match_zh": "白俄罗斯—阿尔巴尼亚",
+      "event_id": "083c61d3c0c86e7d75ee8ac8f6f66461",
+      "kickoff_beijing": "2026-11-16T01:00:00+08:00",
+      "actual": {
+        "home": 0,
+        "away": 2,
+        "score": "0:2",
+        "HDA": "A",
+        "margin": -2,
+        "total": 2,
+        "total_group": "2–3",
+        "btts": false,
+        "scoring_pattern": "awayonly"
+      },
+      "official_result_source": "https://www.uefa.com/uefanationsleague/news/02ab-22146db70e40-12d581ab82a9-1000--uefa-nations-league-matchday-6-belgium-france-into-last-eigh/",
+      "model_eligible": true,
+      "prediction": {
+        "top2": [
+          {
+            "home": 0,
+            "away": 1,
+            "score": "0:1",
+            "probability": 0.1540192368319374
+          },
+          {
+            "home": 1,
+            "away": 1,
+            "score": "1:1",
+            "probability": 0.12602893643622837
+          }
+        ],
+        "top2_probability_mass": 0.2800481732681658,
+        "HDA_modal": {
+          "outcome": "A",
+          "probability": 0.49405332877276664
+        },
+        "margin_mode": {
+          "value": 0,
+          "probability": 0.2954342347918663
+        },
+        "total_mode": 2,
+        "total_mode_probability": 0.25230882144015615,
+        "total_group_mode": "2–3",
+        "btts_yes": 0.4242405302256121,
+        "highest_experimental_joint_scenario": {
+          "id": "A|0–1|awayonly",
+          "outcome": "A",
+          "total_group": "0–1",
+          "scoring_pattern": "awayonly",
+          "probability": 0.1540192368319374,
+          "score_state_count_in_frozen_support": 1
+        }
+      },
+      "metrics": {
+        "top1": false,
+        "top2": false,
+        "top3": false,
+        "HDA": true,
+        "margin_mode": false,
+        "total_mode": true,
+        "total_group_mode": true,
+        "btts_at_0_5": true,
+        "experimental_joint_scenario": false
+      },
+      "actual_score_original_model_probability": 0.09470014202594389,
+      "actual_score_original_rank": 4
+    },
+    {
+      "match_zh": "芬兰—圣马力诺",
+      "event_id": null,
+      "kickoff_beijing": "2026-11-16T01:00:00+08:00",
+      "actual": {
+        "home": 7,
+        "away": 2,
+        "score": "7:2",
+        "HDA": "H",
+        "margin": 5,
+        "total": 9,
+        "total_group": "4+",
+        "btts": true,
+        "scoring_pattern": "both"
+      },
+      "official_result_source": "https://www.uefa.com/uefanationsleague/news/02ab-22146db70e40-12d581ab82a9-1000--uefa-nations-league-matchday-6-belgium-france-into-last-eigh/",
+      "model_eligible": false,
+      "prediction": null,
+      "metrics": null,
+      "excluded_reason": "No pre-match model forecast: missing Pinnacle BTTS. Not counted as a model hit or miss.",
+      "market_reference_only": {
+        "scores": [
+          "3:0",
+          "4:0"
+        ],
+        "hit": false,
+        "used_in_model_statistics": false
+      },
+      "additional_result_source": "https://www.fsgc.sm/en/single-news/national-team-7-2-finland-nanni-makes-history-and-nears-selva-record/2480"
+    },
+    {
+      "match_zh": "比利时—意大利",
+      "event_id": "9cb05a2b01f14b556d7c79f7d060f2b9",
+      "kickoff_beijing": "2026-11-16T03:45:00+08:00",
+      "actual": {
+        "home": 4,
+        "away": 1,
+        "score": "4:1",
+        "HDA": "H",
+        "margin": 3,
+        "total": 5,
+        "total_group": "4+",
+        "btts": true,
+        "scoring_pattern": "both"
+      },
+      "official_result_source": "https://www.uefa.com/uefanationsleague/news/02ab-22146db70e40-12d581ab82a9-1000--uefa-nations-league-matchday-6-belgium-france-into-last-eigh/",
+      "model_eligible": true,
+      "prediction": {
+        "top2": [
+          {
+            "home": 1,
+            "away": 1,
+            "score": "1:1",
+            "probability": 0.11611744875463688
+          },
+          {
+            "home": 2,
+            "away": 1,
+            "score": "2:1",
+            "probability": 0.08909360175898103
+          }
+        ],
+        "top2_probability_mass": 0.2052110505136179,
+        "HDA_modal": {
+          "outcome": "H",
+          "probability": 0.4353268184855896
+        },
+        "margin_mode": {
+          "value": 0,
+          "probability": 0.2559244356909019
+        },
+        "total_mode": 3,
+        "total_mode_probability": 0.21845461322199783,
+        "total_group_mode": "2–3",
+        "btts_yes": 0.6147571311736622,
+        "highest_experimental_joint_scenario": {
+          "id": "H|4+|both",
+          "outcome": "H",
+          "total_group": "4+",
+          "scoring_pattern": "both",
+          "probability": 0.1474648970360887,
+          "score_state_count_in_frozen_support": 1559
+        }
+      },
+      "metrics": {
+        "top1": false,
+        "top2": false,
+        "top3": false,
+        "HDA": true,
+        "margin_mode": false,
+        "total_mode": false,
+        "total_group_mode": false,
+        "btts_at_0_5": true,
+        "experimental_joint_scenario": true
+      },
+      "actual_score_original_model_probability": 0.021310863418182092,
+      "actual_score_original_rank": 15
+    },
+    {
+      "match_zh": "法国—土耳其",
+      "event_id": "c31db8a4f0558632e2b6422676a32efc",
+      "kickoff_beijing": "2026-11-16T03:45:00+08:00",
+      "actual": {
+        "home": 2,
+        "away": 1,
+        "score": "2:1",
+        "HDA": "H",
+        "margin": 1,
+        "total": 3,
+        "total_group": "2–3",
+        "btts": true,
+        "scoring_pattern": "both"
+      },
+      "official_result_source": "https://www.uefa.com/uefanationsleague/news/02ab-22146db70e40-12d581ab82a9-1000--uefa-nations-league-matchday-6-belgium-france-into-last-eigh/",
+      "model_eligible": true,
+      "prediction": {
+        "top2": [
+          {
+            "home": 3,
+            "away": 0,
+            "score": "3:0",
+            "probability": 0.10607790341222222
+          },
+          {
+            "home": 2,
+            "away": 0,
+            "score": "2:0",
+            "probability": 0.09785904696943899
+          }
+        ],
+        "top2_probability_mass": 0.2039369503816612,
+        "HDA_modal": {
+          "outcome": "H",
+          "probability": 0.8258251463670268
+        },
+        "margin_mode": {
+          "value": 2,
+          "probability": 0.19943046303760825
+        },
+        "total_mode": 3,
+        "total_mode_probability": 0.20003089299139515,
+        "total_group_mode": "4+",
+        "btts_yes": 0.5046640602401518,
+        "highest_experimental_joint_scenario": {
+          "id": "H|4+|both",
+          "outcome": "H",
+          "total_group": "4+",
+          "scoring_pattern": "both",
+          "probability": 0.30112283526543815,
+          "score_state_count_in_frozen_support": 1559
+        }
+      },
+      "metrics": {
+        "top1": false,
+        "top2": false,
+        "top3": false,
+        "HDA": true,
+        "margin_mode": false,
+        "total_mode": true,
+        "total_group_mode": false,
+        "btts_at_0_5": true,
+        "experimental_joint_scenario": false
+      },
+      "actual_score_original_model_probability": 0.07492710865655712,
+      "actual_score_original_rank": 5
+    },
+    {
+      "match_zh": "克罗地亚—捷克",
+      "event_id": "cc7a8f5fed10407a56df29e87f73d7e3",
+      "kickoff_beijing": "2026-11-16T03:45:00+08:00",
+      "actual": {
+        "home": 2,
+        "away": 1,
+        "score": "2:1",
+        "HDA": "H",
+        "margin": 1,
+        "total": 3,
+        "total_group": "2–3",
+        "btts": true,
+        "scoring_pattern": "both"
+      },
+      "official_result_source": "https://www.uefa.com/uefanationsleague/news/02ab-22146db70e40-12d581ab82a9-1000--uefa-nations-league-matchday-6-belgium-france-into-last-eigh/",
+      "model_eligible": true,
+      "prediction": {
+        "top2": [
+          {
+            "home": 1,
+            "away": 0,
+            "score": "1:0",
+            "probability": 0.11349585974665392
+          },
+          {
+            "home": 2,
+            "away": 0,
+            "score": "2:0",
+            "probability": 0.10504387796026478
+          }
+        ],
+        "top2_probability_mass": 0.2185397377069187,
+        "HDA_modal": {
+          "outcome": "H",
+          "probability": 0.6312654410927904
+        },
+        "margin_mode": {
+          "value": 1,
+          "probability": 0.2438226313153604
+        },
+        "total_mode": 2,
+        "total_mode_probability": 0.22815889076852697,
+        "total_group_mode": "2–3",
+        "btts_yes": 0.5124547541974135,
+        "highest_experimental_joint_scenario": {
+          "id": "H|4+|both",
+          "outcome": "H",
+          "total_group": "4+",
+          "scoring_pattern": "both",
+          "probability": 0.18057899091806257,
+          "score_state_count_in_frozen_support": 1559
+        }
+      },
+      "metrics": {
+        "top1": false,
+        "top2": false,
+        "top3": false,
+        "HDA": true,
+        "margin_mode": true,
+        "total_mode": false,
+        "total_group_mode": true,
+        "btts_at_0_5": true,
+        "experimental_joint_scenario": false
+      },
+      "actual_score_original_model_probability": 0.09613257594404984,
+      "actual_score_original_rank": 4
+    },
+    {
+      "match_zh": "西班牙—英格兰",
+      "event_id": "bef3dd0d3dad6760e4e531bc9565fb8c",
+      "kickoff_beijing": "2026-11-16T03:45:00+08:00",
+      "actual": {
+        "home": 2,
+        "away": 3,
+        "score": "2:3",
+        "HDA": "A",
+        "margin": -1,
+        "total": 5,
+        "total_group": "4+",
+        "btts": true,
+        "scoring_pattern": "both"
+      },
+      "official_result_source": "https://www.uefa.com/uefanationsleague/news/02ab-22146db70e40-12d581ab82a9-1000--uefa-nations-league-matchday-6-belgium-france-into-last-eigh/",
+      "model_eligible": true,
+      "prediction": {
+        "top2": [
+          {
+            "home": 1,
+            "away": 1,
+            "score": "1:1",
+            "probability": 0.11071498234729095
+          },
+          {
+            "home": 2,
+            "away": 1,
+            "score": "2:1",
+            "probability": 0.09450708229760507
+          }
+        ],
+        "top2_probability_mass": 0.205222064644896,
+        "HDA_modal": {
+          "outcome": "H",
+          "probability": 0.4973797901003813
+        },
+        "margin_mode": {
+          "value": 0,
+          "probability": 0.2450315566835678
+        },
+        "total_mode": 3,
+        "total_mode_probability": 0.22028294291099354,
+        "total_group_mode": "2–3",
+        "btts_yes": 0.6240307868843806,
+        "highest_experimental_joint_scenario": {
+          "id": "H|4+|both",
+          "outcome": "H",
+          "total_group": "4+",
+          "scoring_pattern": "both",
+          "probability": 0.17837632738670195,
+          "score_state_count_in_frozen_support": 1559
+        }
+      },
+      "metrics": {
+        "top1": false,
+        "top2": false,
+        "top3": false,
+        "HDA": false,
+        "margin_mode": false,
+        "total_mode": false,
+        "total_group_mode": false,
+        "btts_at_0_5": true,
+        "experimental_joint_scenario": false
+      },
+      "actual_score_original_model_probability": 0.02655135479563096,
+      "actual_score_original_rank": 14
+    }
+  ],
+  "summary": {
+    "matches_backfilled": 6,
+    "model_evaluated_matches": 5,
+    "excluded_matches": 1,
+    "hits": {
+      "top1": 0,
+      "top2": 0,
+      "top3": 0,
+      "HDA": 4,
+      "margin_mode": 1,
+      "total_mode": 2,
+      "total_group_mode": 2,
+      "btts_at_0_5": 5,
+      "experimental_joint_scenario": 1
+    },
+    "rates": {
+      "top1": 0.0,
+      "top2": 0.0,
+      "top3": 0.0,
+      "HDA": 0.8,
+      "margin_mode": 0.2,
+      "total_mode": 0.4,
+      "total_group_mode": 0.4,
+      "btts_at_0_5": 1.0,
+      "experimental_joint_scenario": 0.2
+    }
+  },
+  "definitions": {
+    "HDA": "Choose largest pre-match home/draw/away probability; not the direction implied by the top exact score.",
+    "margin_mode": "One most likely signed home-minus-away goal difference.",
+    "total_mode": "One most likely exact integer total.",
+    "total_group_mode": "Largest pre-match mass among fixed 0–1,2–3,4+ bins.",
+    "btts_at_0_5": "Retrospective classification of published probability using threshold >=0.5; not a separately issued betting instruction.",
+    "experimental_joint_scenario": "Evaluate the already saved 13-cell scenario winner; not comparable to Top2 on equal coverage."
+  },
+  "forecast_values_changed": false,
+  "model_refitted": false,
+  "odds_api_requests": 0,
+  "limitations": [
+    "Only five evaluated matches; these sample rates are not estimates of stable future accuracy.",
+    "Finland market references are separate from the model and excluded from every model denominator."
+  ]
+}

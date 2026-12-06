@@ -1,0 +1,99 @@
+{
+  "actual_credits_used_in_this_batch" : 64,
+  "automatic_retries" : 0,
+  "completed_quotes" : 8,
+  "credentials_persisted" : false,
+  "finished_utc" : "2026-11-16T13:52:50.719Z",
+  "keychain_reads" : 1,
+  "latest_credits_remaining" : 221,
+  "max_credits_per_event" : 8,
+  "max_total_credits" : 64,
+  "plan_sha256" : "525caff171ad1c1552e121bf765656e5dfd05daefa70df2beb71ce4dbdb9b185",
+  "quotes" : [
+    {
+      "away_team" : "Bulgaria",
+      "commence_time" : "2026-11-16T17:00:00Z",
+      "credits" : 8,
+      "event_id" : "916289ed44f8362ac93035147b7c7fce",
+      "home_team" : "Estonia",
+      "index" : 1,
+      "raw_file" : "raw\/quotes_01.json",
+      "remaining" : 277
+    },
+    {
+      "away_team" : "Luxembourg",
+      "commence_time" : "2026-11-16T17:00:00Z",
+      "credits" : 8,
+      "event_id" : "ac7d106a75439c4ad8a33b2668bd68df",
+      "home_team" : "Iceland",
+      "index" : 2,
+      "raw_file" : "raw\/quotes_02.json",
+      "remaining" : 269
+    },
+    {
+      "away_team" : "Liechtenstein",
+      "commence_time" : "2026-11-16T17:00:00Z",
+      "credits" : 8,
+      "event_id" : "13eb6e805b513e9d1fbad120c68cd1a0",
+      "home_team" : "Lithuania",
+      "index" : 3,
+      "raw_file" : "raw\/quotes_03.json",
+      "remaining" : 261
+    },
+    {
+      "away_team" : "Netherlands",
+      "commence_time" : "2026-11-16T19:45:00Z",
+      "credits" : 8,
+      "event_id" : "55a62e5cc433daeb03502b34db05647e",
+      "home_team" : "Germany",
+      "index" : 4,
+      "raw_file" : "raw\/quotes_04.json",
+      "remaining" : 253
+    },
+    {
+      "away_team" : "Serbia",
+      "commence_time" : "2026-11-16T19:45:00Z",
+      "credits" : 8,
+      "event_id" : "f0a77086c85d161afcfc2f275e9e29fa",
+      "home_team" : "Greece",
+      "index" : 5,
+      "raw_file" : "raw\/quotes_05.json",
+      "remaining" : 245
+    },
+    {
+      "away_team" : "Slovenia",
+      "commence_time" : "2026-11-16T19:45:00Z",
+      "credits" : 8,
+      "event_id" : "629f5b2cbc2b6986661cb280d37b0ecb",
+      "home_team" : "North Macedonia",
+      "index" : 6,
+      "raw_file" : "raw\/quotes_06.json",
+      "remaining" : 237
+    },
+    {
+      "away_team" : "Scotland",
+      "commence_time" : "2026-11-16T19:45:00Z",
+      "credits" : 8,
+      "event_id" : "2b656115b7829be9f778b0c011f7d722",
+      "home_team" : "Switzerland",
+      "index" : 7,
+      "raw_file" : "raw\/quotes_07.json",
+      "remaining" : 229
+    },
+    {
+      "away_team" : "Malta",
+      "commence_time" : "2026-11-16T19:45:00Z",
+      "credits" : 8,
+      "event_id" : "f0a93cd3f73adad3a27da716b533a3e3",
+      "home_team" : "Gibraltar",
+      "index" : 8,
+      "raw_file" : "raw\/quotes_08.json",
+      "remaining" : 221
+    }
+  ],
+  "requested_matches" : 8,
+  "requests_sent" : 9,
+  "sport" : "soccer_uefa_nations_league",
+  "started_utc" : "2026-11-16T13:52:44.651Z",
+  "state" : "complete"
+}

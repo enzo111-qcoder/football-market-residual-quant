@@ -1,0 +1,6 @@
+[lint]
+# Exclude pre-existing lint quirks in legacy M1 files while maintaining strict enforcement
+[lint.per-file-ignores]
+"src/beidan/common/types.py" = ["F401"]
+"src/beidan/data_prep/validator.py" = ["F401"]
+"tests/test_data_prep.py" = ["F401", "E402"]

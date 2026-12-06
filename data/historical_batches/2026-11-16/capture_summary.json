@@ -1,0 +1,79 @@
+{
+  "actual_credits_used_in_this_batch" : 48,
+  "automatic_retries" : 0,
+  "completed_quotes" : 6,
+  "credentials_persisted" : false,
+  "finished_utc" : "2026-11-15T13:27:25.550Z",
+  "keychain_reads" : 1,
+  "latest_credits_remaining" : 285,
+  "max_credits_per_event" : 8,
+  "max_total_credits" : 48,
+  "plan_sha256" : "850eac37297c0226afee4e93aab89fe8da4ba7323e704b35fa038c0e89bd335c",
+  "quotes" : [
+    {
+      "away_team" : "Albania",
+      "commence_time" : "2026-11-15T17:00:00Z",
+      "credits" : 8,
+      "event_id" : "083c61d3c0c86e7d75ee8ac8f6f66461",
+      "home_team" : "Belarus",
+      "index" : 1,
+      "raw_file" : "raw\/quotes_01.json",
+      "remaining" : 325
+    },
+    {
+      "away_team" : "San Marino",
+      "commence_time" : "2026-11-15T17:00:00Z",
+      "credits" : 8,
+      "event_id" : "b37cfed1f792e0804c4f1e6a1c951f65",
+      "home_team" : "Finland",
+      "index" : 2,
+      "raw_file" : "raw\/quotes_02.json",
+      "remaining" : 317
+    },
+    {
+      "away_team" : "Italy",
+      "commence_time" : "2026-11-15T19:45:00Z",
+      "credits" : 8,
+      "event_id" : "9cb05a2b01f14b556d7c79f7d060f2b9",
+      "home_team" : "Belgium",
+      "index" : 3,
+      "raw_file" : "raw\/quotes_03.json",
+      "remaining" : 309
+    },
+    {
+      "away_team" : "Turkey",
+      "commence_time" : "2026-11-15T19:45:00Z",
+      "credits" : 8,
+      "event_id" : "c31db8a4f0558632e2b6422676a32efc",
+      "home_team" : "France",
+      "index" : 4,
+      "raw_file" : "raw\/quotes_04.json",
+      "remaining" : 301
+    },
+    {
+      "away_team" : "Czech Republic",
+      "commence_time" : "2026-11-15T19:45:00Z",
+      "credits" : 8,
+      "event_id" : "cc7a8f5fed10407a56df29e87f73d7e3",
+      "home_team" : "Croatia",
+      "index" : 5,
+      "raw_file" : "raw\/quotes_05.json",
+      "remaining" : 293
+    },
+    {
+      "away_team" : "England",
+      "commence_time" : "2026-11-15T19:45:00Z",
+      "credits" : 8,
+      "event_id" : "bef3dd0d3dad6760e4e531bc9565fb8c",
+      "home_team" : "Spain",
+      "index" : 6,
+      "raw_file" : "raw\/quotes_06.json",
+      "remaining" : 285
+    }
+  ],
+  "requested_matches" : 6,
+  "requests_sent" : 7,
+  "sport" : "soccer_uefa_nations_league",
+  "started_utc" : "2026-11-15T13:27:21.050Z",
+  "state" : "complete"
+}

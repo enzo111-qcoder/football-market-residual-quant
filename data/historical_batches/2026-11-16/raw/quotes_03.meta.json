@@ -1,0 +1,20 @@
+{
+  "authentication" : "private x-api-key header",
+  "capture_started_utc" : "2026-11-15T13:27:23.176Z",
+  "credentials_persisted" : false,
+  "estimated_max_credits" : 8,
+  "http_status" : 200,
+  "received_at_utc" : "2026-11-15T13:27:23.727Z",
+  "redirects_allowed" : false,
+  "request_index" : 4,
+  "request_url_without_credentials" : "https:\/\/api.the-odds-api.com\/v4\/sports\/soccer_uefa_nations_league\/events\/9cb05a2b01f14b556d7c79f7d060f2b9\/odds?bookmakers=pinnacle,draftkings,betrivers,betmgm&dateFormat=iso&markets=h2h,spreads,totals,alternate_spreads,alternate_totals,btts,correct_score,alternate_team_totals&oddsFormat=decimal",
+  "response_bytes" : 14915,
+  "response_metadata" : {
+    "date" : "Sun, 15 Nov 2026 13:27:23 GMT",
+    "x-requests-last" : "8",
+    "x-requests-remaining" : "309",
+    "x-requests-used" : "191"
+  },
+  "response_sha256" : "3405b8e9276ccf13ba9a10a7da17c8440c141c781975eedbbf9907f380b1f9a1",
+  "success" : true
+}
