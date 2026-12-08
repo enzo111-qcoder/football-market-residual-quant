@@ -43,3 +43,17 @@ This log documents the chronological evolution of hypotheses, falsifications, da
   - Benchmarked 5 canonical de-vigging models (`Proportional`, `Shin`, `Odds Ratio`, `Power`, `Additive / MWPO`) on closing calibration and downstream `MarketMax 1X2` execution.
   - **Result**: **`Power` de-vigging beat `Shin` on 10-bin ECE in both Era A and Era B** (`0.318pp` vs. `0.395pp` pooled, `-19%` vs. Shin and `-51%` vs. Proportional `0.654pp`), collapsing strong-favorite bias from `+0.56pp` to `+0.08pp`, halving `<15%` longshot bias (`-0.39pp` → `-0.20pp`), cutting false-positive `>=5.0` longshot bets by `27%`, flipping unfiltered `All 1X2 EV >= 1.00` ROI from `-1.00%` (`Shin`) to **`+0.52%`** (`Power`), and elevating `Odds < 2.0` line-shopping to **`+2.50% ± 1.18pp` (`t = +2.12`, `p = 0.034`, `N = 4,137`)**.
 - **Attribution & Hygiene**: Added `CITATION.cff`, author package metadata, chart attribution footers, and removed legacy fixture analysis directories so the public repository contains zero personal paths.
+
+---
+
+## `v1.3.0` (2026-12-09) — 15-League European Market Efficiency Frontier (`35,916` Matches, `107,748` Outcomes)
+- **Research Question**: Do the `v1.1` / `v1.2` discoveries generalize out-of-domain across lower-liquidity secondary European leagues, and how does market liquidity govern mispricing alpha?
+- **Dataset Expansion**: Added 10 unseen Tier-2 European leagues (`E1, E2, D2, SP2, I2, F2, N1, P1, B1, T1`; `N=24,319` matches, `72,957` outcomes, `19/20–25/26`, 0 paid API credits), bringing the total opening-to-closing study to **`35,916` matches / `107,748` outcomes** (`225` additional upstream glitches caught and purged in Tier-2).
+- **Four Verified Findings (`H1–H4`)**:
+  - **H1**: Pinnacle closing overround splits Tier-1 (`2.70%–2.75%`) vs. Tier-2 (`3.10%–3.69%`), with larger opening→closing shifts in Tier-2 (`3.04pp` vs. `2.75pp`).
+  - **H2 (Out-of-Domain De-Vig Triple Crown)**: On `72,957` unseen Tier-2 outcomes, `Power Law` won LogLoss (`1.00713`), Brier (`0.60279`), AND 10-bin ECE (`0.417pp` vs. `Shin` `0.481pp` vs. `Proportional` `0.728pp`), exposing much steeper favorite-longshot bias in Tier-2 (`+4.41pp` strong-favorite error under Proportional).
+  - **H3 (Cross-Tier Alpha & Steam Decomposition)**:
+    - All-15 pooled `Power Max1X2 < 2.0`: **`N = 8,388`**, **`CLV +0.99% (t=+14.81)`**, **`ROI +2.52% ± 0.85pp (t=+2.97, p=0.0029)`**.
+    - All-15 pooled `CleanMax AH (EV >= 1.02)`: **`N = 2,179`**, **`CLV +1.86% (t=+10.03)`**, **`ROI +7.05% ± 1.92pp (t=+3.68, p=0.0002)`** (Tier-2 alone: `+8.05%`, `t=+3.53`, `p=0.0004`, holding across both Era A `+7.84%` and Era B `+8.44%`, and surviving tighter `1.10x` / `1.07x` ratio caps).
+    - **Mechanism**: Decomposing Tier-2 AH closing line shifts revealed **`68.4%`** (`465` vs. `215`) moved **in our favor (sharp steam)**, earning **`+21.86% ± 3.96pp` (`t = +5.52`, `p < 1e-7`)** vs. `-9.67%` on adverse moves.
+  - **H4 (Universal Football Law)**: Controlled `[52%, 62%]` low-total (`<50% O2.5`) vs. high-total (`>=58% O2.5`) anti-blowout separation replicated identically out-of-domain (`+7.02pp` in Tier-1 vs. **`+7.74pp`** across 10 unseen Tier-2 leagues; `+7.46pp` pooled across `4,428` matches).

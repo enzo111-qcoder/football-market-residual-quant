@@ -190,7 +190,66 @@ Implemented in [`src/beidan/match_analysis/devig.py`](../src/beidan/match_analys
 
 ---
 
-## 7. Explicit Methodological Boundaries
+## 7. `v1.3` Cross-League European Market Efficiency Frontier (`15 Leagues`, `35,916` Matches)
+
+Implemented in [`src/beidan/features/efficiency_frontier.py`](../src/beidan/features/efficiency_frontier.py) and reproducible via `python3 scripts/run_efficiency_frontier.py` (0 API credits; parallel auto-download across 15 European leagues, `19/20–25/26`, $N = 35,916$ matches / $107,748$ outcomes).
+
+### 7.1 H1: 15-League Efficiency Frontier (Sorted by Pinnacle Closing Overround)
+
+| League | Tier | Matches | Pin Close Vig | Open→Close Move (TV) | `Power 1X2 <2.0` Freq / ROI | `CleanMax AH >=1.02` Freq / ROI |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: |
+| **`E0`** Premier League | Tier-1 Top-5 | 2,490 | `2.70%` | `2.58pp` | `38.5%` / `+3.62%` | `5.5%` / `-7.41%` |
+| **`F1`** Ligue 1 | Tier-1 Top-5 | 2,182 | `2.71%` | `2.89pp` | `32.5%` / `+0.81%` | `4.9%` / `+15.51%` |
+| **`SP1`** La Liga | Tier-1 Top-5 | 2,465 | `2.72%` | `2.80pp` | `33.4%` / `+4.22%` | `5.3%` / `+8.12%` |
+| **`I1`** Serie A | Tier-1 Top-5 | 2,475 | `2.75%` | `2.78pp` | `38.7%` / `+4.66%` | `5.8%` / `+5.91%` |
+| **`D1`** Bundesliga | Tier-1 Top-5 | 1,985 | `2.75%` | `2.70pp` | `34.7%` / `-2.40%` | `6.6%` / `+3.92%` |
+| **`E1`** Championship | Tier-2 Div-2 | 3,568 | `3.10%` | `2.46pp` | `15.6%` / `-2.95%` | `3.2%` / `+13.21%` |
+| **`D2`** 2. Bundesliga | Tier-2 Div-2 | 1,919 | `3.16%` | `2.78pp` | `11.1%` / `-12.37%` | `5.1%` / `-9.12%` |
+| **`I2`** Serie B | Tier-2 Div-2 | 2,349 | `3.17%` | `3.24pp` | `8.4%` / `+6.84%` | `4.6%` / `+11.13%` |
+| **`SP2`** La Liga 2 | Tier-2 Div-2 | 2,960 | `3.27%` | `3.42pp` | `14.3%` / `+2.72%` | `11.4%` / `+6.61%` |
+| **`T1`** Super Lig | Tier-2 TopDiv | 2,265 | `3.32%` | `3.51pp` | `26.8%` / `+7.08%` | `8.2%` / `+8.60%` |
+| **`P1`** Primeira Liga | Tier-2 TopDiv | 1,986 | `3.32%` | `3.10pp` | `26.4%` / `+4.54%` | `4.9%` / `+5.32%` |
+| **`N1`** Eredivisie | Tier-2 TopDiv | 1,904 | `3.36%` | `3.03pp` | `25.5%` / `+2.85%` | `5.7%` / `+17.95%` |
+| **`E2`** League One | Tier-2 Div-2 | 3,309 | `3.63%` | `2.73pp` | `17.5%` / `+3.90%` | `4.3%` / `+9.51%` |
+| **`F2`** Ligue 2 | Tier-2 Div-2 | 2,194 | `3.65%` | `3.09pp` | `11.3%` / `+6.30%` | `7.9%` / `+10.31%` |
+| **`B1`** Belgian Pro | Tier-2 TopDiv | 1,865 | `3.69%` | `3.38pp` | `22.5%` / `+1.65%` | `8.7%` / `+6.37%` |
+
+*(Upstream sanity guards additionally purged `225` corrupted rows across Tier-2 leagues, including `43` `MaxAHA` and `92` `MaxUnder25` glitches.)*
+
+### 7.2 H2: Out-of-Domain 5-Method De-Vigging Generalization (`72,957` Unseen Tier-2 Outcomes)
+
+| De-Vigging Model | LogLoss | Brier | **10-Bin ECE** | `<15%` Err | `15–30%` Err | `30–50%` Err | `50–68%` Err | `>=68%` Err |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| `proportional` | `1.00758` | `0.60304` | `0.728pp` | `-1.46pp` | `-0.65pp` | `+0.32pp` | `+1.40pp` | `+4.41pp` |
+| `odds_ratio` | `1.00727` | `0.60286` | `0.522pp` | `-0.94pp` | `-0.47pp` | `+0.29pp` | `+0.73pp` | `+3.08pp` |
+| `shin` | `1.00724` | `0.60285` | `0.481pp` | `-0.88pp` | `-0.43pp` | `+0.26pp` | `+0.64pp` | `+2.98pp` |
+| `additive` | `1.00716` | `0.60281` | `0.418pp` | **`-0.55pp`** | `-0.38pp` | **`+0.25pp`** | **`+0.35pp`** | `+2.70pp` |
+| **`power` (Triple Winner)** | **`1.00713`** | **`0.60279`** | **`0.417pp`** | `-0.69pp` | **`-0.35pp`** | `+0.26pp` | **`+0.35pp`** | **`+2.35pp`** |
+
+### 7.3 H3: Cross-Tier Alpha, Era Stability & Tier-2 AH Steam-Move Decomposition
+
+- **Pooled All-15 Leagues (`35,916` matches)**:
+  - `Power Max1X2 < 2.0 (EV >= 1.00)`: **`N = 8,388`** | **`CLV = +0.99% (t = +14.81)`** | **`ROI = +2.52% ± 0.85pp (t = +2.97, p = 0.0029)`**.
+  - `CleanMax AH (EV >= 1.02)`: **`N = 2,179`** | **`CLV = +1.86% (t = +10.03)`** | **`ROI = +7.05% ± 1.92pp (t = +3.68, p = 0.0002)`** (positive in `13` of `15` European leagues).
+  - `CleanMax O/U 2.5 (EV >= 1.00)`: `N = 10,855` | `CLV = +1.43% (t = +23.99)` | `ROI = +1.62% ± 0.93pp (t = +1.73, p = 0.0838)`.
+- **Tier-2 Cross-Era Persistence (`19/20–21/22` vs. `22/23–25/26`)**:
+  - `Power Max1X2 < 2.0`: Era A `+1.62%` (`CLV +1.06%`) → Era B **`+3.68% ± 1.79pp` (`t = +2.05`, `p = 0.0402`)**.
+  - `CleanMax AH (EV >= 1.02)`: Era A **`+7.84% ± 2.82pp` (`t = +2.78`, `p = 0.0054`)** → Era B **`+8.44% ± 3.89pp` (`t = +2.17`, `p = 0.0299`)** (and survives tightening the outlier ratio cap from `1.15x` to `1.10x` → `+8.46%, t=+3.63` and `1.07x` → `+7.36%, t=+2.79`).
+  - `CleanMax O/U 2.5` caveat: Positive CLV in both eras (`+1.70%` / `+1.18%`), but Era B realized `-1.10% ± 2.07pp` (within variance of CLV).
+- **Tier-2 AH Steam-Move Decomposition (`N = 1,528`)**:
+  - `Same Line (AHCh == AHh)`: `N = 848` | `CLV = +1.62% (t=+7.32)` | `ROI = +4.96% ± 3.06pp`.
+  - **`Moved Favorable (Sharp Steam)`**: **`N = 465` (`68.4%` of moved lines!)** | **`ROI = +21.86% ± 3.96pp (t = +5.52, p < 1e-7)`**.
+  - `Moved Against`: `N = 215` (`31.6%`) | `ROI = -9.67% ± 6.34pp`.
+
+### 7.4 H4: Universal Low-Total Anti-Blowout Structural Spread (`[52%, 62%]`)
+
+- **Tier-1 Top-5**: Low (`<50% O2.5`) `73.3%` ($n=900$) vs. High (`>=58% O2.5`) `66.3%` ($n=662$) → **`+7.02pp`**.
+- **All Tier-2 (10 Unseen Leagues)**: Low `73.7%` ($n=2,100$) vs. High `65.9%` ($n=766$) → **`+7.74pp`**.
+- **All 15 European Leagues Pooled**: **`73.6%` ($n=3,000$) vs. `66.1%` ($n=1,428$) → `+7.46pp`**.
+
+---
+
+## 8. Explicit Methodological Boundaries
 
 - **Historical CSV Market Depth**: Open-source `football-data.co.uk` archives contain 3 primary markets (`1X2`, `O/U 2.5`, primary `AH`) without `BTTS` or alternate lines. This matches Rules #1–#3 and the `v1.1` CLV study exactly, while full 6-market joint score matrices are calibrated on live snapshots via The Odds API.
 - **2026/27 Live Season Data**: Football-Data ceased recording Pinnacle columns mid-2025/26; Era 3 (`26/27`, $n=608$) uses Shin-devigged market-average opening odds (`AvgH/AvgD/AvgA`, `Avg>2.5/Avg<2.5`).

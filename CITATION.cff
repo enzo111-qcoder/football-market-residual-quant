@@ -9,7 +9,7 @@ authors:
 repository-code: "https://github.com/enzo111-qcoder/football-market-residual-quant"
 url: "https://github.com/enzo111-qcoder/football-market-residual-quant"
 license: MIT
-version: "1.2.0"
+version: "1.3.0"
 date-released: "2026-12-09"
 keywords:
   - sports-analytics
@@ -20,11 +20,12 @@ keywords:
   - shin-model
   - power-devig
   - closing-line-value
+  - efficiency-frontier
   - backtesting
 abstract: >-
-  An open-source quantitative research framework investigating Top-5 European
-  football betting market microstructure across 11 seasons (17,676 matches).
-  Includes Shin, Power, Odds-Ratio, Proportional, and Additive (MWPO) de-vigging
-  benchmarks, a liquidity-weighted 4-parameter Bivariate Negative Binomial +
-  Draw-Tilt score-matrix solver, an empirically audited Decision Overlay, and a
-  zero-leakage opening-to-closing CLV and soft-book mispricing audit.
+  An open-source quantitative research framework investigating European football
+  betting market microstructure across 15 European leagues (35,916 opening-to-closing
+  matches / 107,748 outcomes over 19/20-25/26, plus 17,676 Top-5 League 11-season
+  matches). Includes 5-method de-vigging benchmarks, a liquidity-weighted 4-parameter
+  Bivariate Negative Binomial + Draw-Tilt solver, an audited Decision Overlay,
+  and cross-league CLV, soft-book mispricing, and AH steam-move studies.

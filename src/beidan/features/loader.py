@@ -1,11 +1,11 @@
-"""Downloader and loader for Football-Data.co.uk Top-5 League historical CSVs."""
+"""Downloader and loader for Football-Data.co.uk European League historical CSVs."""
 
 from __future__ import annotations
 
-import time
+from concurrent.futures import ThreadPoolExecutor, as_completed
 import urllib.request
 from pathlib import Path
-from typing import Dict, List, Optional, Sequence
+from typing import Dict, List, Optional, Sequence, Tuple
 
 import numpy as np
 import pandas as pd
@@ -18,9 +18,40 @@ LEAGUES: Dict[str, str] = {
     "F1": "Ligue 1",
 }
 
+TIER2_TOP_LEAGUES: Dict[str, str] = {
+    "N1": "Eredivisie",
+    "P1": "Primeira Liga",
+    "B1": "Belgian Pro League",
+    "T1": "Super Lig",
+}
+
+TIER2_DIV2_LEAGUES: Dict[str, str] = {
+    "E1": "Championship",
+    "E2": "League One",
+    "D2": "2. Bundesliga",
+    "SP2": "La Liga 2",
+    "I2": "Serie B",
+    "F2": "Ligue 2",
+}
+
+TIER2_LEAGUES: Dict[str, str] = {**TIER2_TOP_LEAGUES, **TIER2_DIV2_LEAGUES}
+ALL_15_LEAGUES: Dict[str, str] = {**LEAGUES, **TIER2_LEAGUES}
+
 DEFAULT_SEASONS: List[str] = ["2122", "2223", "2324", "2425", "2526"]
 
 BASE_URL = "https://www.football-data.co.uk/mmz4281/{season}/{league}.csv"
+
+
+def league_tier(league_code: str) -> str:
+    """Classify a Football-Data league code into Tier1_Top5, Tier2_TopDiv, or Tier2_Div2."""
+    code = league_code.upper()
+    if code in LEAGUES:
+        return "Tier1_Top5"
+    if code in TIER2_TOP_LEAGUES:
+        return "Tier2_TopDiv"
+    if code in TIER2_DIV2_LEAGUES:
+        return "Tier2_Div2"
+    return "Other"
 
 
 def default_cache_dir() -> Path:
@@ -33,10 +64,13 @@ def download_all_seasons(
     leagues: Sequence[str] = tuple(LEAGUES.keys()),
     cache_dir: Optional[Path] = None,
     force: bool = False,
+    max_workers: int = 8,
 ) -> Dict[str, Path]:
-    """Download and cache CSV files from football-data.co.uk (0 Odds API credits)."""
+    """Download and cache CSV files from football-data.co.uk in parallel (0 Odds API credits)."""
     root = cache_dir or default_cache_dir()
     downloaded: Dict[str, Path] = {}
+    pending: List[Tuple[str, str, Path]] = []
+
     for season in seasons:
         season_dir = root / season
         season_dir.mkdir(parents=True, exist_ok=True)
@@ -45,14 +79,26 @@ def download_all_seasons(
             key = f"{season}/{league}"
             if dest.exists() and dest.stat().st_size > 100 and not force:
                 downloaded[key] = dest
-                continue
-            url = BASE_URL.format(season=season, league=league)
-            req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
-            with urllib.request.urlopen(req, timeout=15) as resp:
-                raw = resp.read()
-            dest.write_bytes(raw)
-            downloaded[key] = dest
-            time.sleep(0.05)
+            else:
+                pending.append((season, league, dest))
+
+    def _fetch(item: Tuple[str, str, Path]) -> Tuple[str, Path]:
+        season, league, dest = item
+        url = BASE_URL.format(season=season, league=league)
+        req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
+        with urllib.request.urlopen(req, timeout=12) as resp:
+            raw = resp.read()
+        dest.write_bytes(raw)
+        return f"{season}/{league}", dest
+
+    if pending:
+        workers = max(1, min(max_workers, len(pending)))
+        with ThreadPoolExecutor(max_workers=workers) as pool:
+            futures = [pool.submit(_fetch, item) for item in pending]
+            for fut in as_completed(futures):
+                key, dest = fut.result()
+                downloaded[key] = dest
+
     return downloaded
 
 
@@ -71,7 +117,7 @@ def load_historical_matches(
     cache_dir: Optional[Path] = None,
     auto_download: bool = True,
 ) -> pd.DataFrame:
-    """Load and standardize Top-5 League historical matches with Pinnacle closing odds."""
+    """Load and standardize European League historical matches with Pinnacle closing odds."""
     root = cache_dir or default_cache_dir()
     if auto_download:
         download_all_seasons(seasons=seasons, leagues=leagues, cache_dir=root)
@@ -91,7 +137,6 @@ def load_historical_matches(
             df["date"] = _parse_dates(df["Date"])
             df = df.dropna(subset=["date"])
 
-            # Prefer Pinnacle closing odds; fallback to Pinnacle opening odds if closing missing.
             for tgt, close_col, open_col in [
                 ("pin_h", "PSCH", "PSH"),
                 ("pin_d", "PSCD", "PSD"),
@@ -138,7 +183,6 @@ def load_historical_matches(
     })
     out["hg"] = out["hg"].astype(int)
     out["ag"] = out["ag"].astype(int)
-    # Require valid Pinnacle 1X2 odds (> 1.01)
     valid_pin = (out["pin_h"] > 1.01) & (out["pin_d"] > 1.01) & (out["pin_a"] > 1.01)
     out = out.loc[valid_pin].sort_values(["date", "league", "home_team"]).reset_index(drop=True)
     return out

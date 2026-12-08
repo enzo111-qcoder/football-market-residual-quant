@@ -410,8 +410,160 @@ def make_devig_benchmark_7y() -> None:
     print(f"Saved {out}")
 
 
+def make_efficiency_frontier_15leagues() -> None:
+    """Generate v1.3 15-League European Market Efficiency Frontier & AH Steam-Move figure."""
+    # Exact verified numbers from v1_3_efficiency_frontier_report.json (N=35,916, 19/20-25/26)
+    leagues = [
+        ("E0", "Tier1", 2.70, 2.58, 2490),
+        ("F1", "Tier1", 2.71, 2.89, 2182),
+        ("SP1", "Tier1", 2.72, 2.80, 2465),
+        ("I1", "Tier1", 2.75, 2.78, 2475),
+        ("D1", "Tier1", 2.75, 2.70, 1985),
+        ("E1", "Div2", 3.10, 2.46, 3568),
+        ("D2", "Div2", 3.16, 2.78, 1919),
+        ("I2", "Div2", 3.17, 3.24, 2349),
+        ("SP2", "Div2", 3.27, 3.42, 2960),
+        ("T1", "TopDiv2", 3.32, 3.51, 2265),
+        ("P1", "TopDiv2", 3.32, 3.10, 1986),
+        ("N1", "TopDiv2", 3.36, 3.03, 1904),
+        ("E2", "Div2", 3.63, 2.73, 3309),
+        ("F2", "Div2", 3.65, 3.09, 2194),
+        ("B1", "TopDiv2", 3.69, 3.38, 1865),
+    ]
+    tier_style = {
+        "Tier1": ("#39d353", "Tier-1 Top-5 Leagues (n=11,597)"),
+        "TopDiv2": ("#58a6ff", "Tier-2 Top Divisions: N1/P1/B1/T1 (n=8,020)"),
+        "Div2": ("#f0883e", "Tier-2 Second Divisions: E1/E2/D2/SP2/I2/F2 (n=16,299)"),
+    }
+    label_offsets = {
+        "E0": (-0.018, -0.10),
+        "F1": (-0.025, +0.08),
+        "SP1": (+0.042, +0.065),
+        "I1": (+0.055, -0.01),
+        "D1": (+0.045, -0.08),
+        "E1": (+0.000, -0.10),
+        "D2": (+0.038, -0.05),
+        "I2": (-0.052, +0.04),
+        "SP2": (-0.058, +0.05),
+        "T1": (+0.052, -0.01),
+        "P1": (-0.050, +0.03),
+        "N1": (+0.042, -0.04),
+        "E2": (+0.000, -0.10),
+        "F2": (+0.042, -0.02),
+        "B1": (-0.025, +0.07),
+    }
+
+    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(15.2, 5.6), gridspec_kw={"width_ratios": [1.18, 1.32]})
+
+    # Left panel: 15-League Efficiency Frontier Scatter (Pin Closing Vig vs Open->Close Move TV)
+    ax1.axvspan(2.60, 2.86, color="#39d353", alpha=0.06, zorder=0)
+    ax1.axvspan(3.00, 3.80, color="#58a6ff", alpha=0.05, zorder=0)
+    ax1.axvline(2.93, color="#484f58", linestyle=":", linewidth=1.2)
+
+    plotted_tiers = set()
+    for code, tier, vig, tv, n_m in leagues:
+        color, lbl = tier_style[tier]
+        ax1.scatter(
+            vig,
+            tv,
+            s=n_m * 0.055,
+            color=color,
+            alpha=0.88,
+            edgecolors="#e6edf3",
+            linewidths=0.9,
+            zorder=4,
+            label=lbl if tier not in plotted_tiers else None,
+        )
+        plotted_tiers.add(tier)
+        dx, dy = label_offsets[code]
+        ax1.text(vig + dx, tv + dy, code, fontsize=8.0, fontweight="bold", color="#e6edf3", ha="center", va="center", zorder=5)
+
+    # Trend line across all 15 leagues
+    xs = np.array([x[2] for x in leagues])
+    ys = np.array([x[3] for x in leagues])
+    slope, intercept = np.polyfit(xs, ys, 1)
+    x_line = np.linspace(2.66, 3.74, 50)
+    ax1.plot(x_line, slope * x_line + intercept, color="#8b949e", linestyle="--", linewidth=1.3, alpha=0.85, zorder=2)
+
+    ax1.text(2.73, 3.80, "Tier-1 Liquid Core\n(Vig 2.70–2.75%)", ha="center", va="top", fontsize=8.0, color="#39d353", fontweight="bold")
+    ax1.text(3.38, 3.80, "Tier-2 Less-Liquid Frontier\n(Vig 3.10–3.69%, Higher Steam Volatility)", ha="center", va="top", fontsize=8.0, color="#79c0ff", fontweight="bold")
+
+    ax1.set_xlim(2.60, 3.82)
+    ax1.set_ylim(2.26, 3.88)
+    ax1.set_xlabel("Pinnacle Closing Overround / Vig (%, Inverse Liquidity Proxy)", fontsize=9.4, fontweight="bold")
+    ax1.set_ylabel("Mean Opening-to-Closing Prob Shift (TV, pp)", fontsize=9.4, fontweight="bold")
+    ax1.set_title("H1: 15-League European Efficiency Frontier (N = 35,916)", fontsize=10.8, fontweight="bold", pad=10)
+    ax1.grid(True, linestyle="--", alpha=0.5)
+    ax1.legend(loc="lower right", fontsize=7.4, frameon=True, facecolor="#0d1117", edgecolor="#30363d", markerscale=0.75)
+
+    # Right panel: Cross-Tier Alpha & Tier-2 AH Steam-Move Mechanism
+    cats = [
+        "All-15 1X2\n<2.0 (8.4k)",
+        "Tier-1 AH\n(N=651)",
+        "Tier-2 AH\n(N=1,528)",
+        "All-15 AH\n(N=2,179)",
+        "T2 Same\nLine (848)",
+        "T2 Steam!\n68.4% (465)",
+        "T2 Adverse\nMove (215)",
+    ]
+    rois = [+2.52, +4.70, +8.05, +7.05, +4.96, +21.86, -9.67]
+    ses = [0.85, 3.54, 2.28, 1.92, 3.06, 3.96, 6.34]
+    notes = ["t=+2.97*", "t=+1.33", "t=+3.53*", "t=+3.68*", "t=+1.62", "t=+5.52*", "t=-1.53"]
+    colors = ["#58a6ff", "#8b949e", "#39d353", "#39d353", "#79c0ff", "#f0883e", "#f85149"]
+
+    cx = np.arange(len(cats))
+    bars = ax2.bar(cx, rois, width=0.58, color=colors, alpha=0.92, yerr=ses, capsize=3.5, error_kw={"ecolor": "#c9d1d9", "lw": 1.1})
+    ax2.axhline(0.0, color="#e6edf3", linewidth=1.0)
+    ax2.axvline(3.5, color="#484f58", linestyle=":", linewidth=1.2)
+
+    for bar, r_val, se_val, nt in zip(bars, rois, ses, notes):
+        if r_val >= 0:
+            y_txt = r_val + se_val + 0.55
+            va = "bottom"
+        else:
+            y_txt = r_val - se_val - 0.65
+            va = "top"
+        ax2.text(
+            bar.get_x() + bar.get_width() / 2,
+            y_txt,
+            f"{r_val:+.1f}%\n({nt})",
+            ha="center",
+            va=va,
+            fontsize=7.1,
+            fontweight="bold",
+            color="#e6edf3",
+        )
+
+    ax2.text(1.5, 35.0, "Cross-Tier Realized Alpha\n(Power 1X2 & CleanMax AH >=1.02)", ha="center", va="top", fontsize=8.0, color="#39d353", fontweight="bold")
+    ax2.text(5.0, 35.0, "Tier-2 AH Steam Decomposition\n(68.4% Favorable Line Shifts)", ha="center", va="top", fontsize=8.0, color="#f0883e", fontweight="bold")
+
+    ax2.set_xticks(cx)
+    ax2.set_xticklabels(cats, fontsize=7.8)
+    ax2.set_ylim(-21.5, 36.8)
+    ax2.set_ylabel("Realized Flat-Stake ROI +/- 1 SE (%)", fontsize=9.4, fontweight="bold")
+    ax2.set_title("H3: Cross-Tier Multi-Book Alpha & AH Steam-Move Decomposition", fontsize=10.8, fontweight="bold", pad=10)
+    ax2.grid(True, axis="y")
+
+    fig.suptitle("v1.3 European Football Market Efficiency Frontier: 15 Leagues, 35,916 Matches (19/20–25/26)", fontsize=12.8, fontweight="bold", y=0.99)
+    plt.tight_layout(rect=[0, 0.048, 1, 0.94])
+    fig.text(
+        0.5,
+        0.026,
+        "*p < 0.005 (two-sided). H2 Out-of-Domain (72,957 Tier-2 outcomes): Power Law wins LL/Brier/ECE (0.417pp vs Shin 0.481pp). H4 Low-Total Spread: +7.02pp (T1) & +7.74pp (T2).",
+        ha="center",
+        fontsize=7.5,
+        color="#8b949e",
+    )
+    fig.text(0.985, 0.005, ATTRIBUTION, ha="right", fontsize=7.5, color="#6e7681")
+    out = ASSETS_DIR / "efficiency_frontier_15leagues.png"
+    fig.savefig(out, dpi=300)
+    plt.close(fig)
+    print(f"Saved {out}")
+
+
 if __name__ == "__main__":
     make_factor_backtest_11y()
     make_parlay_stress_test_10y()
     make_clv_softbook_audit_7y()
     make_devig_benchmark_7y()
+    make_efficiency_frontier_15leagues()

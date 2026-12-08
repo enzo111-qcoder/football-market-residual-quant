@@ -1,11 +1,11 @@
-# Top-5 European Football Market-Implied Quant Strategy: Pinnacle Shin De-Vigging, Low-Total Anti-Blowout Alpha & 10-Year Backtest (17,676 Matches)
+# European Football Market-Implied Quant Strategy: 15-League Efficiency Frontier, De-Vigging Microstructure & CLV Audit (35,916 Matches)
 
 [![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-blue.svg)](https://www.python.org/downloads/)
-[![Release: v1.2.0](https://img.shields.io/badge/release-v1.2.0-purple.svg)](https://github.com/enzo111-qcoder/football-market-residual-quant/releases/tag/v1.2.0)
-[![Tests: 199 Passed](https://img.shields.io/badge/tests-199%20passed-brightgreen.svg)](tests/)
+[![Release: v1.3.0](https://img.shields.io/badge/release-v1.3.0-purple.svg)](https://github.com/enzo111-qcoder/football-market-residual-quant/releases/tag/v1.3.0)
+[![Tests: 201 Passed](https://img.shields.io/badge/tests-201%20passed-brightgreen.svg)](tests/)
 [![Code Style: Ruff](https://img.shields.io/badge/code%20style-ruff-000000.svg)](ruff.toml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
-[![Backtest: 17,676 Matches](https://img.shields.io/badge/backtest-17%2C676%20matches%20(11%20seasons)-orange.svg)](docs/STRATEGY.md)
+[![Dataset: 35,916 Matches (15 Leagues)](https://img.shields.io/badge/dataset-35%2C916%20matches%20(15%20leagues)-orange.svg)](docs/STRATEGY.md)
 
 A production-tested, market-implied quantitative football modeling and decision-overlay framework for the **Top-5 European Leagues** (Premier League, La Liga, Serie A, Bundesliga, Ligue 1).
 
@@ -98,6 +98,28 @@ Key `v1.2` findings (full tables & Era A vs. Era B split in [`docs/STRATEGY.md`]
 
 ---
 
+## `v1.3` Cross-League European Market Efficiency Frontier (`15 Leagues`, `35,916` Matches, `107,748` Outcomes)
+
+Expanding beyond the Top-5 Leagues (`N = 11,597`) across **10 unseen secondary European leagues** (`E1, E2, D2, SP2, I2, F2, N1, P1, B1, T1`; `N = 24,319`, `72,957` out-of-domain outcomes over `19/20–25/26`, 0 API credits), `v1.3` tests four falsifiable market-microstructure hypotheses (`beidan/features/efficiency_frontier.py`):
+
+![v1.3 15-League European Football Market Efficiency Frontier](docs/assets/efficiency_frontier_15leagues.png)
+
+| European Tier (`19/20–25/26`) | Matches | Pin Close Vig | Open→Close Move (TV) | `Power 1X2 < 2.0` (`EV≥1.00`) | `CleanMax AH` (`EV≥1.02`) | `CleanMax O/U 2.5` (`EV≥1.00`) |
+| :--- | :---: | :---: | :---: | :--- | :--- | :--- |
+| **Tier-1 Top-5** (`E0,D1,I1,SP1,F1`) | 11,597 | `2.73%` | `2.75pp` | `N=4,137` \| `CLV +1.07%` \| **`+2.50%` (`t=+2.12`)** | `N=651` \| `CLV +2.41%` \| `+4.70%` (`t=+1.33`) | `N=4,339` \| `CLV +1.30%` \| `+1.17%` |
+| **Tier-2 Top Div** (`N1,P1,B1,T1`) | 8,020 | `3.42%` | `3.27pp` | `N=2,037` \| `CLV +0.99%` \| **`+4.30%` (`t=+2.67`)** | `N=555` \| `CLV +1.33%` \| **`+9.21%` (`t=+2.37`)** | `N=2,359` \| `CLV +1.55%` \| `+0.10%` |
+| **Tier-2 Div 2** (`E1,E2,D2,SP2,I2,F2`) | 16,299 | `3.33%` | `2.92pp` | `N=2,214` \| `CLV +0.86%` \| `+0.92%` (`t=+0.51`) | `N=973` \| `CLV +1.76%` \| **`+7.38%` (`t=+2.62`)** | `N=4,157` \| `CLV +1.49%` \| `+2.94%` (`t=+1.94`) |
+| **All Tier-2 Combined (10 Leagues)** | 24,319 | `3.36%` | `3.04pp` | `N=4,251` \| `CLV +0.92%` \| **`+2.54%` (`t=+2.08`)** | `N=1,528` \| `CLV +1.62%` \| **`+8.05%` (`t=+3.53, p=0.0004`)** | `N=6,516` \| `CLV +1.51%` \| `+1.91%` |
+| **All 15 Leagues Pooled** | **35,916** | `3.15%` | `2.94pp` | **`N=8,388` \| `CLV +0.99% (t=+14.8)` \| `+2.52% ± 0.85pp` (`t=+2.97, p=0.0029`)** | **`N=2,179` \| `CLV +1.86% (t=+10.0)` \| `+7.05% ± 1.92pp` (`t=+3.68, p=0.0002`)** | `N=10,855` \| `CLV +1.43% (t=+24.0)` \| `+1.62% ± 0.93pp` |
+
+Four core `v1.3` proofs (full per-league frontier & Era A vs. Era B tables in [`docs/STRATEGY.md`](docs/STRATEGY.md#7-v13-cross-league-european-market-efficiency-frontier-15-leagues-35916-matches)):
+- **H1 (Liquidity Ladder)**: Pinnacle closing overround cleanly splits Europe into Tier-1 (`2.70%–2.75%`) vs. Tier-2 (`3.10%–3.69%`, `+63 bps` wider), accompanied by steeper opening→closing probability shifts (`3.04pp` vs. `2.75pp`, up to `3.51pp` in `T1` and `3.42pp` in `SP2`).
+- **H2 (Out-of-Domain De-Vig Triple Crown on `72,957` Unseen Tier-2 Outcomes)**: `Power Law` wins **all three metrics** completely out-of-domain — LogLoss (`1.00713`), Brier (`0.60279`), and 10-bin ECE (**`0.417pp`** vs. `Shin` `0.481pp` vs. `Proportional` `0.728pp`), while revealing much steeper favorite-longshot bias in Tier-2 (`+4.41pp` strong-favorite error under Proportional).
+- **H3 (Tier-2 AH Steam-Move Mechanism)**: Why does Tier-2 `CleanMax AH (EV ≥ 1.02)` earn **`+8.05%` (`t=+3.53`, `p=0.0004`)**—holding in **both Era A (`+7.84%`, `t=+2.78`) and Era B (`+8.44%`, `t=+2.17`)**, and surviving stricter `<= 1.10x` / `<= 1.07x` caps? Decomposing closing handicap shifts (`AHCh != AHh`) proves **`68.4%`** (`465` vs. `215`) of line shifts move **in our favor** (sharp steam already partially priced into Pinnacle opening while soft books lag!), returning **`+21.86% ± 3.96pp` (`t = +5.52`, `p < 1e-7`)** vs. `-9.67%` on adverse moves!
+- **H4 (Universal Football Structural Law)**: Inside `[52%, 62%]`, low-total (`<50% O2.5`) vs. high-total (`≥58% O2.5`) anti-blowout separation replicates nearly identically out-of-domain: **`73.3%` vs. `66.3%` (`+7.02pp`) in Tier-1** and **`73.7%` vs. `65.9%` (`+7.74pp`) across 10 unseen Tier-2 leagues** (`+7.46pp` pooled across `4,428` matches).
+
+---
+
 ## Falsified Hypotheses (What We Explicitly Rejected or Retired)
 
 To prevent overfitting and narrative bias, every candidate feature was audited across chronological walk-forward tests (`21/22–25/26`) and full 10-season dual-era checks (`16/17–25/26`). Full chronological notes live in [`docs/RESEARCH_LOG.md`](docs/RESEARCH_LOG.md):
@@ -135,14 +157,14 @@ python3 -m venv .venv && source .venv/bin/activate
 pip install -e ".[dev]"
 ```
 
-### 2. Run Verification Suite (199 Unit & E2E Tests + Lint)
+### 2. Run Verification Suite (201 Unit & E2E Tests + Lint)
 ```bash
 ruff check src tests scripts
 pytest tests/ -q
 ```
 
-### 3. Reproduce the Backtests, `v1.1` CLV Audit, `v1.2` De-Vig Benchmark & Charts (`0` API Credits)
-All historical Top-5 League data is automatically fetched from open-source `football-data.co.uk` archives and cached locally under `data/football_data/`:
+### 3. Reproduce All Studies (`v1.0`–`v1.3`, `35,916` Matches, `0` API Credits)
+All historical European League data is automatically fetched in parallel from open-source `football-data.co.uk` archives and cached locally under `data/football_data/`:
 ```bash
 # Phase 1: Walk-forward ablation & controlled tie-breaker audit (21/22–25/26)
 python3 scripts/run_feature_backtest.py
@@ -155,6 +177,9 @@ python3 scripts/run_clv_softbook_study.py
 
 # v1.2 Study: 5-method de-vigging calibration & downstream line-shopping benchmark
 python3 scripts/run_devig_benchmark.py
+
+# v1.3 Study: 15-league European efficiency frontier (35,916 matches, H1–H4 + AH steam audit)
+python3 scripts/run_efficiency_frontier.py
 
 # Regenerate all 300-DPI README figures
 python3 scripts/generate_charts.py
@@ -193,14 +218,15 @@ THE_ODDS_API_KEY="your_key" python3 scripts/fetch_pinnacle_odds.py \
 │   ├── run_external_backtest_ac.py    # 11-season opening-line + 10Y parlay stress test
 │   ├── run_clv_softbook_study.py      # v1.1 7-season CLV & soft-book mispricing audit
 │   ├── run_devig_benchmark.py         # v1.2 5-method de-vigging calibration benchmark
+│   ├── run_efficiency_frontier.py     # v1.3 15-league efficiency frontier (35,916 matches)
 │   └── generate_charts.py             # Reproducible Matplotlib visualization generator
 ├── src/beidan/
 │   ├── common/types.py                # Immutable inter-agent data contracts
 │   ├── data_prep/                     # Validation, freshness & overround quarantine gates
 │   ├── match_analysis/                # 5-method devigging, 4-param NB+Draw-Tilt TRF solver
-│   ├── features/                      # Decision Overlay, CLV audit & de-vig benchmark
+│   ├── features/                      # Decision Overlay, CLV, de-vig & 15-league frontier
 │   └── betting_rec/                   # Optional ticket mapping & backfill evaluation
-└── tests/                             # 199 unit, boundary, pairwise & E2E tests
+└── tests/                             # 201 unit, boundary, pairwise & E2E tests
 ```
 
 ---
@@ -214,8 +240,8 @@ If you reference this framework, empirical findings, or data-hygiene methodology
 ```bibtex
 @software{dong2026football_market_residual_quant,
   author       = {Dong, Enzo},
-  title        = {Top-5 European Football Market-Implied Quant Strategy: De-Vigging Microstructure, Anti-Blowout Overlay \& CLV Audit},
-  version      = {1.2.0},
+  title        = {European Football Market-Implied Quant Strategy: 15-League Efficiency Frontier, De-Vigging Microstructure \& CLV Audit},
+  version      = {1.3.0},
   year         = {2026},
   month        = dec,
   url          = {https://github.com/enzo111-qcoder/football-market-residual-quant},
