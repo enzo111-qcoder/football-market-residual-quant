@@ -104,9 +104,60 @@ External Stress Test C (`16/17–25/26`, pure Pinnacle opening lines, 3-day matc
 
 ---
 
-## 5. Explicit Methodological Boundaries & `v1.1` Roadmap
+## 5. `v1.1` Opening-to-Closing CLV Audit, Soft-Book Mispricing & Longshot Calibration
 
-- **Historical CSV Market Depth**: Open-source `football-data.co.uk` archives contain 3 primary markets (`1X2`, `O/U 2.5`, primary `AH`) without `BTTS` or alternate lines. This matches Rules #1–#3 exactly, while full 6-market joint score matrices are calibrated on live snapshots via The Odds API.
+Implemented in [`src/beidan/features/clv_audit.py`](../src/beidan/features/clv_audit.py) and reproducible via `python3 scripts/run_clv_softbook_study.py` across **7 consecutive Top-5 League seasons (`19/20–25/26`, $N = 11,597$ matches, 0 API credits)**.
+
+### 5.1 Upstream Data-Hygiene Guard
+Public historical odds feeds contain sporadic scraper glitches and cross-handicap line mismatches that can severely distort naive backtests. Before running our `v1.1` experiments, raw `MaxAHA` backtests produced a spurious `+222%` ROI (`p=0.0000`) caused by **37 corrupted Football-Data.co.uk rows (`2025-11-28` to `2025-12-01`) where `MaxAHA` was logged as `22.00`** across all five leagues.
+
+Accordingly, `clv_audit.py` enforces a deterministic 2-way sanity guard (`odds / Pin_open <= 1.15`, `AH <= 3.50`, `O/U <= 4.00`) and logs every purged quote (`MaxAH: 40`, `B365AH: 2`, `O/U 2.5: 180`).
+
+### 5.2 Pure Pinnacle Opening vs. Multi-Book Line Shopping (`19/20–25/26`)
+
+All decisions are strictly triggered on pre-match **opening** quotes (`EV_open = Book_open * P_Pinnacle_Shin_open >= threshold`), then evaluated against Shin-devigged **Pinnacle closing** probabilities (`CLV = Book_open * P_Pinnacle_Shin_close - 1`) and exact realized flat-stake ROI (including half-win / half-loss / push settlement for quarter-line Asian Handicaps):
+
+| Experiment / Strategy | `N` | Avg Odds | Opening→Closing CLV (`t-stat`) | Favorable Close | Realized ROI ± SE (`t-stat`, `p-val`) |
+| :--- | :---: | :---: | :---: | :---: | :---: |
+| `Pin_Open`: `#1 Strong Anchor (>=68% 1X2)` | 1,863 | `1.30` | `-2.02%` (`-21.60`) | `29.8%` | `-1.75% ± 1.30pp` (`-1.34`, `0.1799`) |
+| `Pin_Open`: `#2 SP1/I1 Low-O2.5 Underdog AH` | 773 | `1.98` | `-1.43%` (`-6.39`) | `40.4%` | `-2.02% ± 3.27pp` (`-0.62`, `0.5371`) |
+| `B365AH`: `All AH (EV >= 1.00)` | 240 | `1.95` | `-1.79%` (`-3.78`) | `52.1%` | `+0.19% ± 5.67pp` (`+0.03`, `0.9733`) |
+| `CleanMaxAH`: `All AH (EV >= 1.00)` | 4,898 | `1.99` | `+0.19%` (`+1.75`) | `57.7%` | `+0.95% ± 1.28pp` (`+0.74`, `0.4576`) |
+| `CleanMaxAH`: `Underdog AH (EV >= 1.00)` | 2,485 | `1.99` | **`+0.37%` (`+2.50`)** | `56.3%` | `+1.90% ± 1.79pp` (`+1.06`, `0.2894`) |
+| `CleanMaxAH`: `All AH (EV >= 1.02)` | 651 | `2.01` | **`+2.41%` (`+7.17`)** | **`68.8%`** | **`+4.70% ± 3.54pp`** (`+1.33`, `0.1846`) |
+| `CleanMaxAH`: `Underdog AH (EV >= 1.02)` | 276 | `2.02` | **`+3.03%` (`+6.32`)** | **`68.8%`** | **`+7.28% ± 5.29pp`** (`+1.38`, `0.1684`) |
+| `CleanMax O/U 2.5`: `EV >= 1.00` | 4,339 | `1.93` | **`+1.30%` (`+13.68`)** | `60.3%` | `+1.17% ± 1.46pp` (`+0.80`, `0.4215`) |
+| `CleanMax O/U 2.5`: `EV >= 1.02` | 590 | `2.04` | **`+3.07%` (`+11.13`)** | **`71.2%`** | `+1.74% ± 4.11pp` (`+0.42`, `0.6724`) |
+| `MarketMax 1X2`: `Odds [1.0, 2.0), EV >= 1.00` | 3,091 | `1.60` | **`+0.95%` (`+9.27`)** | `58.6%` | **`+2.64% ± 1.39pp`** (`+1.91`, `0.0566`) |
+| `MarketMax 1X2`: `Odds [1.0, 2.0), EV >= 1.02` | 408 | `1.66` | **`+3.21%` (`+10.90`)** | **`72.5%`** | **`+4.90% ± 4.01pp`** (`+1.22`, `0.2211`) |
+| `MarketMax 1X2`: `Odds [5.0, inf), EV >= 1.00` | 2,052 | `8.84` | `+1.65%` (`+4.47`) | `52.1%` | **`-5.75% ± 5.95pp`** (`-0.97`, `0.3333`) |
+
+### 5.3 Mechanism: Residual Favorite-Longshot Bias & Retail Vig Shading Asymmetry (`N = 34,791` Outcomes)
+
+| Probability Bucket | Outcomes ($N$) | Pinnacle Shin Close | Actual Hit Rate | Calibration Error | `B365` Mean EV | `MarketAvg` Mean EV | `MarketMax` `P(EV >= 1.00)` |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| **Strong Fav (`>=68%`)** | 1,866 | `76.18%` | `76.74%` | **`+0.56pp`** | `0.9688` (`3.1%` vig) | `0.9754` (`2.5%` vig) | **`54.0%`** |
+| **Mid Fav (`50–68%`)** | 4,159 | `58.01%` | `58.76%` | **`+0.75pp`** | `0.9608` (`3.9%` vig) | `0.9718` (`2.8%` vig) | **`53.7%`** |
+| **Balanced (`30–50%`)** | 9,567 | `38.00%` | `38.03%` | `+0.03pp` | `0.9513` (`4.9%` vig) | `0.9590` (`4.1%` vig) | `35.2%` |
+| **Underdog (`15–30%`)** | 15,646 | `23.98%` | `23.79%` | `-0.19pp` | `0.9374` (`6.3%` vig) | `0.9388` (`6.1%` vig) | `31.2%` |
+| **Longshot (`<15%`)** | 3,553 | `10.55%` | `10.16%` | **`-0.39pp`** | **`0.8669` (`13.3%` vig)** | **`0.8781` (`12.2%` vig)** | `32.6%` |
+
+Because Shin devigging leaves a residual `-0.39pp` overestimation in the `<15%` tail, a `10.0x` longshot suffers `-3.9%` systematic ROI drag—fully explaining why `MarketMax 1X2 (Odds >= 5.0)` records `-5.75%` realized ROI despite nominal `+1.65%` Shin CLV. Execution must therefore cap decimal odds (`< 2.0` on 1X2 or `~2.0` on 2-way AH / O/U lines).
+
+### 5.4 Cross-Era Stability & Market Tightening Audit (`19/20–21/22` vs. `22/23–25/26`)
+
+| Multi-Book Strategy | Era A: `19/20–21/22` (`5,369` matches) | Era B: `22/23–25/26` (`6,228` matches) |
+| :--- | :--- | :--- |
+| `Max 1X2 (<2.0, EV >= 1.00)` | `N=1,727` \| `CLV +1.17% (t=+8.03)` \| `ROI +1.69% ± 1.87pp` | `N=1,364` \| `CLV +0.67% (t=+4.77)` \| `ROI +3.86% ± 2.07pp` |
+| `CleanMax AH (EV >= 1.02)` | `N=476` \| `CLV +2.33% (t=+5.61)` \| `ROI +4.14% ± 4.13pp` | `N=175` \| `CLV +2.61% (t=+4.72)` \| `ROI +6.23% ± 6.87pp` |
+| `CleanMax O/U 2.5 (EV >= 1.00)` | `N=2,756` \| `CLV +1.19% (t=+9.84)` \| `ROI +1.27% ± 1.80pp` | `N=1,583` \| `CLV +1.50% (t=+9.73)` \| `ROI +1.01% ± 2.49pp` |
+
+All three markets maintain positive CLV (`t = +4.72` to `+9.84`) and positive realized ROI in both eras. Meanwhile, opportunity frequency on `CleanMax AH (EV >= 1.02)` tightened from `~159/season` in Era A to `~44/season` in Era B—reflecting sharper soft-book feeds post-2022—while per-bet CLV quality (`+2.61%` vs. `+2.33%`) remained intact.
+
+---
+
+## 6. Explicit Methodological Boundaries
+
+- **Historical CSV Market Depth**: Open-source `football-data.co.uk` archives contain 3 primary markets (`1X2`, `O/U 2.5`, primary `AH`) without `BTTS` or alternate lines. This matches Rules #1–#3 and the `v1.1` CLV study exactly, while full 6-market joint score matrices are calibrated on live snapshots via The Odds API.
 - **2026/27 Live Season Data**: Football-Data ceased recording Pinnacle columns mid-2025/26; Era 3 (`26/27`, $n=608$) uses Shin-devigged market-average opening odds (`AvgH/AvgD/AvgA`, `Avg>2.5/Avg<2.5`).
-- **Retail Mispricing Capture**: External CSVs do not include retail fixed-odds lottery archives; simulated retail curves represent a conservative uniform-vig lower bound rather than selective mispricing capture.
-- **Planned `v1.1` Enhancement (from community feedback)**: Add a dedicated opening-to-closing **Closing Line Value (CLV)** audit script benchmarking sub-slice opening quotes (`PSH/PAHA`) directly against Pinnacle closing prices (`PSCH/PCAHA`) on held-out seasons.
+- **Execution Friction & Account Limiting**: `MarketMax` represents the theoretical best price across all tracked bookmakers at the opening snapshot. Live capture requires multi-account access, fast execution before soft books copy Pinnacle moves, and awareness of soft-book stake limits.

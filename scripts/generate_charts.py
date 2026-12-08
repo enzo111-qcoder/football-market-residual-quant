@@ -172,6 +172,148 @@ def make_parlay_stress_test_10y() -> None:
     print(f"Saved {out}")
 
 
+def make_clv_softbook_audit_7y() -> None:
+    """Generate v1.1 7-season CLV & Soft-Book Mispricing + Longshot Calibration figure."""
+    from matplotlib.patches import Patch
+
+    labels = [
+        "Pin Open #1\nAnchor (>=68%)",
+        "Pin Open #2\nSP1/I1 AH",
+        "Max 1X2\nOdds <2.0",
+        "CleanMax\nO/U 2.5 >=1.00",
+        "CleanMax AH\nAll >=1.02",
+        "CleanMax AH\nUnderdog >=1.02",
+        "Max 1X2 >=5.0\n(Longshot Trap)",
+    ]
+    clv_vals = [-2.02, -1.43, +0.95, +1.30, +2.41, +3.03, +1.65]
+    clv_ts = ["t=-21.6", "t=-6.4", "t=+9.3", "t=+13.7", "t=+7.2", "t=+6.3", "t=+4.5"]
+    roi_vals = [-1.75, -2.02, +2.64, +1.17, +4.70, +7.28, -5.75]
+
+    x = np.arange(len(labels))
+    w = 0.36
+
+    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(15.0, 5.5), gridspec_kw={"width_ratios": [1.58, 1.0]})
+
+    # Left panel: Opening-to-Closing CLV vs Realized ROI
+    clv_colors = ["#f85149" if v < 0 else "#58a6ff" for v in clv_vals]
+    roi_colors = ["#8b949e" if i < 2 else ("#39d353" if v >= 0 else "#f0883e") for i, v in enumerate(roi_vals)]
+
+    b_clv = ax1.bar(x - w / 2 - 0.015, clv_vals, w, color=clv_colors)
+    b_roi = ax1.bar(x + w / 2 + 0.015, roi_vals, w, color=roi_colors, alpha=0.92)
+    ax1.axhline(0.0, color="#e6edf3", linewidth=1.0)
+    ax1.axvline(1.5, color="#484f58", linestyle=":", linewidth=1.2)
+    ax1.axvline(5.5, color="#f0883e", linestyle=":", linewidth=1.2, alpha=0.8)
+
+    for i, (bar, t_txt) in enumerate(zip(b_clv, clv_ts)):
+        h = bar.get_height()
+        va = "bottom" if h >= 0 else "top"
+        off = 0.30 if h >= 0 else -0.35
+        x_shift = -0.05 if i in (1, 3) else -0.02
+        ax1.text(
+            bar.get_x() + bar.get_width() / 2 + x_shift,
+            h + off,
+            f"{h:+.1f}%\n({t_txt})",
+            ha="center",
+            va=va,
+            fontsize=6.8,
+            fontweight="bold",
+            color="#c9d1d9",
+        )
+    for i, bar in enumerate(b_roi):
+        h = bar.get_height()
+        va = "bottom" if h >= 0 else "top"
+        off = 0.30 if h >= 0 else -0.35
+        x_shift = 0.05 if i in (1, 3) else 0.02
+        ax1.text(
+            bar.get_x() + bar.get_width() / 2 + x_shift,
+            h + off,
+            f"{h:+.1f}%",
+            ha="center",
+            va=va,
+            fontsize=7.5,
+            fontweight="bold",
+            color="#e6edf3",
+        )
+
+    ax1.text(0.5, 9.7, "Pure Pinnacle\n(Cannot Beat Close)", ha="center", va="top", fontsize=8.2, color="#f85149", fontweight="bold")
+    ax1.text(3.5, 9.7, "Multi-Book Line Shopping\n(Positive CLV & ROI Across Eras)", ha="center", va="top", fontsize=8.2, color="#39d353", fontweight="bold")
+    ax1.text(6.0, 9.7, "Tail Drag", ha="center", va="top", fontsize=8.2, color="#f0883e", fontweight="bold")
+
+    ax1.set_xticks(x)
+    ax1.set_xticklabels(labels, fontsize=8.0)
+    ax1.set_ylim(-8.5, 10.6)
+    ax1.set_ylabel("CLV / Realized Flat-Stake ROI (%)", fontsize=9.8, fontweight="bold")
+    ax1.set_title("Opening-to-Closing CLV vs. Realized ROI (19/20–25/26, N = 11,597)", fontsize=11.0, fontweight="bold", pad=10)
+    ax1.grid(True, axis="y")
+    legend_handles = [
+        Patch(facecolor="#58a6ff", label="Positive CLV (Soft-Book vs. Pin Close)"),
+        Patch(facecolor="#39d353", label="Positive Realized Flat-Stake ROI"),
+        Patch(facecolor="#f85149", label="Negative CLV (Pure Pinnacle Open)"),
+        Patch(facecolor="#f0883e", label="Longshot Tail ROI Drag"),
+    ]
+    ax1.legend(handles=legend_handles, loc="lower left", fontsize=7.6, frameon=True, facecolor="#0d1117", edgecolor="#30363d")
+
+    # Right panel: Why Longshots Fail (Retail Vig Shading + Shin Calibration Error)
+    buckets = ["Strong Fav\n(>=68%)", "Mid Fav\n(50–68%)", "Balanced\n(30–50%)", "Underdog\n(15–30%)", "Longshot\n(<15%)"]
+    bx = np.arange(len(buckets))
+    b365_vig = [3.12, 3.92, 4.87, 6.26, 13.31]  # (1 - mean_EV) * 100
+    avg_vig = [2.46, 2.82, 4.10, 6.12, 12.19]
+    shin_err = [+0.56, +0.75, +0.03, -0.19, -0.39]  # Actual Hit - Shin Closing (pp)
+
+    bw = 0.32
+    ax2.bar(bx - bw / 2, b365_vig, bw, color="#f85149", alpha=0.82, label="Bet365 Effective Vig (%)")
+    ax2.bar(bx + bw / 2, avg_vig, bw, color="#f0883e", alpha=0.82, label="Market Avg Effective Vig (%)")
+
+    for i, v in enumerate(b365_vig):
+        y_pos = v + 0.32 if i != 3 else v + 0.55
+        ax2.text(bx[i] - bw / 2, y_pos, f"{v:.1f}%", ha="center", va="bottom", fontsize=7.4, color="#ff7b72", fontweight="bold")
+
+    ax2_twin = ax2.twinx()
+    ax2_twin.spines["top"].set_visible(False)
+    ax2_twin.spines["right"].set_color("#58a6ff")
+    ax2_twin.axhline(0.0, color="#58a6ff", linestyle="--", linewidth=0.9, alpha=0.45)
+    ax2_twin.plot(bx, shin_err, color="#58a6ff", marker="o", linewidth=2.4, markersize=6.5, label="Shin Close Bias: Actual - Fair (pp)")
+
+    err_offsets = [
+        (0.0, +0.09, "bottom"),
+        (0.0, +0.09, "bottom"),
+        (+0.20, +0.09, "bottom"),
+        (0.0, -0.11, "top"),
+        (0.0, -0.11, "top"),
+    ]
+    for i, (e, (dx, dy, va)) in enumerate(zip(shin_err, err_offsets)):
+        ax2_twin.text(bx[i] + dx, e + dy, f"{e:+.2f}pp", ha="center", va=va, fontsize=7.8, color="#79c0ff", fontweight="bold")
+
+    ax2.set_xticks(bx)
+    ax2.set_xticklabels(buckets, fontsize=8.3)
+    ax2.set_ylim(0, 16.5)
+    ax2_twin.set_ylim(-0.85, 1.35)
+    ax2.set_ylabel("Retail Effective Vig vs. Pinnacle Fair (%)", color="#f85149", fontsize=9.3, fontweight="bold")
+    ax2_twin.set_ylabel("Pinnacle Closing Shin Calibration Error (pp)", color="#58a6ff", fontsize=9.3, fontweight="bold")
+    ax2.set_title("Mechanism: Retail Vig Shading & Shin Longshot Bias", fontsize=11.0, fontweight="bold", pad=10)
+    ax2.grid(True, axis="y")
+
+    h1, l1 = ax2.get_legend_handles_labels()
+    h2, l2 = ax2_twin.get_legend_handles_labels()
+    ax2.legend(h1 + h2, l1 + l2, loc="upper left", fontsize=7.9, frameon=True, facecolor="#0d1117", edgecolor="#30363d")
+
+    fig.suptitle("v1.1 Opening-to-Closing CLV Audit, Soft-Book Mispricing & Favorite-Longshot Calibration", fontsize=13, fontweight="bold", y=0.99)
+    plt.tight_layout(rect=[0, 0.02, 1, 0.94])
+    fig.text(
+        0.5,
+        0.005,
+        "Zero-leakage opening-line audit (19/20–25/26, N=11,597 matches, 34,791 outcomes). Upstream Football-Data.co.uk scraper glitches (e.g., 37 rows with MaxAHA=22.00) explicitly purged.",
+        ha="center",
+        fontsize=8,
+        color="#8b949e",
+    )
+    out = ASSETS_DIR / "clv_softbook_audit_7y.png"
+    fig.savefig(out, dpi=300)
+    plt.close(fig)
+    print(f"Saved {out}")
+
+
 if __name__ == "__main__":
     make_factor_backtest_11y()
     make_parlay_stress_test_10y()
+    make_clv_softbook_audit_7y()

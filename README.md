@@ -1,7 +1,8 @@
 # Top-5 European Football Market-Implied Quant Strategy: Pinnacle Shin De-Vigging, Low-Total Anti-Blowout Alpha & 10-Year Backtest (17,676 Matches)
 
 [![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-blue.svg)](https://www.python.org/downloads/)
-[![Tests: 190 Passed](https://img.shields.io/badge/tests-190%20passed-brightgreen.svg)](tests/)
+[![Release: v1.1.0](https://img.shields.io/badge/release-v1.1.0-purple.svg)](https://github.com/enzo111-qcoder/football-market-residual-quant/releases/tag/v1.1.0)
+[![Tests: 194 Passed](https://img.shields.io/badge/tests-194%20passed-brightgreen.svg)](tests/)
 [![Code Style: Ruff](https://img.shields.io/badge/code%20style-ruff-000000.svg)](ruff.toml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 [![Backtest: 17,676 Matches](https://img.shields.io/badge/backtest-17%2C676%20matches%20(11%20seasons)-orange.svg)](docs/STRATEGY.md)
@@ -52,6 +53,30 @@ Full mathematical derivations and controlled experiments are documented in [**`d
 
 ---
 
+## `v1.1` Opening-to-Closing CLV Audit & Soft-Book Mispricing Study (`19/20–25/26`, `N = 11,597`)
+
+Directly answering peer-review questions on **Closing Line Value (CLV)** (`r/algobetting`), `v1.1` benchmarks strictly pre-match opening quotes against **Shin-devigged Pinnacle closing prices** across `11,597` Top-5 League matches (`19/20–25/26`), using exact quarter-line Asian Handicap settlement (`beidan/features/clv_audit.py`).
+
+![v1.1 Opening-to-Closing CLV Audit & Soft-Book Mispricing](docs/assets/clv_softbook_audit_7y.png)
+
+| Execution Venue & Rule (Opening-Line Trigger, 0 Leakage) | `N` | Avg Odds | Opening→Closing CLV (`t-stat`) | Favorable Close | Realized ROI ± SE (`t`, `p`) |
+| :--- | :---: | :---: | :---: | :---: | :---: |
+| **Pure Pinnacle Open**: `#1 Strong Anchor (≥68% 1X2)` | 1,863 | `1.30` | **`-2.02%`** (`-21.60`) | `29.8%` | `-1.75% ± 1.30pp` (`-1.34`, `0.1799`) |
+| **Pure Pinnacle Open**: `#2 SP1/I1 Low-O2.5 Underdog AH` | 773 | `1.98` | **`-1.43%`** (`-6.39`) | `40.4%` | `-2.02% ± 3.27pp` (`-0.62`, `0.5371`) |
+| **Multi-Book Line Shop**: `MarketMax 1X2 (<2.0, EV ≥ 1.00)` | 3,091 | `1.60` | **`+0.95%` (`+9.27`)** | `58.6%` | **`+2.64% ± 1.39pp`** (`+1.91`, `0.0566`) |
+| **Multi-Book Line Shop**: `CleanMax O/U 2.5 (EV ≥ 1.00)` | 4,339 | `1.93` | **`+1.30%` (`+13.68`)** | `60.3%` | `+1.17% ± 1.46pp` (`+0.80`, `0.4215`) |
+| **Multi-Book Line Shop**: `CleanMax AH All (EV ≥ 1.02)` | 651 | `2.01` | **`+2.41%` (`+7.17`)** | **`68.8%`** | **`+4.70% ± 3.54pp`** (`+1.33`, `0.1846`) |
+| **Multi-Book Line Shop**: `CleanMax AH Underdog (EV ≥ 1.02)` | 276 | `2.02` | **`+3.03%` (`+6.32`)** | **`68.8%`** | **`+7.28% ± 5.29pp`** (`+1.38`, `0.1684`) |
+| **Longshot Tail Trap**: `MarketMax 1X2 (≥5.0, EV ≥ 1.00)` | 2,052 | `8.84` | `+1.65%` (`+4.47`) | `52.1%` | **`-5.75% ± 5.95pp`** (`-0.97`, `0.3333`) |
+
+Key `v1.1` takeaways (full breakdown & Era A vs. Era B stability tables in [`docs/STRATEGY.md`](docs/STRATEGY.md#5-v11-opening-to-closing-clv-audit-soft-book-mispricing--longshot-calibration)):
+- **Honest Pinnacle Efficiency Audit**: Betting directly into Pinnacle's own opening quotes yields negative CLV (`-1.43%` to `-2.02%`) almost exactly equal to Pinnacle's vig—confirming our rules cannot beat Pinnacle's closing line on Pinnacle's own prices.
+- **Where Statistically Proven Positive CLV Lives (`t = +6` to `+14`)**: Using Shin-devigged Pinnacle opening priors to line-shop multi-book soft quotes produces monotonic positive CLV and positive realized ROI across **both Era A (`19/20–21/22`) and Era B (`22/23–25/26`)** in `1X2 (<2.0)`, quarter-line `AH (EV ≥ 1.02)`, and `O/U 2.5 (EV ≥ 1.00)`.
+- **Why Longshots (`≥5.0`) Lose Despite Positive Shin CLV**: Auditing `34,791` Pinnacle closing outcomes reveals residual favorite-longshot bias—actual hit rates beat Shin closing fair probabilities by **`+0.56pp` to `+0.75pp`** on favorites (`≥50%`) but trail by **`-0.39pp`** on `<15%` longshots (`~10x` odds → `-3.9%` systematic ROI drag), compounded by `12.2%–13.3%` retail vig shading on longshots.
+- **Upstream Data Hygiene Audit**: Built-in sanity guards (`odds / Pin_open ≤ 1.15`) caught and purged **37 corrupted `25/26` Football-Data.co.uk rows** (`2025-11-28` to `2025-12-01`) where `MaxAHA` was erroneously logged as `22.00` (which otherwise inflated naive AH ROI to a spurious `+222%`).
+
+---
+
 ## Falsified Hypotheses (What We Explicitly Rejected)
 
 To prevent overfitting and narrative bias, every candidate feature was tested via strict chronological walk-forward validation (`21/22–23/24` Train → `24/25` Val → `25/26` Blind Test):
@@ -88,13 +113,13 @@ python3 -m venv .venv && source .venv/bin/activate
 pip install -e ".[dev]"
 ```
 
-### 2. Run Verification Suite (190 Unit & E2E Tests + Lint)
+### 2. Run Verification Suite (194 Unit & E2E Tests + Lint)
 ```bash
 ruff check src tests scripts
 pytest tests/ -q
 ```
 
-### 3. Reproduce the 10-Year External Backtest & Charts (`0` API Credits)
+### 3. Reproduce the 10-Year Backtest, `v1.1` CLV Study & Charts (`0` API Credits)
 All historical Top-5 League data is automatically fetched from open-source `football-data.co.uk` archives and cached locally under `data/football_data/`:
 ```bash
 # Phase 1: Walk-forward ablation & controlled tie-breaker audit (21/22–25/26)
@@ -102,6 +127,9 @@ python3 scripts/run_feature_backtest.py
 
 # External Backtest A+C: 11-season opening-line stability + 10-year 2-fold parlay stress test
 python3 scripts/run_external_backtest_ac.py
+
+# v1.1 Study: 7-season opening-to-closing CLV audit, quarter-line AH & soft-book mispricing
+python3 scripts/run_clv_softbook_study.py
 
 # Regenerate 300-DPI README figures
 python3 scripts/generate_charts.py
@@ -136,14 +164,15 @@ THE_ODDS_API_KEY="your_key" python3 scripts/fetch_pinnacle_odds.py \
 │   ├── fetch_pinnacle_odds.py         # Low-credit Pinnacle 6-market snapshot fetcher
 │   ├── run_feature_backtest.py        # Walk-forward residual ablation & feature audit
 │   ├── run_external_backtest_ac.py    # 11-season opening-line + 10Y parlay stress test
+│   ├── run_clv_softbook_study.py      # v1.1 7-season CLV & soft-book mispricing audit
 │   └── generate_charts.py             # Reproducible Matplotlib visualization generator
 ├── src/beidan/
 │   ├── common/types.py                # Immutable inter-agent data contracts
 │   ├── data_prep/                     # Validation, freshness & overround quarantine gates
 │   ├── match_analysis/                # Shin devigging, 4-param NB+Draw-Tilt TRF solver
-│   ├── features/                      # Anti-leakage feature engineering & Decision Overlay
+│   ├── features/                      # Feature engineering, Decision Overlay & CLV audit
 │   └── betting_rec/                   # Optional ticket mapping & backfill evaluation
-└── tests/                             # 190 unit, boundary, pairwise & E2E tests
+└── tests/                             # 194 unit, boundary, pairwise & E2E tests
 ```
 
 ---
