@@ -1,4 +1,4 @@
-"""Unit tests for the empirically validated Top-5 League Feature Decision Overlay (Module 6)."""
+"""Unit tests for the empirically validated Top-5 League Feature Decision Overlay (Module 6, v1.2)."""
 
 from __future__ import annotations
 
@@ -72,16 +72,19 @@ def _make_analysis(
     )
 
 
-def test_tier_routing_strong_anchor_vs_anti_blowout_vs_balanced() -> None:
-    anchor = _make_analysis("e1", "帕尔马—罗马", 0.08, 0.13, 0.79, 0.66, 0.58, 0.21)
-    mid = _make_analysis("e2", "纽卡—阿森纳", 0.16, 0.23, 0.61, 0.56, 0.37, 0.24)
-    bal = _make_analysis("e3", "赫塔菲—贝蒂斯", 0.38, 0.30, 0.32, 0.42, 0.15, 0.23)
+def test_tier_routing_four_v12_bands() -> None:
+    anchor = _make_analysis("e1", "Parma vs Roma", 0.08, 0.13, 0.79, 0.66, 0.58, 0.21)
+    marginal = _make_analysis("e1m", "Inter vs Torino", 0.665, 0.195, 0.140, 0.54, 0.42, 0.24)
+    mid = _make_analysis("e2", "Newcastle vs Arsenal", 0.16, 0.23, 0.61, 0.56, 0.37, 0.24)
+    bal = _make_analysis("e3", "Getafe vs Betis", 0.38, 0.30, 0.32, 0.42, 0.15, 0.23)
 
     r_anchor = evaluate_match_decision(anchor, MatchFeatureContext(league_code="I1"))
+    r_marg = evaluate_match_decision(marginal, MatchFeatureContext(league_code="I1"))
     r_mid = evaluate_match_decision(mid, MatchFeatureContext(league_code="E0"))
     r_bal = evaluate_match_decision(bal, MatchFeatureContext(league_code="SP1"))
 
     assert r_anchor.tier == "strong_anchor"
+    assert r_marg.tier == "marginal_favorite"
     assert r_mid.tier == "anti_blowout_zone"
     assert r_bal.tier == "balanced_chaos"
     assert r_anchor.fav_side == "away"
@@ -89,9 +92,8 @@ def test_tier_routing_strong_anchor_vs_anti_blowout_vs_balanced() -> None:
 
 
 def test_tie_breaker_ranks_sp1_low_total_above_d1_high_total_when_probs_close() -> None:
-    # Both matches sit at identical 58% fav_prob and ~63% model anti-blowout prob
-    sp1_match = _make_analysis("sp1", "瓦伦西亚—比利亚雷亚尔", 0.58, 0.23, 0.19, p_over25=0.46, p_blowout=0.37, p_one_goal=0.25)
-    d1_match = _make_analysis("d1", "法兰克福—霍芬海姆", 0.58, 0.22, 0.20, p_over25=0.64, p_blowout=0.36, p_one_goal=0.27)
+    sp1_match = _make_analysis("sp1", "Valencia vs Villarreal", 0.58, 0.23, 0.19, p_over25=0.46, p_blowout=0.37, p_one_goal=0.25)
+    d1_match = _make_analysis("d1", "Frankfurt vs Hoffenheim", 0.58, 0.22, 0.20, p_over25=0.64, p_blowout=0.36, p_one_goal=0.27)
 
     ranked = rank_candidates_for_summary(
         [d1_match, sp1_match],
@@ -107,43 +109,43 @@ def test_tie_breaker_ranks_sp1_low_total_above_d1_high_total_when_probs_close() 
     assert anti[1].event_id == "d1"
     # SP1 gets +2.0 (low O/U) + 1.5 (SP1) + 1.0 (underdog SoT) + 0.5 (home mid-fav) = +5.0
     assert anti[0].anti_blowout_score == pytest.approx(5.0)
-    assert "首选抗穿盘" in anti[0].direction_verdict
+    assert "Preferred anti-blowout" in anti[0].direction_verdict
     # D1 gets -2.0 (high O/U) - 1.5 (D1) - 0.5 (fav SoT) + 0.5 (home mid-fav) = -3.5
     assert anti[1].anti_blowout_score == pytest.approx(-3.5)
-    assert "穿盘高危" in anti[1].direction_verdict
+    assert "High blowout risk" in anti[1].direction_verdict
     assert anti[1].prune_totals_and_scores is True
     assert anti[0].prune_totals_and_scores is False
 
     # High base anti-blowout prob (>=68%) with headwind gets nuanced caution instead of blanket drop
-    d1_thick = _make_analysis("d1_thick", "沙尔克04—斯图加特", 0.24, 0.24, 0.52, p_over25=0.64, p_blowout=0.30, p_one_goal=0.22)
-    r_thick = evaluate_match_decision(d1_thick, MatchFeatureContext(league_code="D1", is_post_intl_break=True))
-    assert "基础概率厚但结构逆风" in r_thick.direction_verdict
+    d1_thick = _make_analysis("d1_thick", "Schalke vs Stuttgart", 0.24, 0.24, 0.52, p_over25=0.64, p_blowout=0.30, p_one_goal=0.22)
+    r_thick = evaluate_match_decision(d1_thick, MatchFeatureContext(league_code="D1"))
+    assert "Strong base probability despite structural headwind" in r_thick.direction_verdict
 
 
-def test_post_intl_break_boosts_mid_fav_anti_blowout_and_prunes_totals() -> None:
-    mid_away = _make_analysis("m1", "沙尔克04—斯图加特", 0.24, 0.24, 0.52, p_over25=0.64, p_blowout=0.30, p_one_goal=0.22)
-    r_normal = evaluate_match_decision(mid_away, MatchFeatureContext(league_code="D1", is_post_intl_break=False))
-    r_intl = evaluate_match_decision(mid_away, MatchFeatureContext(league_code="D1", is_post_intl_break=True))
+def test_post_intl_break_is_retired_to_zero_weight_in_v12() -> None:
+    mid_e0 = _make_analysis("m1", "Brighton vs Spurs", 0.24, 0.24, 0.52, p_over25=0.52, p_blowout=0.30, p_one_goal=0.22)
+    r_normal = evaluate_match_decision(mid_e0, MatchFeatureContext(league_code="E0", is_post_intl_break=False))
+    r_intl = evaluate_match_decision(mid_e0, MatchFeatureContext(league_code="E0", is_post_intl_break=True))
 
-    assert r_intl.anti_blowout_score == pytest.approx(r_normal.anti_blowout_score + 1.5)
-    assert r_intl.prune_totals_and_scores is True
-    assert any("国际赛后首轮" in s for s in r_intl.feature_reasons)
+    assert r_intl.anti_blowout_score == pytest.approx(r_normal.anti_blowout_score)
+    assert r_intl.prune_totals_and_scores is False
+    assert any("zero-weighted" in s for s in r_intl.feature_reasons)
 
 
 def test_format_module6_summary_renders_all_sections() -> None:
-    m1 = _make_analysis("e1", "帕尔马—罗马", 0.08, 0.13, 0.79, 0.66, 0.58, 0.21)
-    m2 = _make_analysis("e2", "纽卡—阿森纳", 0.16, 0.23, 0.61, 0.56, 0.37, 0.24)
+    m1 = _make_analysis("e1", "Parma vs Roma", 0.08, 0.13, 0.79, 0.66, 0.58, 0.21)
+    m2 = _make_analysis("e2", "Frankfurt vs Hoffenheim", 0.16, 0.23, 0.61, 0.62, 0.37, 0.24)
     ranked = rank_candidates_for_summary(
         [m1, m2],
         contexts={
-            "e1": MatchFeatureContext(league_code="I1", is_post_intl_break=True),
-            "e2": MatchFeatureContext(league_code="E0", is_post_intl_break=True),
+            "e1": MatchFeatureContext(league_code="I1"),
+            "e2": MatchFeatureContext(league_code="D1"),
         },
     )
     md = format_module6_summary(ranked)
-    assert "### 模块 6：特征驱动的综合研判与决策排序" in md
-    assert "正路胆 #1" in md
-    assert "抗穿盘 #1" in md
-    assert "⚠️ 剔除总球/比分" in md
-    assert "帕尔马—罗马" in md
-    assert "纽卡—阿森纳" in md
+    assert "### Module 6: Feature-Driven Decision Overlay & Tie-Breaker" in md
+    assert "Anchor #1" in md
+    assert "Anti-Blowout #1" in md
+    assert "PRUNE Totals/CS" in md
+    assert "Parma vs Roma" in md
+    assert "Frankfurt vs Hoffenheim" in md

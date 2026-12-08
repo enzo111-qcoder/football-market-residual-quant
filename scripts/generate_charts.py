@@ -10,6 +10,7 @@ import numpy as np
 
 ASSETS_DIR = Path(__file__).resolve().parents[1] / "docs" / "assets"
 ASSETS_DIR.mkdir(parents=True, exist_ok=True)
+ATTRIBUTION = "Author: Enzo Dong  |  github.com/enzo111-qcoder/football-market-residual-quant"
 
 # Clean institutional quant visual style
 plt.rcParams.update({
@@ -91,8 +92,9 @@ def make_factor_backtest_11y() -> None:
     ax2.legend(loc="lower right", fontsize=8.0, frameon=True, facecolor="#0d1117", edgecolor="#30363d")
 
     fig.suptitle("Top-5 European Leagues: Market-Implied Factor Backtest (Pinnacle Opening Lines, 0 Leakage)", fontsize=13, fontweight="bold", y=0.99)
-    plt.tight_layout(rect=[0, 0.02, 1, 0.94])
-    fig.text(0.5, 0.005, "*26/27 live season (n=608) uses market-average opening lines; 16/17–18/19 CSVs omit Pinnacle O/U 2.5 so #2 & Danger span 8 consecutive seasons (19/20–26/27).", ha="center", fontsize=8, color="#8b949e")
+    plt.tight_layout(rect=[0, 0.045, 1, 0.94])
+    fig.text(0.5, 0.024, "*26/27 live season (n=608) uses market-average opening lines; 16/17–18/19 CSVs omit Pinnacle O/U 2.5 so #2 & Danger span 8 consecutive seasons (19/20–26/27).", ha="center", fontsize=7.6, color="#8b949e")
+    fig.text(0.985, 0.005, ATTRIBUTION, ha="right", fontsize=7.5, color="#6e7681")
     out = ASSETS_DIR / "factor_backtest_11y.png"
     fig.savefig(out, dpi=300)
     plt.close(fig)
@@ -165,7 +167,8 @@ def make_parlay_stress_test_10y() -> None:
     ax2.legend(h1 + h2, l1 + l2, loc="upper left", fontsize=8.0, frameon=True, facecolor="#0d1117", edgecolor="#30363d")
 
     fig.suptitle("10-Year 2-Fold Parlay Bankroll & Drawdown Stress Test (Pure Pinnacle Opening Lines)", fontsize=13, fontweight="bold", y=0.99)
-    plt.tight_layout(rect=[0, 0.01, 1, 0.94])
+    plt.tight_layout(rect=[0, 0.035, 1, 0.94])
+    fig.text(0.985, 0.007, ATTRIBUTION, ha="right", fontsize=7.5, color="#6e7681")
     out = ASSETS_DIR / "parlay_stress_test_10y.png"
     fig.savefig(out, dpi=300)
     plt.close(fig)
@@ -298,16 +301,110 @@ def make_clv_softbook_audit_7y() -> None:
     ax2.legend(h1 + h2, l1 + l2, loc="upper left", fontsize=7.9, frameon=True, facecolor="#0d1117", edgecolor="#30363d")
 
     fig.suptitle("v1.1 Opening-to-Closing CLV Audit, Soft-Book Mispricing & Favorite-Longshot Calibration", fontsize=13, fontweight="bold", y=0.99)
-    plt.tight_layout(rect=[0, 0.02, 1, 0.94])
+    plt.tight_layout(rect=[0, 0.048, 1, 0.94])
     fig.text(
         0.5,
-        0.005,
+        0.026,
         "Zero-leakage opening-line audit (19/20–25/26, N=11,597 matches, 34,791 outcomes). Upstream Football-Data.co.uk scraper glitches (e.g., 37 rows with MaxAHA=22.00) explicitly purged.",
         ha="center",
-        fontsize=8,
+        fontsize=7.6,
         color="#8b949e",
     )
+    fig.text(0.985, 0.005, ATTRIBUTION, ha="right", fontsize=7.5, color="#6e7681")
     out = ASSETS_DIR / "clv_softbook_audit_7y.png"
+    fig.savefig(out, dpi=300)
+    plt.close(fig)
+    print(f"Saved {out}")
+
+
+def make_devig_benchmark_7y() -> None:
+    """Generate v1.2 5-Method De-Vigging Calibration & Downstream Line-Shopping figure."""
+    buckets = ["Longshot\n(<15%)", "Underdog\n(15–30%)", "Balanced\n(30–50%)", "Mid Fav\n(50–68%)", "Strong Fav\n(>=68%)"]
+    bx = np.arange(len(buckets))
+
+    # Actual Hit - Mean Fair Prob (pp) on N=34,791 Pinnacle closing outcomes (19/20-25/26)
+    err_prop = [-0.97, -0.38, +0.17, +1.24, +1.34]
+    err_or = [-0.46, -0.23, +0.10, +0.73, +0.66]
+    err_shin = [-0.39, -0.19, +0.03, +0.75, +0.56]
+    err_add = [-0.14, -0.14, -0.03, +0.63, +0.20]
+    err_pow = [-0.20, -0.10, -0.02, +0.57, +0.08]
+
+    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(15.0, 5.5), gridspec_kw={"width_ratios": [1.18, 1.32]})
+
+    # Left panel: Tail-to-Favorite Calibration Error Curves
+    ax1.axhline(0.0, color="#e6edf3", linewidth=1.1, linestyle="-", alpha=0.85, zorder=1)
+    ax1.axhspan(-0.25, 0.25, color="#39d353", alpha=0.07, zorder=0)
+
+    ax1.plot(bx, err_prop, color="#f85149", marker="x", linestyle="--", linewidth=2.0, markersize=6.5, label="Proportional (ECE = 0.654pp)")
+    ax1.plot(bx, err_or, color="#d2a8ff", marker="^", linestyle=":", linewidth=1.8, markersize=5.5, label="Odds Ratio / Logit (ECE = 0.447pp)")
+    ax1.plot(bx, err_shin, color="#f0883e", marker="s", linewidth=2.2, markersize=5.5, label="Shin 1993 (ECE = 0.395pp)")
+    ax1.plot(bx, err_add, color="#58a6ff", marker="D", linestyle="-.", linewidth=2.0, markersize=5.2, label="Additive / MWPO (ECE = 0.330pp)")
+    ax1.plot(bx, err_pow, color="#39d353", marker="o", linewidth=2.8, markersize=6.8, label="Power Law (ECE = 0.318pp — Best)")
+
+    # Clean endpoint callouts (Proportional vs Power)
+    ax1.annotate("-0.97pp", xy=(0, -0.97), xytext=(0.15, -1.16), fontsize=7.8, color="#ff7b72", fontweight="bold")
+    ax1.annotate("-0.20pp", xy=(0, -0.20), xytext=(0.12, 0.06), fontsize=7.8, color="#39d353", fontweight="bold")
+    ax1.annotate("+1.34pp", xy=(4, 1.34), xytext=(3.35, 1.44), fontsize=7.8, color="#ff7b72", fontweight="bold")
+    ax1.annotate("+0.56pp", xy=(4, 0.56), xytext=(3.35, 0.80), fontsize=7.6, color="#f0883e", fontweight="bold")
+    ax1.annotate("+0.08pp", xy=(4, 0.08), xytext=(3.35, -0.15), fontsize=7.8, color="#39d353", fontweight="bold")
+
+    ax1.set_xticks(bx)
+    ax1.set_xticklabels(buckets, fontsize=8.4)
+    ax1.set_ylim(-1.35, 1.70)
+    ax1.set_ylabel("Calibration Error: Actual Hit - Fair Prob (pp)", fontsize=9.6, fontweight="bold")
+    ax1.set_title("Pinnacle Closing Calibration Bias Across 5 Models (N = 34,791)", fontsize=10.8, fontweight="bold", pad=10)
+    ax1.grid(True, axis="y")
+    ax1.legend(loc="upper left", fontsize=7.8, frameon=True, facecolor="#0d1117", edgecolor="#30363d")
+
+    # Right panel: Downstream MarketMax 1X2 Line-Shopping ROI (EV >= 1.00)
+    methods_lbl = ["Proportional", "Odds Ratio", "Shin (1993)", "Additive\n(MWPO)", "Power Law\n(Best ECE)"]
+    mx = np.arange(len(methods_lbl))
+    w = 0.25
+
+    roi_all = [-1.28, -0.50, -1.00, +0.11, +0.52]
+    roi_u2 = [+7.32, +2.59, +2.64, +2.46, +2.50]
+    roi_o5 = [-3.84, -1.47, -5.75, -4.03, -1.95]
+    n_u2 = ["n=1.2k", "n=2.9k", "n=3.1k", "n=3.9k\nt=+2.02", "n=4.1k\nt=+2.12*"]
+
+    b_all = ax2.bar(mx - w, roi_all, w, color="#58a6ff", label="All 1X2 Unfiltered (EV >= 1.00)")
+    b_u2 = ax2.bar(mx, roi_u2, w, color="#39d353", label="Capped Odds < 2.0 (EV >= 1.00)")
+    b_o5 = ax2.bar(mx + w, roi_o5, w, color="#f85149", alpha=0.86, label="Longshot Tail >= 5.0 (EV >= 1.00)")
+    ax2.axhline(0.0, color="#e6edf3", linewidth=1.0)
+
+    for bar in b_all:
+        h = bar.get_height()
+        va = "bottom" if h >= 0 else "top"
+        off = 0.22 if h >= 0 else -0.25
+        ax2.text(bar.get_x() + bar.get_width() / 2, h + off, f"{h:+.1f}%", ha="center", va=va, fontsize=7.2, color="#79c0ff", fontweight="bold")
+
+    for i, (bar, note) in enumerate(zip(b_u2, n_u2)):
+        h = bar.get_height()
+        ax2.text(bar.get_x() + bar.get_width() / 2, h + 0.22, f"{h:+.1f}%\n({note})", ha="center", va="bottom", fontsize=6.9, color="#39d353", fontweight="bold")
+
+    for bar in b_o5:
+        h = bar.get_height()
+        ax2.text(bar.get_x() + bar.get_width() / 2, h - 0.25, f"{h:+.1f}%", ha="center", va="top", fontsize=7.2, color="#ff7b72", fontweight="bold")
+
+    ax2.set_xticks(mx)
+    ax2.set_xticklabels(methods_lbl, fontsize=8.4)
+    ax2.set_ylim(-7.5, 10.2)
+    ax2.set_ylabel("Realized Flat-Stake ROI (%)", fontsize=9.6, fontweight="bold")
+    ax2.set_title("Downstream Soft-Book 1X2 ROI by De-Vigging Anchor (19/20–25/26)", fontsize=10.8, fontweight="bold", pad=10)
+    ax2.grid(True, axis="y")
+    ax2.legend(loc="upper right", fontsize=7.8, frameon=True, facecolor="#0d1117", edgecolor="#30363d")
+
+    fig.suptitle("v1.2 De-Vigging Microstructure Study: Power Law Eliminates Favorite-Longshot Tail Bias vs. Shin", fontsize=12.8, fontweight="bold", y=0.99)
+    plt.tight_layout(rect=[0, 0.048, 1, 0.94])
+    fig.text(
+        0.5,
+        0.026,
+        "*Power Law Odds<2.0 achieves +2.50% +/- 1.18pp ROI (t=+2.12, p=0.034, N=4,137; CLV +1.07%, t=+12.15) and beats Shin on ECE in both Era A (19-22) and Era B (22-26).",
+        ha="center",
+        fontsize=7.6,
+        color="#8b949e",
+    )
+    fig.text(0.985, 0.005, ATTRIBUTION, ha="right", fontsize=7.5, color="#6e7681")
+    out = ASSETS_DIR / "devig_benchmark_7y.png"
     fig.savefig(out, dpi=300)
     plt.close(fig)
     print(f"Saved {out}")
@@ -317,3 +414,4 @@ if __name__ == "__main__":
     make_factor_backtest_11y()
     make_parlay_stress_test_10y()
     make_clv_softbook_audit_7y()
+    make_devig_benchmark_7y()

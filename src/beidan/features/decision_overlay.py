@@ -1,20 +1,26 @@
-"""Empirically validated Top-5 League Feature Decision Overlay (Module 6).
+"""Empirically validated Top-5 League Feature Decision Overlay (Module 6, v1.2).
 
-This module NEVER modifies the underlying Pinnacle Shin + Liquidity probabilities
+This module NEVER modifies the underlying Pinnacle de-vigged + Liquidity probabilities
 produced by MatchAnalysisAgent. Instead, it consumes those calibrated probabilities
-plus pre-match structural features validated on 8,058 Top-5 League matches (21/22-25/26)
+plus pre-match structural features validated across 10 seasons (16/17-25/26, 17,068 matches)
 to drive post-table summary decisions:
-  1. Confidence-tier routing (Anchor >=65% vs Anti-Blowout Zone 50-65% vs Balanced <50%).
+  1. Confidence-tier routing:
+       - Strong Anchor (>=68%)
+       - Marginal Favorite Caution (65%-68%)
+       - Anti-Blowout Zone (50%-65%)
+       - Balanced Chaos (<50%)
   2. Tie-breaker ranking when candidate matches sit in the same probability band.
-  3. Play pruning (flagging fat-tail rounds where Total Goals / Exact Score should be skipped).
+  3. Fat-tail pruning (flagging Bundesliga high-total fixtures for Total Goals / Exact Score).
 
-Empirical foundation (controlled band fav_prob in [52%, 62%], n=1,785):
-  - Low O/U2.5 (<50%) vs High O/U2.5 (>=58%): anti-blowout 73.7% vs 64.7% (+9.0pp)
-  - SP1/I1 vs D1: anti-blowout 71.7% vs 65.8% (+5.9pp), one-goal 29.9% vs 23.2%
-  - Post-international-break: mid-fav win drops -5.3pp, anti-blowout 73.4%, extreme goals +2.7pp
+Empirical foundation (10-season dual-era audit & controlled band fav_prob in [52%, 62%]):
+  - Low O/U2.5 (<50%) vs High O/U2.5 (>=58%): anti-blowout 73.7% vs 64.7% (+9.0pp, n=1,785)
+  - SP1/I1 vs D1 (10 seasons, 16/17-25/26): 71.3% (n=1,587) vs 63.0% (n=605) (+8.3pp across both eras)
   - Underdog SoT-better vs Fav SoT-dominant: anti-blowout 72.5% vs 67.8% (+4.7pp)
   - Home mid-fav vs Away mid-fav: anti-blowout 70.4% vs 66.2% (+4.2pp)
-  - Note: rest_diff is intentionally EXCLUDED as a naive fade due to UCL-elite selection bias.
+  - Retired/Excluded:
+      * rest_diff: excluded due to UCL-elite selection bias.
+      * is_post_intl_break: retired to 0.0 weight in v1.2 after 10-season check (n=1,568;
+        band n=344) showed era-sign flip (-4.8pp in 16-21 vs +1.5pp in 21-26) and noisy +0.90pp tail lift.
 """
 
 from __future__ import annotations
@@ -25,12 +31,12 @@ from typing import Dict, List, Optional, Sequence, Tuple
 from beidan.common.types import MatchProbabilityAnalysis
 
 LEAGUE_DISPLAY: Dict[str, str] = {
-    "E0": "英超",
-    "D1": "德甲",
-    "I1": "意甲",
-    "SP1": "西甲",
-    "F1": "法甲",
-    "OTHER": "其他联赛",
+    "E0": "Premier League",
+    "D1": "Bundesliga",
+    "I1": "Serie A",
+    "SP1": "La Liga",
+    "F1": "Ligue 1",
+    "OTHER": "Other",
 }
 
 
@@ -39,6 +45,7 @@ class MatchFeatureContext:
     """Pre-match structural feature context for a single match."""
 
     league_code: str = "OTHER"  # One of E0, D1, I1, SP1, F1, OTHER
+    # Retained for API backward compatibility; zero-weighted in v1.2 after 10Y falsification.
     is_post_intl_break: bool = False
     # Optional Proxy-xG (recent 5-match avg SoT diff: favorite minus underdog)
     fav_sot_diff_5_advantage: Optional[float] = None
@@ -57,7 +64,7 @@ class DecisionOverlayResult:
     model_blowout_prob: float  # P(favorite wins by >= 2)
     model_one_goal_prob: float  # P(favorite wins by == 1)
     model_anti_blowout_prob: float  # P(favorite wins by <= 1)
-    tier: str  # "strong_anchor" | "anti_blowout_zone" | "balanced_chaos"
+    tier: str  # "strong_anchor" | "marginal_favorite" | "anti_blowout_zone" | "balanced_chaos"
     tier_label: str
     anti_blowout_score: float  # Empirical structural score for tie-breaking
     tie_breaker_index: float  # model_anti_blowout_prob + 0.015 * anti_blowout_score
@@ -73,7 +80,6 @@ def _extract_margin_probs(analysis: MatchProbabilityAnalysis) -> Tuple[str, floa
     fav_side = "home" if p_h >= p_a else "away"
     fav_prob = max(p_h, p_a)
 
-    # Compute P(>=3 goals) from derived_total_goals
     p_over25 = sum(
         float(v)
         for k, v in analysis.derived_total_goals.items()
@@ -119,77 +125,75 @@ def evaluate_match_decision(
     # 1. Total goals expectation (strongest controlled differentiator: +9.0pp)
     if p_over25 < 0.50:
         score += 2.0
-        reasons.append(f"低进球预期(≥3球{p_over25:.1%}<50%，抗穿盘顺风+2.0)")
+        reasons.append(f"Low total expectation (P(O2.5)={p_over25:.1%}<50%, anti-blowout +2.0)")
     elif p_over25 >= 0.58:
         score -= 2.0
-        reasons.append(f"高进球预期(≥3球{p_over25:.1%}≥58%，穿盘风险-2.0)")
+        reasons.append(f"High total expectation (P(O2.5)={p_over25:.1%}>=58%, blowout risk -2.0)")
     else:
-        reasons.append(f"中性进球预期(≥3球{p_over25:.1%})")
+        reasons.append(f"Neutral total expectation (P(O2.5)={p_over25:.1%})")
 
-    # 2. League structural gene (+5.9pp SP1/I1 vs D1)
+    # 2. League structural gene (+8.3pp SP1/I1 vs D1 across 10 full seasons)
     if lg in ("SP1", "I1"):
         score += 1.5
-        reasons.append(f"{LEAGUE_DISPLAY[lg]}高抗穿盘/高卡一球基因(+1.5)")
+        reasons.append(f"{LEAGUE_DISPLAY[lg]} low-blowout structural regime (+1.5)")
     elif lg == "D1":
         score -= 1.5
-        reasons.append("德甲高穿盘/高肥尾基因(-1.5)")
+        reasons.append("Bundesliga high-blowout / fat-tail regime (-1.5)")
     elif lg in ("E0", "F1"):
-        reasons.append(f"{LEAGUE_DISPLAY[lg]}中性联赛结构(0.0)")
+        reasons.append(f"{LEAGUE_DISPLAY[lg]} neutral league regime (0.0)")
 
-    # 3. Post-international-break window (mid-fav win -5.3pp, fat-tail +2.7pp)
+    # 3. Post-international-break (retired in v1.2 after 10-season check showed noise)
     if ctx.is_post_intl_break:
-        if 0.50 <= fav_prob < 0.65:
-            score += 1.5
-            reasons.append("国际赛后首轮中强队掉速窗口(+1.5)")
-        else:
-            reasons.append("国际赛后首轮(进球方差放大，肥尾预警)")
+        reasons.append("Post-international-break flag (zero-weighted in v1.2 after 10-season falsification)")
 
     # 4. Recent 5-match SoT dominance (Proxy-xG, +4.7pp controlled gap)
     if ctx.fav_sot_diff_5_advantage is not None:
         if ctx.fav_sot_diff_5_advantage <= -1.0:
             score += 1.0
-            reasons.append(f"弱队近5场射正反超({ctx.fav_sot_diff_5_advantage:+.1f}/场，抗穿盘+1.0)")
+            reasons.append(f"Underdog SoT advantage over last 5 ({ctx.fav_sot_diff_5_advantage:+.1f}/g, +1.0)")
         elif ctx.fav_sot_diff_5_advantage >= 1.5:
             score -= 0.5
-            reasons.append(f"强队近5场射正碾压({ctx.fav_sot_diff_5_advantage:+.1f}/场，防穿盘-0.5)")
+            reasons.append(f"Favorite SoT dominance over last 5 ({ctx.fav_sot_diff_5_advantage:+.1f}/g, -0.5)")
 
     # 5. Venue structural adjustment inside mid-tier favorites (+4.2pp Home vs Away)
     if 0.50 <= fav_prob < 0.65:
         if fav_side == "home":
             score += 0.5
-            reasons.append("主场中强队结构更稳(+0.5)")
+            reasons.append("Home mid-tier favorite structural stability (+0.5)")
         else:
             score -= 0.5
-            reasons.append("客场中强队易现豪门打穿(-0.5)")
+            reasons.append("Away mid-tier favorite elevated blowout propensity (-0.5)")
 
-    # Fat-tail pruning rule for Total Goals / Exact Score
-    prune_totals = bool(ctx.is_post_intl_break or (lg == "D1" and p_over25 >= 0.58))
+    # Fat-tail pruning rule (strictly Bundesliga + high total >= 58% O2.5 in v1.2)
+    prune_totals = bool(lg == "D1" and p_over25 >= 0.58)
     if prune_totals:
-        reasons.append("触发肥尾剪枝：剔除总球Top2与精确比分")
+        reasons.append("Fat-tail pruning triggered: exclude Total Goals & Exact Score Top-2")
 
-    # Confidence tier & actionable verdict
-    if fav_prob >= 0.65:
+    # Confidence tier & actionable verdict (v1.2 aligned to >=68% Strong Anchor)
+    if fav_prob >= 0.68:
         tier = "strong_anchor"
-        tier_label = "正路强胆区 (≥65%)"
-        verdict = "优先正路胜/穿盘胆材（穿盘率近半，不建议抗穿盘）"
+        tier_label = "Strong Anchor (>=68%)"
+        verdict = "Primary straight-win anchor candidate (77.0% 10Y hit rate; do not fade)"
+    elif fav_prob >= 0.65:
+        tier = "marginal_favorite"
+        tier_label = "Marginal Favorite (65%-68%)"
+        verdict = "Transition band below 68% anchor cutoff; require positive cross-book EV"
     elif fav_prob >= 0.50:
         tier = "anti_blowout_zone"
-        tier_label = "抗穿盘猎区 (50%~65%)"
+        tier_label = "Anti-Blowout Zone (50%-65%)"
         if score >= 1.5:
-            verdict = "首选抗穿盘（结构顺风，适合作为抗卡一球主力）"
+            verdict = "Preferred anti-blowout candidate (structural tailwind)"
         elif score >= -1.0:
-            verdict = "中性抗穿盘（可作备选，优先同档更高结构分场次）"
+            verdict = "Neutral anti-blowout candidate (rank by tie-breaker index)"
         elif p_anti_blowout >= 0.68:
-            verdict = "基础概率厚但结构逆风（德甲/高大球，仅轻仓抗穿盘）"
+            verdict = "Strong base probability despite structural headwind (caution sizing)"
         else:
-            verdict = "穿盘高危（结构逆风，降级或放弃抗穿盘）"
+            verdict = "High blowout risk (structural headwind; downgrade or skip)"
     else:
         tier = "balanced_chaos"
-        tier_label = "焦灼混沌区 (<50%)"
-        verdict = "盘面接近五五开（不强猜1X2胜负，观望或仅看赔率错价）"
+        tier_label = "Balanced / Chaos (<50%)"
+        verdict = "Near coin-flip (skip directional 1X2; act only on verified cross-book EV)"
 
-    # Composite tie-breaker index: 1 structural point ~= 1.5pp tie-breaking adjustment
-    # Keeps base probability dominant across wide gaps while breaking ties inside ~3-5pp bands.
     tie_breaker_index = p_anti_blowout + 0.015 * score
 
     return DecisionOverlayResult(
@@ -227,6 +231,11 @@ def rank_candidates_for_summary(
         key=lambda r: r.fav_prob,
         reverse=True,
     )
+    marginals = sorted(
+        [r for r in results if r.tier == "marginal_favorite"],
+        key=lambda r: r.fav_prob,
+        reverse=True,
+    )
     anti_blowouts = sorted(
         [r for r in results if r.tier == "anti_blowout_zone"],
         key=lambda r: (r.tie_breaker_index, r.anti_blowout_score),
@@ -239,27 +248,29 @@ def rank_candidates_for_summary(
     )
     return {
         "anchors": anchors,
+        "marginal_favorites": marginals,
         "anti_blowouts": anti_blowouts,
         "balanced": balanced,
-        "all": anchors + anti_blowouts + balanced,
+        "all": anchors + marginals + anti_blowouts + balanced,
     }
 
 
 def format_module6_summary(ranked: Dict[str, List[DecisionOverlayResult]]) -> str:
     """Render standardized Markdown for Module 6 (Feature-Driven Summary & Tie-Breaker)."""
     lines: List[str] = [
-        "### 模块 6：特征驱动的综合研判与决策排序（Decision Tie-Breaker）",
+        "### Module 6: Feature-Driven Decision Overlay & Tie-Breaker",
         "",
-        "| 优先级 / 分区 | 场次 | 联赛 | 强队胜率 | 模型抗穿盘率 | 结构特征分 | 肥尾剪枝 | 综合定调 |",
+        "| Priority / Tier | Match | League | Fav Prob | Model Anti-Blowout | Structural Score | Fat-Tail Prune | Verdict |",
         "| :--- | :--- | :---: | :---: | :---: | :---: | :---: | :--- |",
     ]
     for group_key, prefix in [
-        ("anchors", "正路胆"),
-        ("anti_blowouts", "抗穿盘"),
-        ("balanced", "观望区"),
+        ("anchors", "Anchor"),
+        ("marginal_favorites", "Marginal"),
+        ("anti_blowouts", "Anti-Blowout"),
+        ("balanced", "Balanced"),
     ]:
         for idx, r in enumerate(ranked.get(group_key, []), start=1):
-            prune_tag = "⚠️ 剔除总球/比分" if r.prune_totals_and_scores else "正常"
+            prune_tag = "PRUNE Totals/CS" if r.prune_totals_and_scores else "Normal"
             lines.append(
                 f"| {prefix} #{idx} | **{r.match_name}** | {LEAGUE_DISPLAY[r.league_code]} "
                 f"| {r.fav_prob:.1%} | {r.model_anti_blowout_prob:.1%} "
@@ -267,8 +278,8 @@ def format_module6_summary(ranked: Dict[str, List[DecisionOverlayResult]]) -> st
             )
 
     lines.append("")
-    lines.append("**特征依据拆解**：")
+    lines.append("**Feature Rationale**:")
     for r in ranked.get("all", []):
-        reason_str = "；".join(r.feature_reasons)
-        lines.append(f"- **{r.match_name}**：{reason_str}。")
+        reason_str = "; ".join(r.feature_reasons)
+        lines.append(f"- **{r.match_name}**: {reason_str}.")
     return "\n".join(lines)

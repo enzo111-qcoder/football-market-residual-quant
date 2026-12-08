@@ -1,8 +1,8 @@
 # Top-5 European Football Market-Implied Quant Strategy: Pinnacle Shin De-Vigging, Low-Total Anti-Blowout Alpha & 10-Year Backtest (17,676 Matches)
 
 [![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-blue.svg)](https://www.python.org/downloads/)
-[![Release: v1.1.0](https://img.shields.io/badge/release-v1.1.0-purple.svg)](https://github.com/enzo111-qcoder/football-market-residual-quant/releases/tag/v1.1.0)
-[![Tests: 194 Passed](https://img.shields.io/badge/tests-194%20passed-brightgreen.svg)](tests/)
+[![Release: v1.2.0](https://img.shields.io/badge/release-v1.2.0-purple.svg)](https://github.com/enzo111-qcoder/football-market-residual-quant/releases/tag/v1.2.0)
+[![Tests: 199 Passed](https://img.shields.io/badge/tests-199%20passed-brightgreen.svg)](tests/)
 [![Code Style: Ruff](https://img.shields.io/badge/code%20style-ruff-000000.svg)](ruff.toml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 [![Backtest: 17,676 Matches](https://img.shields.io/badge/backtest-17%2C676%20matches%20(11%20seasons)-orange.svg)](docs/STRATEGY.md)
@@ -42,9 +42,9 @@ Full mathematical derivations and controlled experiments are documented in [**`d
    - Target fixtures with **`50% ≤ Fav Prob < 65%`**, **`League ∈ {La Liga, Serie A}`**, and **`P(Over 2.5) < 50%`** on the underdog anti-blowout side (favorite wins by at most 1 goal: `(+1) Home Win + Draw` or `(-1) Draw + Away Win`).
    - Across 10 years of pure Pinnacle opening lines, **Dual `#2` 2-fold parlays (`N=337`) recorded `+2.1%` ROI (`SE ≈ 5.4pp`, `t ≈ 0.39`)** with the shortest maximum losing streak (**`7` losses**), while **`#1 + #2` (`N=746`) recorded `+1.5%` ROI (`SE ≈ 3.3pp`, `t ≈ 0.45`, `8` max losses)**.
    - **Statistical honesty caveat**: With `N=337` (`SE ≈ 5.4pp`), `+2.1%` is **not** statistically distinguishable from zero as standalone Pinnacle-beating alpha (proving a 2% edge at 2 SE requires ~8,000+ bets). The statistically robust asset is the **structural separation** (`+9.0pp` anti-blowout spread on `n=1,785` controlled matches) used as a risk-filtering overlay when shopping softer retail books.
-3. **Rule #3 — High-Total Blowout Filter & Regime Pruning (`P(Over 2.5) ≥ 65%`)**
+3. **Rule #3 — High-Total Blowout Filter & Bundesliga Regime Pruning (`P(Over 2.5) ≥ 65%`)**
    - Total-goal expectations fail as a standalone Over/Under direction signal, but serve as the **strongest risk filter for handicap selection**: controlling for identical favorite win probabilities (`52%–62%`, `n=1,785`), low-total matches (`<50% O2.5`) outperform high-total matches (`≥58% O2.5`) by **`+9.0pp`** (`73.7%` vs. `64.7%`) in anti-blowout rate.
-   - Automatically downgrade Bundesliga (`D1`, highest blowout rate `33.7%` & extreme-score rate `26.9%`) and prune Total Goals / Exact Score markets during **post-international-break rounds** (extreme score rate jumps `+2.7pp`).
+   - Automatically downgrade Bundesliga (`D1`) and prune Total Goals / Exact Score markets on high-total `D1` fixtures (`P(O2.5) ≥ 58%`): across all **10 seasons (`16/17–25/26`)** inside `[52%, 62%]`, `D1` anti-blowout trailed `SP1+I1` in **both 5-year eras** (`60.0%` vs. `71.3%` in `16–21`; `66.4%` vs. `71.2%` in `21–26`; **`63.0%` vs. `71.3%` pooled**, `-8.3pp`).
 4. **Rule #4 — Pricing Divergence Selection & Parlay Hygiene**
    - **Critical bankroll reality**: Blindly betting into high-vig retail books (`~12%` vig/leg) destroys every directional edge (`-17.7%` to `-23.3%` ROI over 10 years). Positive long-term expectancy requires selectively targeting **retail pricing divergences** (where public favorite bias inflates underdog handicap odds near or above fair Pinnacle odds, `EV ≥ 0.94–1.00+`).
    - Strictly eliminate redundant multi-way combinations (e.g., splitting `(-1) Win + (-1) Draw` when straight `1X2 Win` pays higher synthetic odds) and cap stake sizing at **`≤ 2%–3%`** on `3x+` high-odds underdog singles (10-year tail risk: `19` consecutive losses).
@@ -77,11 +77,33 @@ Key `v1.1` takeaways (full breakdown & Era A vs. Era B stability tables in [`doc
 
 ---
 
-## Falsified Hypotheses (What We Explicitly Rejected)
+## `v1.2` 5-Method De-Vigging Microstructure Study (`19/20–25/26`, `N = 34,791` Outcomes)
 
-To prevent overfitting and narrative bias, every candidate feature was tested via strict chronological walk-forward validation (`21/22–23/24` Train → `24/25` Val → `25/26` Blind Test):
+Following up on the `v1.1` longshot calibration trap, `v1.2` benchmarks five canonical de-vigging models (`Proportional`, `Odds Ratio / Logit`, `Shin 1993`, `Additive / MWPO`, and `Power Law`) on Pinnacle closing calibration and downstream multi-book `MarketMax 1X2` line-shopping (`beidan/features/devig_benchmark.py`):
+
+![v1.2 5-Method De-Vigging Microstructure Benchmark](docs/assets/devig_benchmark_7y.png)
+
+| De-Vigging Model (`19/20–25/26`) | Closing LogLoss | Closing Brier | **10-Bin ECE** | Longshot `<15%` Err | Strong Fav `≥68%` Err | `All 1X2` ROI (`EV≥1.00`) | `Odds < 2.0` (`EV≥1.00`) CLV & ROI |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| **`Proportional` (Naive)** | `0.96870` | `0.57569` | `0.654pp` | `-0.97pp` | `+1.34pp` | `-1.28%` *(n=13,889)* | `CLV +1.09%` \| `+7.32% ± 2.37pp` *(n=1,153)* |
+| **`Odds Ratio` (Cheung Logit)** | `0.96858` | `0.57560` | `0.447pp` | `-0.46pp` | `+0.66pp` | `-0.50%` *(n=12,701)* | `CLV +0.97%` \| `+2.59% ± 1.44pp` *(n=2,853)* |
+| **`Shin` (1993 Baseline)** | `0.96854` | `0.57558` | `0.395pp` | `-0.39pp` | `+0.56pp` | `-1.00%` *(n=12,630)* | `CLV +0.95%` \| `+2.64% ± 1.39pp` *(n=3,091)* |
+| **`Additive` (Buchdahl MWPO)** | **`0.96854`** | **`0.57556`** | `0.330pp` | **`-0.14pp`** | `+0.20pp` | `+0.11%` *(n=12,698)* | `CLV +1.02%` \| **`+2.46% ± 1.22pp`** *(t=+2.02)* |
+| **`Power Law` ($q_i^k$, Best ECE)** | `0.96855` | `0.57557` | **`0.318pp`** | `-0.20pp` | **`+0.08pp`** | **`+0.52%`** *(n=12,779)* | **`CLV +1.07% (t=+12.15)` \| `+2.50% ± 1.18pp` (`t=+2.12, p=0.034`)** |
+
+Key `v1.2` findings (full tables & Era A vs. Era B split in [`docs/STRATEGY.md`](docs/STRATEGY.md#6-v12-5-method-de-vigging-microstructure--tail-calibration-study)):
+- **Power Law beats Shin on calibration in both eras**: Cuts 10-bin ECE by **`-19%` vs. Shin** (`0.318pp` vs. `0.395pp`) and **`-51%` vs. Proportional** (`0.654pp`), collapsing strong-favorite bias from `+0.56pp` to **`+0.08pp`** and halving `<15%` longshot bias (`-0.39pp` → `-0.20pp`).
+- **Immediate downstream alpha recovery**: Simply switching the opening-line de-vigging anchor from `Shin` to `Power Law` cuts false-positive `≥5.0` longshot bets by **`27%`** (`2,052 → 1,489`), flips unfiltered `All 1X2 EV ≥ 1.00` ROI from `-1.00%` to **`+0.52%`**, and lifts `Odds < 2.0` line-shopping to **`+2.50% ± 1.18pp` (`t = +2.12`, `p = 0.034`, `N = 4,137`)** with positive CLV and ROI in both `19/20–21/22` and `22/23–25/26`.
+- **2-Way vs. 3-Way Symmetry**: On symmetric 2-way markets (Asian Handicap & O/U 2.5 around `~1.95/1.95`), all 5 de-vigging models converge to identical `50/50` fair probabilities; model choice is decisive specifically on **asymmetric 3-way `1X2` markets**.
+
+---
+
+## Falsified Hypotheses (What We Explicitly Rejected or Retired)
+
+To prevent overfitting and narrative bias, every candidate feature was audited across chronological walk-forward tests (`21/22–25/26`) and full 10-season dual-era checks (`16/17–25/26`). Full chronological notes live in [`docs/RESEARCH_LOG.md`](docs/RESEARCH_LOG.md):
 
 - **Modifying Pinnacle `1X2` probabilities with historical team/schedule features**: Rejected. L2-regularized offset residual models degraded blind-test LogLoss (`0.9641–0.9680` vs. pure Pinnacle Shin `0.9637`). Therefore, **`MatchAnalysisAgent` probabilities are strictly immutable**; features operate downstream in the **Decision Overlay (`decision_overlay.py`)**.
+- **Post-international-break filter (`is_post_intl_break`)**: **Retired to `0.0` weight in `v1.2.0`**. After peer review prompted a full 10-season split (`16/17–25/26`, `n=1,568` post-break matches; `n=344` in `[52%, 62%]`), the extreme-score lift shrank to `+0.90pp` and the mid-favorite win dip flipped sign between eras (`-4.8pp` in `16–21` vs. `+1.5pp` in `21–26`).
 - **Fading favorites with fewer rest days (`rest_diff <= -2d`)**: Rejected. Controlled testing (`52%–62%` band) revealed favorites with fewer rest days actually won **`63.6%`** (blowout `35.2%`) due to elite European-competition squad selection bias.
 - **50-50 Handicap Double-Chance (`fav_prob < 45%`)**: Rejected. Despite an `80.9%–83.6%` raw anti-blowout hit rate, retail books compress the favored double-chance leg to `~1.42`, yielding synthetic odds of `~1.04` and negative equal-stake parlay multipliers (`0.71x`).
 
@@ -113,13 +135,13 @@ python3 -m venv .venv && source .venv/bin/activate
 pip install -e ".[dev]"
 ```
 
-### 2. Run Verification Suite (194 Unit & E2E Tests + Lint)
+### 2. Run Verification Suite (199 Unit & E2E Tests + Lint)
 ```bash
 ruff check src tests scripts
 pytest tests/ -q
 ```
 
-### 3. Reproduce the 10-Year Backtest, `v1.1` CLV Study & Charts (`0` API Credits)
+### 3. Reproduce the Backtests, `v1.1` CLV Audit, `v1.2` De-Vig Benchmark & Charts (`0` API Credits)
 All historical Top-5 League data is automatically fetched from open-source `football-data.co.uk` archives and cached locally under `data/football_data/`:
 ```bash
 # Phase 1: Walk-forward ablation & controlled tie-breaker audit (21/22–25/26)
@@ -131,7 +153,10 @@ python3 scripts/run_external_backtest_ac.py
 # v1.1 Study: 7-season opening-to-closing CLV audit, quarter-line AH & soft-book mispricing
 python3 scripts/run_clv_softbook_study.py
 
-# Regenerate 300-DPI README figures
+# v1.2 Study: 5-method de-vigging calibration & downstream line-shopping benchmark
+python3 scripts/run_devig_benchmark.py
+
+# Regenerate all 300-DPI README figures
 python3 scripts/generate_charts.py
 ```
 
@@ -152,27 +177,50 @@ THE_ODDS_API_KEY="your_key" python3 scripts/fetch_pinnacle_odds.py \
 ## Repository Layout
 
 ```text
-├── .github/workflows/ci.yml           # Automated pytest + ruff CI pipeline
+├── .github/workflows/ci.yml           # Automated pytest + ruff CI pipeline (Py 3.11 & 3.12)
+├── CITATION.cff                       # Official academic citation metadata (GitHub Cite)
 ├── docs/
 │   ├── STRATEGY.md                    # Complete quantitative strategy whitepaper
 │   ├── ARCHITECTURE.md                # Pipeline design, solver math & contracts
+│   ├── RESEARCH_LOG.md                # Chronological hypotheses, falsifications & audits
 │   └── assets/                        # 300-DPI reproducible backtest visualizations
 ├── data/
-│   ├── historical_batches/            # Minimal JSON test fixtures for CI
+│   ├── historical_batches/            # Minimal sanitized JSON test fixtures for CI
 │   └── backfill_truth/                # Ground-truth evaluation fixture for CI
 ├── scripts/
 │   ├── fetch_pinnacle_odds.py         # Low-credit Pinnacle 6-market snapshot fetcher
 │   ├── run_feature_backtest.py        # Walk-forward residual ablation & feature audit
 │   ├── run_external_backtest_ac.py    # 11-season opening-line + 10Y parlay stress test
 │   ├── run_clv_softbook_study.py      # v1.1 7-season CLV & soft-book mispricing audit
+│   ├── run_devig_benchmark.py         # v1.2 5-method de-vigging calibration benchmark
 │   └── generate_charts.py             # Reproducible Matplotlib visualization generator
 ├── src/beidan/
 │   ├── common/types.py                # Immutable inter-agent data contracts
 │   ├── data_prep/                     # Validation, freshness & overround quarantine gates
-│   ├── match_analysis/                # Shin devigging, 4-param NB+Draw-Tilt TRF solver
-│   ├── features/                      # Feature engineering, Decision Overlay & CLV audit
+│   ├── match_analysis/                # 5-method devigging, 4-param NB+Draw-Tilt TRF solver
+│   ├── features/                      # Decision Overlay, CLV audit & de-vig benchmark
 │   └── betting_rec/                   # Optional ticket mapping & backfill evaluation
-└── tests/                             # 194 unit, boundary, pairwise & E2E tests
+└── tests/                             # 199 unit, boundary, pairwise & E2E tests
+```
+
+---
+
+## Author & Citation
+
+**Author:** Enzo Dong — [GitHub (`@enzo111-qcoder`)](https://github.com/enzo111-qcoder) · [X (`@enzodong_0510`)](https://x.com/enzodong_0510)
+
+If you reference this framework, empirical findings, or data-hygiene methodology, please cite via the repository's [`CITATION.cff`](CITATION.cff) (or GitHub's **"Cite this repository"** button):
+
+```bibtex
+@software{dong2026football_market_residual_quant,
+  author       = {Dong, Enzo},
+  title        = {Top-5 European Football Market-Implied Quant Strategy: De-Vigging Microstructure, Anti-Blowout Overlay \& CLV Audit},
+  version      = {1.2.0},
+  year         = {2026},
+  month        = dec,
+  url          = {https://github.com/enzo111-qcoder/football-market-residual-quant},
+  license      = {MIT}
+}
 ```
 
 ---

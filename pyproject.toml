@@ -4,20 +4,22 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "football-market-residual-quant"
-version = "1.1.0"
-description = "Top-5 European Football Market-Implied Quant Framework: Pinnacle Shin De-Vigging, Low-Total Anti-Blowout Alpha & 10-Year Backtest"
+version = "1.2.0"
+description = "Top-5 European Football Market-Implied Quant Framework: De-Vigging Microstructure, Anti-Blowout Overlay & CLV Audit"
 readme = "README.md"
 license = { text = "MIT" }
+authors = [{ name = "Enzo Dong" }]
 requires-python = ">=3.10"
 keywords = [
     "football-analytics",
     "sports-quant",
+    "market-microstructure",
     "pinnacle-odds",
     "shin-devig",
+    "power-devig",
+    "closing-line-value",
     "bivariate-negative-binomial",
-    "anti-blowout",
     "backtesting",
-    "expected-value",
 ]
 dependencies = [
     "numpy>=1.24",
@@ -32,6 +34,11 @@ dev = [
     "pytest>=8.0",
     "ruff>=0.6",
 ]
+
+[project.urls]
+Homepage = "https://github.com/enzo111-qcoder/football-market-residual-quant"
+Repository = "https://github.com/enzo111-qcoder/football-market-residual-quant"
+Releases = "https://github.com/enzo111-qcoder/football-market-residual-quant/releases"
 
 [tool.setuptools.packages.find]
 where = ["src"]

@@ -1,0 +1,30 @@
+cff-version: 1.2.0
+title: "Top-5 European Football Market-Implied Quant Strategy: De-Vigging Microstructure, Anti-Blowout Overlay & CLV Audit"
+message: "If you use this software, methodology, or empirical findings in your research, please cite it as below."
+type: software
+authors:
+  - family-names: "Dong"
+    given-names: "Enzo"
+    alias: "enzo111-qcoder"
+repository-code: "https://github.com/enzo111-qcoder/football-market-residual-quant"
+url: "https://github.com/enzo111-qcoder/football-market-residual-quant"
+license: MIT
+version: "1.2.0"
+date-released: "2026-12-09"
+keywords:
+  - sports-analytics
+  - quantitative-finance
+  - market-microstructure
+  - football-betting
+  - de-vigging
+  - shin-model
+  - power-devig
+  - closing-line-value
+  - backtesting
+abstract: >-
+  An open-source quantitative research framework investigating Top-5 European
+  football betting market microstructure across 11 seasons (17,676 matches).
+  Includes Shin, Power, Odds-Ratio, Proportional, and Additive (MWPO) de-vigging
+  benchmarks, a liquidity-weighted 4-parameter Bivariate Negative Binomial +
+  Draw-Tilt score-matrix solver, an empirically audited Decision Overlay, and a
+  zero-leakage opening-to-closing CLV and soft-book mispricing audit.

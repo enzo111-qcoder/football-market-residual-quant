@@ -62,15 +62,21 @@ Holding Pinnacle favorite win probability **fixed inside the narrow band `[52%, 
 
 Implemented deterministically in [`src/beidan/features/decision_overlay.py`](../src/beidan/features/decision_overlay.py):
 
-### Structural Anti-Blowout Score $S$
+### Structural Anti-Blowout Score $S$ (`v1.2` Calibrated)
 
-$$S = s_{\text{total}} + s_{\text{league}} + s_{\text{intl}} + s_{\text{sot}} + s_{\text{venue}}$$
+$$S = s_{\text{total}} + s_{\text{league}} + s_{\text{sot}} + s_{\text{venue}}$$
 
 - **$s_{\text{total}}$**: `+2.0` if $P(\ge 3\text{ goals}) < 0.50$; `-2.0` if $\ge 0.58$; else `0.0`.
-- **$s_{\text{league}}$**: `+1.5` for `SP1` / `I1`; `-1.5` for `D1`; `0.0` for `E0` / `F1` / `OTHER`.
-- **$s_{\text{intl}}$**: `+1.5` if post-international-break and $0.50 \le p_{\text{fav}} < 0.65$; else `0.0`.
+- **$s_{\text{league}}$**: `+1.5` for `SP1` / `I1`; `-1.5` for `D1` (verified across both 5-year eras `16/17–20/21` and `21/22–25/26`, `-8.3pp` pooled spread); `0.0` for `E0` / `F1` / `OTHER`.
 - **$s_{\text{sot}}$**: `+1.0` if recent 5-match Shots-on-Target diff (Fav minus Underdog) $\le -1.0/\text{game}$; `-0.5` if $\ge +1.5/\text{game}$.
 - **$s_{\text{venue}}$**: Within $0.50 \le p_{\text{fav}} < 0.65$, `+0.5` for home favorite and `-0.5` for away favorite (accounting for elite away favorites' higher blowout propensity).
+- **Retired (`v1.2`)**: `is_post_intl_break` was zero-weighted (`0.0`) after a full 10-season audit (`16/17–25/26`, $n=1,568$; `[52%, 62%]` band $n=344$) showed the extreme-score lift shrank to `+0.90pp` and the mid-favorite win dip flipped sign between eras (`-4.8pp` in `16–21` vs. `+1.5pp` in `21–26`).
+
+### Confidence Tiers (`v1.2` Aligned)
+- **`strong_anchor`**: $p_{\text{fav}} \ge 0.68$ (`77.0%` 10Y hit rate).
+- **`marginal_favorite`**: $0.65 \le p_{\text{fav}} < 0.68$ (explicit transition caution band).
+- **`anti_blowout_zone`**: $0.50 \le p_{\text{fav}} < 0.65$.
+- **`balanced_chaos`**: $p_{\text{fav}} < 0.50$.
 
 ### Composite Tie-Breaker Index
 
@@ -80,7 +86,7 @@ Each structural point shifts ranking priority by `1.5pp`, breaking ties cleanly 
 
 ### Fat-Tail Pruning Rule
 
-Whenever `is_post_intl_break == True` OR (`league == "D1"` and $P(\ge 3\text{ goals}) \ge 0.58$), Total Goals Top-2 and Exact Score Top-2 markets are automatically pruned from actionable summaries.
+Whenever `league == "D1"` and $P(\ge 3\text{ goals}) \ge 0.58$, Total Goals Top-2 and Exact Score Top-2 markets are automatically pruned from actionable summaries.
 
 ---
 
@@ -156,7 +162,35 @@ All three markets maintain positive CLV (`t = +4.72` to `+9.84`) and positive re
 
 ---
 
-## 6. Explicit Methodological Boundaries
+## 6. `v1.2` 5-Method De-Vigging Microstructure & Tail-Calibration Study
+
+Implemented in [`src/beidan/match_analysis/devig.py`](../src/beidan/match_analysis/devig.py) and [`src/beidan/features/devig_benchmark.py`](../src/beidan/features/devig_benchmark.py) (reproducible via `python3 scripts/run_devig_benchmark.py`, 0 API credits).
+
+### 6.1 Pinnacle Closing Calibration Benchmark (`19/20–25/26`, $N = 11,597$ Matches, $34,791$ Outcomes)
+
+| De-Vigging Model | LogLoss | Brier | **10-Bin ECE** | `<15%` Err | `15–30%` Err | `30–50%` Err | `50–68%` Err | `>=68%` Err |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| **`proportional`** (Multiplicative) | `0.96870` | `0.57569` | `0.654pp` | `-0.97pp` | `-0.38pp` | `+0.17pp` | `+1.24pp` | `+1.34pp` |
+| **`odds_ratio`** (Cheung Logit) | `0.96858` | `0.57560` | `0.447pp` | `-0.46pp` | `-0.23pp` | `+0.10pp` | `+0.73pp` | `+0.66pp` |
+| **`shin`** (Shin 1993) | `0.96854` | `0.57558` | `0.395pp` | `-0.39pp` | `-0.19pp` | `+0.03pp` | `+0.75pp` | `+0.56pp` |
+| **`additive`** (Buchdahl MWPO) | **`0.96854`** | **`0.57556`** | `0.330pp` | **`-0.14pp`** | `-0.14pp` | `-0.03pp` | `+0.63pp` | `+0.20pp` |
+| **`power`** (Power Law $q_i^k$) | `0.96855` | `0.57557` | **`0.318pp`** | `-0.20pp` | **`-0.10pp`** | **`-0.02pp`** | **`+0.57pp`** | **`+0.08pp`** |
+
+### 6.2 Downstream `MarketMax 1X2` Line-Shopping Impact (`EV_open >= 1.00`)
+
+| De-Vigging Anchor | `All 1X2` (`N`, CLV, ROI) | `Odds < 2.0` (`N`, CLV, ROI, `t`, `p`) | `Odds >= 5.0` (`N`, ROI) | Era A (`19–22`) `CloseECE` / `<2.0` ROI | Era B (`22–26`) `CloseECE` / `<2.0` ROI |
+| :--- | :--- | :--- | :--- | :---: | :---: |
+| **`proportional`** | `13,889` \| `+2.46%` \| `-1.28%` | `1,153` \| `+1.09%` \| `+7.32% ± 2.37pp` (`+3.08`, `0.0021`) | `4,395` \| `-3.84%` | `0.585pp` / `+6.82%` | `1.011pp` / `+8.43%` |
+| **`odds_ratio`** | `12,701` \| `+1.74%` \| `-0.50%` | `2,853` \| `+0.97%` \| `+2.59% ± 1.44pp` (`+1.81`, `0.0710`) | `2,379` \| `-1.47%` | `0.595pp` / `+2.07%` | `0.757pp` / `+3.28%` |
+| **`shin`** | `12,630` \| `+1.56%` \| `-1.00%` | `3,091` \| `+0.95%` \| `+2.64% ± 1.39pp` (`+1.91`, `0.0566`) | `2,052` \| `-5.75%` | `0.530pp` / `+1.69%` | `0.691pp` / `+3.86%` |
+| **`additive`** | `12,698` \| `+1.50%` \| **`+0.11%`** | `3,917` \| `+1.02%` \| **`+2.46% ± 1.22pp` (`+2.02`, `0.0436`)** | `1,493` \| `-4.03%` | `0.509pp` / `+1.48%` | `0.594pp` / `+3.58%` |
+| **`power`** | `12,779` \| `+1.55%` \| **`+0.52%`** | **`4,137` \| `+1.07% (t=+12.15)` \| `+2.50% ± 1.18pp` (`+2.12`, `0.0336`)** | **`1,489` \| `-1.95%`** | **`0.526pp`** / `+1.57%` | **`0.563pp` / `+3.53% (t=+2.09)`** |
+
+- **Takeaway**: `Power Law` achieves the lowest 10-bin calibration error overall and beats `Shin` in both `19/20–21/22` and `22/23–25/26`. Crucially, on symmetric 2-way markets (Asian Handicap and O/U 2.5 priced near `1.95/1.95`), all five models yield virtually identical probabilities; the choice of de-vigging curve matters decisively on **asymmetric 3-way `1X2` pricing**.
+
+---
+
+## 7. Explicit Methodological Boundaries
 
 - **Historical CSV Market Depth**: Open-source `football-data.co.uk` archives contain 3 primary markets (`1X2`, `O/U 2.5`, primary `AH`) without `BTTS` or alternate lines. This matches Rules #1–#3 and the `v1.1` CLV study exactly, while full 6-market joint score matrices are calibrated on live snapshots via The Odds API.
 - **2026/27 Live Season Data**: Football-Data ceased recording Pinnacle columns mid-2025/26; Era 3 (`26/27`, $n=608$) uses Shin-devigged market-average opening odds (`AvgH/AvgD/AvgA`, `Avg>2.5/Avg<2.5`).

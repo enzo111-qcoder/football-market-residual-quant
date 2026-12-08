@@ -1,10 +1,12 @@
 """Market de-juicing module.
 
 Calculates fair implied probabilities from decimal odds across European (1X2),
-Asian Handicap, Over/Under, and BTTS markets using:
-- proportional: standard multiplicative normalization
-- power: power-law normalization accounting for favourite-longshot bias
+Asian Handicap, Over/Under, and BTTS markets using five canonical models:
+- proportional: standard multiplicative normalization (equal % vig)
 - shin: Shin (1993) insider-trading equilibrium normalization
+- odds_ratio: Cheung (2015) / Clarke et al. (2017) constant log-odds shift
+- power: power-law normalization (sum q_i^k = 1) for favorite-longshot bias
+- additive: equal-margin / Buchdahl MWPO linear probability subtraction
 """
 
 from __future__ import annotations
@@ -18,7 +20,7 @@ from scipy.optimize import brentq
 
 def _validate_and_invert_prices(prices: Sequence[Union[float, int]]) -> np.ndarray:
     """Validate decimal odds (> 1.0 and finite) and return raw implied probabilities."""
-    if not prices:
+    if len(prices) == 0:
         raise ValueError("Prices sequence cannot be empty for devigging")
 
     arr = np.asarray(prices, dtype=float)
@@ -37,7 +39,7 @@ def _validate_and_invert_prices(prices: Sequence[Union[float, int]]) -> np.ndarr
 
 
 def devig_proportional(prices: Sequence[Union[float, int]]) -> np.ndarray:
-    """Compute fair devigged probabilities via proportional normalization."""
+    """Compute fair devigged probabilities via proportional (multiplicative) normalization."""
     inv = _validate_and_invert_prices(prices)
     return inv / float(np.sum(inv))
 
@@ -91,15 +93,62 @@ def devig_shin(prices: Sequence[Union[float, int]]) -> np.ndarray:
     return probs / float(np.sum(probs))
 
 
+def devig_odds_ratio(prices: Sequence[Union[float, int]]) -> np.ndarray:
+    """Compute fair devigged probabilities via the Odds Ratio / constant log-odds shift model.
+
+    Solves sum_i q_i / (c + q_i * (1 - c)) = 1 for c > 1 (Cheung 2015 / Clarke et al. 2017).
+    Falls back to proportional normalization if overround <= 1.0.
+    """
+    inv = _validate_and_invert_prices(prices)
+    total_inv = float(np.sum(inv))
+    if abs(total_inv - 1.0) < 1e-12 or total_inv < 1.0:
+        return inv / total_inv
+
+    def f(c: float) -> float:
+        return float(np.sum(inv / (c + inv * (1.0 - c))) - 1.0)
+
+    c_upper = 2.0
+    while f(c_upper) > 0.0 and c_upper < 1e6:
+        c_upper *= 2.0
+
+    c_star = float(brentq(f, 1.0, c_upper, xtol=1e-12))
+    probs = inv / (c_star + inv * (1.0 - c_star))
+    return probs / float(np.sum(probs))
+
+
+def devig_additive(prices: Sequence[Union[float, int]]) -> np.ndarray:
+    """Compute fair devigged probabilities via Equal-Margin / Buchdahl MWPO subtraction.
+
+    Subtracts (overround - 1) / n equally from each implied probability (equivalent to
+    allocating effective vig proportionally to decimal odds), with a safe floor for
+    extreme longshots where 1 / O_i <= margin / n.
+    """
+    inv = _validate_and_invert_prices(prices)
+    total_inv = float(np.sum(inv))
+    if abs(total_inv - 1.0) < 1e-12 or total_inv < 1.0:
+        return inv / total_inv
+
+    margin = total_inv - 1.0
+    probs = inv - margin / float(len(inv))
+    if np.all(probs > 1e-6):
+        return probs / float(np.sum(probs))
+    probs = np.maximum(probs, 1e-4)
+    return probs / float(np.sum(probs))
+
+
 def devig_odds(
     prices: Sequence[Union[float, int]],
     method: str = "proportional",
 ) -> np.ndarray:
-    """Dispatch de-juicing to the requested method ('proportional', 'power', or 'shin')."""
+    """Dispatch de-juicing to the requested method."""
     if method == "proportional":
         return devig_proportional(prices)
     if method == "power":
         return devig_power(prices)
     if method == "shin":
         return devig_shin(prices)
+    if method == "odds_ratio":
+        return devig_odds_ratio(prices)
+    if method in ("additive", "additive_mwpo"):
+        return devig_additive(prices)
     raise ValueError(f"Unsupported devig_method: {method!r}")
