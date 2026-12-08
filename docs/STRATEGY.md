@@ -88,22 +88,25 @@ Whenever `is_post_intl_break == True` OR (`league == "D1"` and $P(\ge 3\text{ go
 
 External Stress Test C (`16/17–25/26`, pure Pinnacle opening lines, 3-day matchday pairing, 1-unit flat stakes):
 
-| 2-Fold Portfolio | Parlays ($N$) | Win Rate | Pinnacle Avg Mult | Pinnacle ROI (`2%` vig/leg) | Blind Retail ROI (`12%` vig/leg) | Selective Module-4 ROI | 10Y Max Losing Streak |
-| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| **P1: `#1 + #1` (Dual Anchors)** | 1,396 | `60.1%` | `1.65x` | `-1.1%` | `-19.8%` | `-19.8%` | `9` |
-| **P2: `#1 + #2` (Anchor + SP1/I1 Anti)** | 746 | `55.8%` | `1.82x` | **`+1.5%`** | `-18.0%` | `-12.4%` | `8` |
-| **P3: `#2 + #2` (Dual SP1/I1 Anti)** | 337 | `51.6%` | `1.98x` | **`+2.1%`** | `-17.7%` | **`-6.1%`** | **`7`** |
-| **P4: `#2 Underdog Unb + #2 Anti` (3x)** | 674 | `30.4%` | `3.13x` | `-4.9%` | `-23.3%` | `-8.8%` | **`19`** |
+| 2-Fold Portfolio | Parlays ($N$) | Win Rate | Pinnacle Avg Mult | Pinnacle ROI (`2%` vig/leg) | Approx. SE (`t-stat`) | Blind Retail ROI (`12%` vig/leg) | Selective Module-4 ROI | 10Y Max Losing Streak |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| **P1: `#1 + #1` (Dual Anchors)** | 1,396 | `60.1%` | `1.65x` | `-1.1%` | `±2.2pp` (`-0.50`) | `-19.8%` | `-19.8%` | `9` |
+| **P2: `#1 + #2` (Anchor + SP1/I1 Anti)** | 746 | `55.8%` | `1.82x` | `+1.5%` | `±3.3pp` (`+0.45`) | `-18.0%` | `-12.4%` | `8` |
+| **P3: `#2 + #2` (Dual SP1/I1 Anti)** | 337 | `51.6%` | `1.98x` | `+2.1%` | `±5.4pp` (`+0.39`) | `-17.7%` | **`-6.1%`** | **`7`** |
+| **P4: `#2 Underdog Unb + #2 Anti` (3x)** | 674 | `30.4%` | `3.13x` | `-4.9%` | `±5.5pp` (`-0.89`) | `-23.3%` | `-8.8%` | **`19`** |
+
+> **Statistical Significance Caveat (Peer-Review Update)**: None of the positive Pinnacle-baseline 2-fold ROIs (`P2: +1.5% ± 3.3pp`, `P3: +2.1% ± 5.4pp`) reach statistical significance (`|t| < 0.5`; separating a 2% edge from zero at 2 SE requires ~8,000+ independent bets). Accordingly, this framework does **not** claim proven standalone Pinnacle-beating alpha; rather, it establishes reproducible **structural separation** (`+9.0pp` anti-blowout spread in controlled `[52%, 62%]` testing, $n=1,785$) and **tail-risk discipline** (`7L` vs. `19L` max streak) intended for line-shopping against softer retail pricing.
 
 ### Operational Risk Rules
-1. **No Blind High-Vig Parlaying**: Double-compounded retail vig (`0.88 × 0.88 = 0.774`) overwhelms even `+2.1%` Pinnacle alpha. Execution in high-vig retail books is strictly conditioned on identifying **retail mispricing divergences** (`EV >= 0.94–1.00+` on underdog handicaps).
+1. **No Blind High-Vig Parlaying**: Double-compounded retail vig (`0.88 × 0.88 = 0.774`) overwhelms small structural advantages. Execution in high-vig retail books is strictly conditioned on identifying **retail mispricing divergences** (`EV >= 0.94–1.00+` on underdog handicaps).
 2. **Parlay Structure Hygiene**: Never split a multi-way handicap leg whose union equals a single `1X2` outcome at lower synthetic odds (e.g., `(-1) Win + (-1) Draw` vs. direct `1X2 Win`), and avoid equal-stake double-chance legs where the modal branch pays `< 1.00x` after halving (`O_modal / 2 < 1.0`).
 3. **Position Sizing**: Cap flat stake size at **`<= 2%–3%`** of bankroll for `3x+` underdog-single parlays (P4) to survive 15–19 consecutive losing streaks without ruin.
 
 ---
 
-## 5. Explicit Methodological Boundaries
+## 5. Explicit Methodological Boundaries & `v1.1` Roadmap
 
 - **Historical CSV Market Depth**: Open-source `football-data.co.uk` archives contain 3 primary markets (`1X2`, `O/U 2.5`, primary `AH`) without `BTTS` or alternate lines. This matches Rules #1–#3 exactly, while full 6-market joint score matrices are calibrated on live snapshots via The Odds API.
 - **2026/27 Live Season Data**: Football-Data ceased recording Pinnacle columns mid-2025/26; Era 3 (`26/27`, $n=608$) uses Shin-devigged market-average opening odds (`AvgH/AvgD/AvgA`, `Avg>2.5/Avg<2.5`).
-- **Retail Mispricing Alpha**: External CSVs do not include retail fixed-odds lottery archives; simulated retail curves represent a conservative uniform-vig lower bound rather than selective mispricing capture.
+- **Retail Mispricing Capture**: External CSVs do not include retail fixed-odds lottery archives; simulated retail curves represent a conservative uniform-vig lower bound rather than selective mispricing capture.
+- **Planned `v1.1` Enhancement (from community feedback)**: Add a dedicated opening-to-closing **Closing Line Value (CLV)** audit script benchmarking sub-slice opening quotes (`PSH/PAHA`) directly against Pinnacle closing prices (`PSCH/PCAHA`) on held-out seasons.
