@@ -1,0 +1,1873 @@
+{
+  "n_matches": 35916,
+  "n_outcomes": 107748,
+  "seasons": [
+    "1920",
+    "2021",
+    "2122",
+    "2223",
+    "2324",
+    "2425",
+    "2526"
+  ],
+  "n_leagues": 15,
+  "data_hygiene_audit": {
+    "tier1": {
+      "MaxAHH_purged": 3,
+      "MaxAHA_purged": 37,
+      "B365AHH_purged": 2,
+      "B365AHA_purged": 0,
+      "MaxOver25_purged": 2,
+      "MaxUnder25_purged": 107,
+      "B365Over25_purged": 0,
+      "B365Under25_purged": 71
+    },
+    "tier2": {
+      "MaxAHH_purged": 9,
+      "MaxAHA_purged": 43,
+      "B365AHH_purged": 3,
+      "B365AHA_purged": 5,
+      "MaxOver25_purged": 11,
+      "MaxUnder25_purged": 92,
+      "B365Over25_purged": 7,
+      "B365Under25_purged": 58
+    }
+  },
+  "h1_league_frontier": [
+    {
+      "league": "E0",
+      "name": "Premier League",
+      "tier": "Tier1_Top5",
+      "n_matches": 2490,
+      "pin_close_vig_pct": 2.702,
+      "move_tv_pp": 2.584,
+      "max1x2_under2_freq_pct": 38.47,
+      "max1x2_under2": {
+        "n": 958,
+        "avg_odds": 1.538,
+        "clv_beat_rate": 0.5574,
+        "clv": {
+          "n": 958,
+          "mean": 0.00519,
+          "se": 0.00165,
+          "t_stat": 3.151,
+          "p_value": 0.00162
+        },
+        "roi": {
+          "n": 958,
+          "mean": 0.03625,
+          "se": 0.02347,
+          "t_stat": 1.545,
+          "p_value": 0.12244
+        }
+      },
+      "cleanmax_ah_102_freq_pct": 5.5,
+      "cleanmax_ah_102": {
+        "n": 137,
+        "purged_glitches": 11,
+        "avg_odds": 2.018,
+        "favorable_close_rate": 0.6496,
+        "clv_same_line": {
+          "n": 73,
+          "mean": 0.02385,
+          "se": 0.00701,
+          "t_stat": 3.401,
+          "p_value": 0.00067
+        },
+        "roi": {
+          "n": 137,
+          "mean": -0.06734,
+          "se": 0.07964,
+          "t_stat": -0.846,
+          "p_value": 0.39782
+        }
+      },
+      "cleanmax_ou25_100": {
+        "n": 942,
+        "purged_glitches": 20,
+        "avg_odds": 1.966,
+        "clv_beat_rate": 0.569,
+        "clv": {
+          "n": 942,
+          "mean": 0.00979,
+          "se": 0.0019,
+          "t_stat": 5.155,
+          "p_value": 0.0
+        },
+        "roi": {
+          "n": 942,
+          "mean": -0.01445,
+          "se": 0.03201,
+          "t_stat": -0.451,
+          "p_value": 0.6517
+        }
+      }
+    },
+    {
+      "league": "F1",
+      "name": "Ligue 1",
+      "tier": "Tier1_Top5",
+      "n_matches": 2182,
+      "pin_close_vig_pct": 2.713,
+      "move_tv_pp": 2.888,
+      "max1x2_under2_freq_pct": 32.54,
+      "max1x2_under2": {
+        "n": 710,
+        "avg_odds": 1.605,
+        "clv_beat_rate": 0.6085,
+        "clv": {
+          "n": 710,
+          "mean": 0.01299,
+          "se": 0.00217,
+          "t_stat": 5.984,
+          "p_value": 0.0
+        },
+        "roi": {
+          "n": 710,
+          "mean": 0.00814,
+          "se": 0.02934,
+          "t_stat": 0.277,
+          "p_value": 0.78142
+        }
+      },
+      "cleanmax_ah_102_freq_pct": 4.86,
+      "cleanmax_ah_102": {
+        "n": 106,
+        "purged_glitches": 7,
+        "avg_odds": 2.013,
+        "favorable_close_rate": 0.6981,
+        "clv_same_line": {
+          "n": 58,
+          "mean": 0.02588,
+          "se": 0.00759,
+          "t_stat": 3.408,
+          "p_value": 0.00065
+        },
+        "roi": {
+          "n": 106,
+          "mean": 0.15514,
+          "se": 0.08809,
+          "t_stat": 1.761,
+          "p_value": 0.0782
+        }
+      },
+      "cleanmax_ou25_100": {
+        "n": 812,
+        "purged_glitches": 17,
+        "avg_odds": 1.915,
+        "clv_beat_rate": 0.5924,
+        "clv": {
+          "n": 812,
+          "mean": 0.01119,
+          "se": 0.00215,
+          "t_stat": 5.199,
+          "p_value": 0.0
+        },
+        "roi": {
+          "n": 812,
+          "mean": -0.03988,
+          "se": 0.03319,
+          "t_stat": -1.201,
+          "p_value": 0.22958
+        }
+      }
+    },
+    {
+      "league": "SP1",
+      "name": "La Liga",
+      "tier": "Tier1_Top5",
+      "n_matches": 2465,
+      "pin_close_vig_pct": 2.724,
+      "move_tv_pp": 2.797,
+      "max1x2_under2_freq_pct": 33.35,
+      "max1x2_under2": {
+        "n": 822,
+        "avg_odds": 1.606,
+        "clv_beat_rate": 0.6509,
+        "clv": {
+          "n": 822,
+          "mean": 0.01685,
+          "se": 0.00216,
+          "t_stat": 7.812,
+          "p_value": 0.0
+        },
+        "roi": {
+          "n": 822,
+          "mean": 0.04224,
+          "se": 0.02664,
+          "t_stat": 1.585,
+          "p_value": 0.11286
+        }
+      },
+      "cleanmax_ah_102_freq_pct": 5.27,
+      "cleanmax_ah_102": {
+        "n": 130,
+        "purged_glitches": 7,
+        "avg_odds": 2.006,
+        "favorable_close_rate": 0.6769,
+        "clv_same_line": {
+          "n": 78,
+          "mean": 0.01665,
+          "se": 0.00723,
+          "t_stat": 2.302,
+          "p_value": 0.02131
+        },
+        "roi": {
+          "n": 130,
+          "mean": 0.09019,
+          "se": 0.07564,
+          "t_stat": 1.192,
+          "p_value": 0.23311
+        }
+      },
+      "cleanmax_ou25_100": {
+        "n": 940,
+        "purged_glitches": 5,
+        "avg_odds": 1.898,
+        "clv_beat_rate": 0.6074,
+        "clv": {
+          "n": 940,
+          "mean": 0.01364,
+          "se": 0.00225,
+          "t_stat": 6.07,
+          "p_value": 0.0
+        },
+        "roi": {
+          "n": 940,
+          "mean": 0.03828,
+          "se": 0.0309,
+          "t_stat": 1.239,
+          "p_value": 0.21547
+        }
+      }
+    },
+    {
+      "league": "I1",
+      "name": "Serie A",
+      "tier": "Tier1_Top5",
+      "n_matches": 2475,
+      "pin_close_vig_pct": 2.751,
+      "move_tv_pp": 2.776,
+      "max1x2_under2_freq_pct": 38.71,
+      "max1x2_under2": {
+        "n": 958,
+        "avg_odds": 1.597,
+        "clv_beat_rate": 0.5939,
+        "clv": {
+          "n": 958,
+          "mean": 0.01074,
+          "se": 0.00184,
+          "t_stat": 5.851,
+          "p_value": 0.0
+        },
+        "roi": {
+          "n": 958,
+          "mean": 0.04659,
+          "se": 0.0247,
+          "t_stat": 1.886,
+          "p_value": 0.05924
+        }
+      },
+      "cleanmax_ah_102_freq_pct": 5.82,
+      "cleanmax_ah_102": {
+        "n": 144,
+        "purged_glitches": 8,
+        "avg_odds": 2.007,
+        "favorable_close_rate": 0.6667,
+        "clv_same_line": {
+          "n": 71,
+          "mean": 0.02282,
+          "se": 0.00875,
+          "t_stat": 2.607,
+          "p_value": 0.00912
+        },
+        "roi": {
+          "n": 144,
+          "mean": 0.05906,
+          "se": 0.07569,
+          "t_stat": 0.78,
+          "p_value": 0.43518
+        }
+      },
+      "cleanmax_ou25_100": {
+        "n": 932,
+        "purged_glitches": 15,
+        "avg_odds": 1.884,
+        "clv_beat_rate": 0.6384,
+        "clv": {
+          "n": 932,
+          "mean": 0.01669,
+          "se": 0.00203,
+          "t_stat": 8.234,
+          "p_value": 0.0
+        },
+        "roi": {
+          "n": 932,
+          "mean": 0.05345,
+          "se": 0.0305,
+          "t_stat": 1.753,
+          "p_value": 0.07967
+        }
+      }
+    },
+    {
+      "league": "D1",
+      "name": "Bundesliga",
+      "tier": "Tier1_Top5",
+      "n_matches": 1985,
+      "pin_close_vig_pct": 2.755,
+      "move_tv_pp": 2.697,
+      "max1x2_under2_freq_pct": 34.71,
+      "max1x2_under2": {
+        "n": 689,
+        "avg_odds": 1.549,
+        "clv_beat_rate": 0.5907,
+        "clv": {
+          "n": 689,
+          "mean": 0.00854,
+          "se": 0.0021,
+          "t_stat": 4.07,
+          "p_value": 5e-05
+        },
+        "roi": {
+          "n": 689,
+          "mean": -0.02398,
+          "se": 0.02852,
+          "t_stat": -0.841,
+          "p_value": 0.40059
+        }
+      },
+      "cleanmax_ah_102_freq_pct": 6.55,
+      "cleanmax_ah_102": {
+        "n": 130,
+        "purged_glitches": 7,
+        "avg_odds": 2.018,
+        "favorable_close_rate": 0.7462,
+        "clv_same_line": {
+          "n": 80,
+          "mean": 0.0271,
+          "se": 0.0067,
+          "t_stat": 4.044,
+          "p_value": 5e-05
+        },
+        "roi": {
+          "n": 130,
+          "mean": 0.04715,
+          "se": 0.07928,
+          "t_stat": 0.595,
+          "p_value": 0.552
+        }
+      },
+      "cleanmax_ou25_100": {
+        "n": 628,
+        "purged_glitches": 52,
+        "avg_odds": 2.027,
+        "clv_beat_rate": 0.6051,
+        "clv": {
+          "n": 628,
+          "mean": 0.01372,
+          "se": 0.0025,
+          "t_stat": 5.477,
+          "p_value": 0.0
+        },
+        "roi": {
+          "n": 628,
+          "mean": 0.01705,
+          "se": 0.04025,
+          "t_stat": 0.424,
+          "p_value": 0.67182
+        }
+      }
+    },
+    {
+      "league": "E1",
+      "name": "Championship",
+      "tier": "Tier2_Div2",
+      "n_matches": 3568,
+      "pin_close_vig_pct": 3.097,
+      "move_tv_pp": 2.463,
+      "max1x2_under2_freq_pct": 15.55,
+      "max1x2_under2": {
+        "n": 555,
+        "avg_odds": 1.715,
+        "clv_beat_rate": 0.5982,
+        "clv": {
+          "n": 555,
+          "mean": 0.01089,
+          "se": 0.00255,
+          "t_stat": 4.268,
+          "p_value": 2e-05
+        },
+        "roi": {
+          "n": 555,
+          "mean": -0.02951,
+          "se": 0.03624,
+          "t_stat": -0.814,
+          "p_value": 0.41547
+        }
+      },
+      "cleanmax_ah_102_freq_pct": 3.2,
+      "cleanmax_ah_102": {
+        "n": 114,
+        "purged_glitches": 11,
+        "avg_odds": 2.004,
+        "favorable_close_rate": 0.7105,
+        "clv_same_line": {
+          "n": 76,
+          "mean": 0.02239,
+          "se": 0.0067,
+          "t_stat": 3.343,
+          "p_value": 0.00083
+        },
+        "roi": {
+          "n": 114,
+          "mean": 0.13215,
+          "se": 0.08442,
+          "t_stat": 1.565,
+          "p_value": 0.11748
+        }
+      },
+      "cleanmax_ou25_100": {
+        "n": 1063,
+        "purged_glitches": 0,
+        "avg_odds": 1.936,
+        "clv_beat_rate": 0.6764,
+        "clv": {
+          "n": 1063,
+          "mean": 0.01899,
+          "se": 0.00162,
+          "t_stat": 11.712,
+          "p_value": 0.0
+        },
+        "roi": {
+          "n": 1063,
+          "mean": 0.04555,
+          "se": 0.02974,
+          "t_stat": 1.532,
+          "p_value": 0.12562
+        }
+      }
+    },
+    {
+      "league": "D2",
+      "name": "2. Bundesliga",
+      "tier": "Tier2_Div2",
+      "n_matches": 1919,
+      "pin_close_vig_pct": 3.163,
+      "move_tv_pp": 2.782,
+      "max1x2_under2_freq_pct": 11.1,
+      "max1x2_under2": {
+        "n": 213,
+        "avg_odds": 1.712,
+        "clv_beat_rate": 0.6103,
+        "clv": {
+          "n": 213,
+          "mean": 0.01675,
+          "se": 0.00418,
+          "t_stat": 4.007,
+          "p_value": 6e-05
+        },
+        "roi": {
+          "n": 213,
+          "mean": -0.12371,
+          "se": 0.05839,
+          "t_stat": -2.119,
+          "p_value": 0.03411
+        }
+      },
+      "cleanmax_ah_102_freq_pct": 5.05,
+      "cleanmax_ah_102": {
+        "n": 97,
+        "purged_glitches": 1,
+        "avg_odds": 2.039,
+        "favorable_close_rate": 0.567,
+        "clv_same_line": {
+          "n": 62,
+          "mean": 0.02583,
+          "se": 0.00832,
+          "t_stat": 3.104,
+          "p_value": 0.00191
+        },
+        "roi": {
+          "n": 97,
+          "mean": -0.08186,
+          "se": 0.09285,
+          "t_stat": -0.882,
+          "p_value": 0.37798
+        }
+      },
+      "cleanmax_ou25_100": {
+        "n": 563,
+        "purged_glitches": 2,
+        "avg_odds": 2.023,
+        "clv_beat_rate": 0.5879,
+        "clv": {
+          "n": 563,
+          "mean": 0.01306,
+          "se": 0.00259,
+          "t_stat": 5.032,
+          "p_value": 0.0
+        },
+        "roi": {
+          "n": 563,
+          "mean": 0.00661,
+          "se": 0.04283,
+          "t_stat": 0.154,
+          "p_value": 0.8774
+        }
+      }
+    },
+    {
+      "league": "I2",
+      "name": "Serie B",
+      "tier": "Tier2_Div2",
+      "n_matches": 2349,
+      "pin_close_vig_pct": 3.168,
+      "move_tv_pp": 3.239,
+      "max1x2_under2_freq_pct": 8.39,
+      "max1x2_under2": {
+        "n": 197,
+        "avg_odds": 1.759,
+        "clv_beat_rate": 0.5736,
+        "clv": {
+          "n": 197,
+          "mean": 0.015,
+          "se": 0.00524,
+          "t_stat": 2.861,
+          "p_value": 0.00423
+        },
+        "roi": {
+          "n": 197,
+          "mean": 0.06838,
+          "se": 0.06114,
+          "t_stat": 1.118,
+          "p_value": 0.26342
+        }
+      },
+      "cleanmax_ah_102_freq_pct": 4.6,
+      "cleanmax_ah_102": {
+        "n": 108,
+        "purged_glitches": 2,
+        "avg_odds": 2.008,
+        "favorable_close_rate": 0.6944,
+        "clv_same_line": {
+          "n": 59,
+          "mean": 0.0268,
+          "se": 0.00907,
+          "t_stat": 2.956,
+          "p_value": 0.00312
+        },
+        "roi": {
+          "n": 108,
+          "mean": 0.1113,
+          "se": 0.08493,
+          "t_stat": 1.31,
+          "p_value": 0.19004
+        }
+      },
+      "cleanmax_ou25_100": {
+        "n": 522,
+        "purged_glitches": 2,
+        "avg_odds": 1.949,
+        "clv_beat_rate": 0.5977,
+        "clv": {
+          "n": 522,
+          "mean": 0.01259,
+          "se": 0.00271,
+          "t_stat": 4.653,
+          "p_value": 0.0
+        },
+        "roi": {
+          "n": 522,
+          "mean": 0.04002,
+          "se": 0.04266,
+          "t_stat": 0.938,
+          "p_value": 0.34817
+        }
+      }
+    },
+    {
+      "league": "SP2",
+      "name": "La Liga 2",
+      "tier": "Tier2_Div2",
+      "n_matches": 2960,
+      "pin_close_vig_pct": 3.265,
+      "move_tv_pp": 3.415,
+      "max1x2_under2_freq_pct": 14.26,
+      "max1x2_under2": {
+        "n": 422,
+        "avg_odds": 1.764,
+        "clv_beat_rate": 0.5,
+        "clv": {
+          "n": 422,
+          "mean": -0.00269,
+          "se": 0.00375,
+          "t_stat": -0.716,
+          "p_value": 0.47401
+        },
+        "roi": {
+          "n": 422,
+          "mean": 0.02718,
+          "se": 0.04239,
+          "t_stat": 0.641,
+          "p_value": 0.52138
+        }
+      },
+      "cleanmax_ah_102_freq_pct": 11.32,
+      "cleanmax_ah_102": {
+        "n": 335,
+        "purged_glitches": 7,
+        "avg_odds": 2.005,
+        "favorable_close_rate": 0.597,
+        "clv_same_line": {
+          "n": 184,
+          "mean": 0.01627,
+          "se": 0.00518,
+          "t_stat": 3.139,
+          "p_value": 0.0017
+        },
+        "roi": {
+          "n": 335,
+          "mean": 0.06949,
+          "se": 0.04772,
+          "t_stat": 1.456,
+          "p_value": 0.14536
+        }
+      },
+      "cleanmax_ou25_100": {
+        "n": 602,
+        "purged_glitches": 4,
+        "avg_odds": 1.892,
+        "clv_beat_rate": 0.6362,
+        "clv": {
+          "n": 602,
+          "mean": 0.01681,
+          "se": 0.0024,
+          "t_stat": 6.998,
+          "p_value": 0.0
+        },
+        "roi": {
+          "n": 602,
+          "mean": 0.06226,
+          "se": 0.03867,
+          "t_stat": 1.61,
+          "p_value": 0.10737
+        }
+      }
+    },
+    {
+      "league": "T1",
+      "name": "Super Lig",
+      "tier": "Tier2_TopDiv",
+      "n_matches": 2265,
+      "pin_close_vig_pct": 3.32,
+      "move_tv_pp": 3.514,
+      "max1x2_under2_freq_pct": 26.8,
+      "max1x2_under2": {
+        "n": 607,
+        "avg_odds": 1.626,
+        "clv_beat_rate": 0.575,
+        "clv": {
+          "n": 607,
+          "mean": 0.00942,
+          "se": 0.00307,
+          "t_stat": 3.07,
+          "p_value": 0.00214
+        },
+        "roi": {
+          "n": 607,
+          "mean": 0.07081,
+          "se": 0.03131,
+          "t_stat": 2.262,
+          "p_value": 0.02371
+        }
+      },
+      "cleanmax_ah_102_freq_pct": 8.21,
+      "cleanmax_ah_102": {
+        "n": 186,
+        "purged_glitches": 8,
+        "avg_odds": 2.013,
+        "favorable_close_rate": 0.6183,
+        "clv_same_line": {
+          "n": 112,
+          "mean": 0.01264,
+          "se": 0.00573,
+          "t_stat": 2.206,
+          "p_value": 0.02741
+        },
+        "roi": {
+          "n": 186,
+          "mean": 0.08602,
+          "se": 0.06572,
+          "t_stat": 1.309,
+          "p_value": 0.19058
+        }
+      },
+      "cleanmax_ou25_100": {
+        "n": 684,
+        "purged_glitches": 14,
+        "avg_odds": 1.971,
+        "clv_beat_rate": 0.6023,
+        "clv": {
+          "n": 684,
+          "mean": 0.01698,
+          "se": 0.00258,
+          "t_stat": 6.575,
+          "p_value": 0.0
+        },
+        "roi": {
+          "n": 684,
+          "mean": -0.00542,
+          "se": 0.03763,
+          "t_stat": -0.144,
+          "p_value": 0.88539
+        }
+      }
+    },
+    {
+      "league": "P1",
+      "name": "Primeira Liga",
+      "tier": "Tier2_TopDiv",
+      "n_matches": 1986,
+      "pin_close_vig_pct": 3.324,
+      "move_tv_pp": 3.101,
+      "max1x2_under2_freq_pct": 26.38,
+      "max1x2_under2": {
+        "n": 524,
+        "avg_odds": 1.462,
+        "clv_beat_rate": 0.6393,
+        "clv": {
+          "n": 524,
+          "mean": 0.00927,
+          "se": 0.0025,
+          "t_stat": 3.716,
+          "p_value": 0.0002
+        },
+        "roi": {
+          "n": 524,
+          "mean": 0.0454,
+          "se": 0.02865,
+          "t_stat": 1.585,
+          "p_value": 0.11306
+        }
+      },
+      "cleanmax_ah_102_freq_pct": 4.83,
+      "cleanmax_ah_102": {
+        "n": 96,
+        "purged_glitches": 8,
+        "avg_odds": 2.011,
+        "favorable_close_rate": 0.6562,
+        "clv_same_line": {
+          "n": 51,
+          "mean": 0.00805,
+          "se": 0.009,
+          "t_stat": 0.895,
+          "p_value": 0.37079
+        },
+        "roi": {
+          "n": 96,
+          "mean": 0.06417,
+          "se": 0.09398,
+          "t_stat": 0.683,
+          "p_value": 0.49474
+        }
+      },
+      "cleanmax_ou25_100": {
+        "n": 561,
+        "purged_glitches": 5,
+        "avg_odds": 1.941,
+        "clv_beat_rate": 0.5954,
+        "clv": {
+          "n": 561,
+          "mean": 0.01428,
+          "se": 0.00281,
+          "t_stat": 5.077,
+          "p_value": 0.0
+        },
+        "roi": {
+          "n": 561,
+          "mean": 0.07027,
+          "se": 0.04143,
+          "t_stat": 1.696,
+          "p_value": 0.08987
+        }
+      }
+    },
+    {
+      "league": "N1",
+      "name": "Eredivisie",
+      "tier": "Tier2_TopDiv",
+      "n_matches": 1904,
+      "pin_close_vig_pct": 3.362,
+      "move_tv_pp": 3.033,
+      "max1x2_under2_freq_pct": 25.53,
+      "max1x2_under2": {
+        "n": 486,
+        "avg_odds": 1.51,
+        "clv_beat_rate": 0.6132,
+        "clv": {
+          "n": 486,
+          "mean": 0.01394,
+          "se": 0.00263,
+          "t_stat": 5.296,
+          "p_value": 0.0
+        },
+        "roi": {
+          "n": 486,
+          "mean": 0.0285,
+          "se": 0.03195,
+          "t_stat": 0.892,
+          "p_value": 0.3724
+        }
+      },
+      "cleanmax_ah_102_freq_pct": 5.72,
+      "cleanmax_ah_102": {
+        "n": 109,
+        "purged_glitches": 10,
+        "avg_odds": 2.026,
+        "favorable_close_rate": 0.6514,
+        "clv_same_line": {
+          "n": 53,
+          "mean": 0.01916,
+          "se": 0.00754,
+          "t_stat": 2.54,
+          "p_value": 0.01108
+        },
+        "roi": {
+          "n": 109,
+          "mean": 0.17954,
+          "se": 0.08926,
+          "t_stat": 2.012,
+          "p_value": 0.04427
+        }
+      },
+      "cleanmax_ou25_100": {
+        "n": 492,
+        "purged_glitches": 71,
+        "avg_odds": 2.004,
+        "clv_beat_rate": 0.5935,
+        "clv": {
+          "n": 492,
+          "mean": 0.01191,
+          "se": 0.00289,
+          "t_stat": 4.118,
+          "p_value": 4e-05
+        },
+        "roi": {
+          "n": 492,
+          "mean": -0.06488,
+          "se": 0.04514,
+          "t_stat": -1.437,
+          "p_value": 0.15064
+        }
+      }
+    },
+    {
+      "league": "E2",
+      "name": "League One",
+      "tier": "Tier2_Div2",
+      "n_matches": 3309,
+      "pin_close_vig_pct": 3.634,
+      "move_tv_pp": 2.727,
+      "max1x2_under2_freq_pct": 17.53,
+      "max1x2_under2": {
+        "n": 580,
+        "avg_odds": 1.715,
+        "clv_beat_rate": 0.5414,
+        "clv": {
+          "n": 580,
+          "mean": 0.00489,
+          "se": 0.00237,
+          "t_stat": 2.06,
+          "p_value": 0.0394
+        },
+        "roi": {
+          "n": 580,
+          "mean": 0.03898,
+          "se": 0.03477,
+          "t_stat": 1.121,
+          "p_value": 0.26218
+        }
+      },
+      "cleanmax_ah_102_freq_pct": 4.32,
+      "cleanmax_ah_102": {
+        "n": 143,
+        "purged_glitches": 2,
+        "avg_odds": 1.968,
+        "favorable_close_rate": 0.6573,
+        "clv_same_line": {
+          "n": 79,
+          "mean": 0.00946,
+          "se": 0.00707,
+          "t_stat": 1.338,
+          "p_value": 0.18093
+        },
+        "roi": {
+          "n": 143,
+          "mean": 0.09514,
+          "se": 0.07102,
+          "t_stat": 1.34,
+          "p_value": 0.18036
+        }
+      },
+      "cleanmax_ou25_100": {
+        "n": 859,
+        "purged_glitches": 2,
+        "avg_odds": 1.943,
+        "clv_beat_rate": 0.5879,
+        "clv": {
+          "n": 859,
+          "mean": 0.00989,
+          "se": 0.00191,
+          "t_stat": 5.183,
+          "p_value": 0.0
+        },
+        "roi": {
+          "n": 859,
+          "mean": -0.01554,
+          "se": 0.03315,
+          "t_stat": -0.469,
+          "p_value": 0.6392
+        }
+      }
+    },
+    {
+      "league": "F2",
+      "name": "Ligue 2",
+      "tier": "Tier2_Div2",
+      "n_matches": 2194,
+      "pin_close_vig_pct": 3.655,
+      "move_tv_pp": 3.089,
+      "max1x2_under2_freq_pct": 11.26,
+      "max1x2_under2": {
+        "n": 247,
+        "avg_odds": 1.748,
+        "clv_beat_rate": 0.6397,
+        "clv": {
+          "n": 247,
+          "mean": 0.0195,
+          "se": 0.00439,
+          "t_stat": 4.441,
+          "p_value": 1e-05
+        },
+        "roi": {
+          "n": 247,
+          "mean": 0.06304,
+          "se": 0.05381,
+          "t_stat": 1.171,
+          "p_value": 0.24142
+        }
+      },
+      "cleanmax_ah_102_freq_pct": 7.89,
+      "cleanmax_ah_102": {
+        "n": 173,
+        "purged_glitches": 2,
+        "avg_odds": 1.984,
+        "favorable_close_rate": 0.6821,
+        "clv_same_line": {
+          "n": 100,
+          "mean": 0.01347,
+          "se": 0.0069,
+          "t_stat": 1.954,
+          "p_value": 0.05075
+        },
+        "roi": {
+          "n": 173,
+          "mean": 0.10306,
+          "se": 0.06639,
+          "t_stat": 1.552,
+          "p_value": 0.12058
+        }
+      },
+      "cleanmax_ou25_100": {
+        "n": 495,
+        "purged_glitches": 0,
+        "avg_odds": 1.966,
+        "clv_beat_rate": 0.6343,
+        "clv": {
+          "n": 495,
+          "mean": 0.01902,
+          "se": 0.00289,
+          "t_stat": 6.576,
+          "p_value": 0.0
+        },
+        "roi": {
+          "n": 495,
+          "mean": 0.05871,
+          "se": 0.04436,
+          "t_stat": 1.324,
+          "p_value": 0.18566
+        }
+      }
+    },
+    {
+      "league": "B1",
+      "name": "Belgian Pro League",
+      "tier": "Tier2_TopDiv",
+      "n_matches": 1865,
+      "pin_close_vig_pct": 3.685,
+      "move_tv_pp": 3.384,
+      "max1x2_under2_freq_pct": 22.52,
+      "max1x2_under2": {
+        "n": 420,
+        "avg_odds": 1.6,
+        "clv_beat_rate": 0.5571,
+        "clv": {
+          "n": 420,
+          "mean": 0.00648,
+          "se": 0.00344,
+          "t_stat": 1.886,
+          "p_value": 0.05935
+        },
+        "roi": {
+          "n": 420,
+          "mean": 0.01652,
+          "se": 0.03764,
+          "t_stat": 0.439,
+          "p_value": 0.66068
+        }
+      },
+      "cleanmax_ah_102_freq_pct": 8.69,
+      "cleanmax_ah_102": {
+        "n": 162,
+        "purged_glitches": 1,
+        "avg_odds": 2.014,
+        "favorable_close_rate": 0.6543,
+        "clv_same_line": {
+          "n": 68,
+          "mean": 0.01394,
+          "se": 0.00696,
+          "t_stat": 2.001,
+          "p_value": 0.04536
+        },
+        "roi": {
+          "n": 162,
+          "mean": 0.07028,
+          "se": 0.07264,
+          "t_stat": 0.968,
+          "p_value": 0.33328
+        }
+      },
+      "cleanmax_ou25_100": {
+        "n": 567,
+        "purged_glitches": 3,
+        "avg_odds": 1.995,
+        "clv_beat_rate": 0.6367,
+        "clv": {
+          "n": 567,
+          "mean": 0.01754,
+          "se": 0.00294,
+          "t_stat": 5.955,
+          "p_value": 0.0
+        },
+        "roi": {
+          "n": 567,
+          "mean": -0.00231,
+          "se": 0.04155,
+          "t_stat": -0.056,
+          "p_value": 0.95566
+        }
+      }
+    }
+  ],
+  "h2_tier2_ood_devig": {
+    "proportional": {
+      "n_matches": 24319,
+      "n_outcomes": 72957,
+      "log_loss": 1.00758,
+      "brier_score": 0.60304,
+      "ece_10bin_pp": 0.728,
+      "buckets": {
+        "longshot (<15%)": {
+          "n": 3619,
+          "mean_pred": 0.11,
+          "actual_hit": 0.0953,
+          "error_pp": -1.46
+        },
+        "underdog (15-30%)": {
+          "n": 32773,
+          "mean_pred": 0.2481,
+          "actual_hit": 0.2416,
+          "error_pp": -0.65
+        },
+        "balanced (30-50%)": {
+          "n": 27630,
+          "mean_pred": 0.3755,
+          "actual_hit": 0.3787,
+          "error_pp": 0.32
+        },
+        "mid_fav (50-68%)": {
+          "n": 7175,
+          "mean_pred": 0.5693,
+          "actual_hit": 0.5833,
+          "error_pp": 1.4
+        },
+        "strong_fav (>=68%)": {
+          "n": 1760,
+          "mean_pred": 0.7553,
+          "actual_hit": 0.7994,
+          "error_pp": 4.41
+        }
+      }
+    },
+    "shin": {
+      "n_matches": 24319,
+      "n_outcomes": 72957,
+      "log_loss": 1.00724,
+      "brier_score": 0.60285,
+      "ece_10bin_pp": 0.481,
+      "buckets": {
+        "longshot (<15%)": {
+          "n": 3963,
+          "mean_pred": 0.1074,
+          "actual_hit": 0.0987,
+          "error_pp": -0.88
+        },
+        "underdog (15-30%)": {
+          "n": 32724,
+          "mean_pred": 0.2475,
+          "actual_hit": 0.2432,
+          "error_pp": -0.43
+        },
+        "balanced (30-50%)": {
+          "n": 27072,
+          "mean_pred": 0.3762,
+          "actual_hit": 0.3788,
+          "error_pp": 0.26
+        },
+        "mid_fav (50-68%)": {
+          "n": 7269,
+          "mean_pred": 0.5703,
+          "actual_hit": 0.5767,
+          "error_pp": 0.64
+        },
+        "strong_fav (>=68%)": {
+          "n": 1929,
+          "mean_pred": 0.7602,
+          "actual_hit": 0.79,
+          "error_pp": 2.98
+        }
+      }
+    },
+    "odds_ratio": {
+      "n_matches": 24319,
+      "n_outcomes": 72957,
+      "log_loss": 1.00727,
+      "brier_score": 0.60286,
+      "ece_10bin_pp": 0.522,
+      "buckets": {
+        "longshot (<15%)": {
+          "n": 3911,
+          "mean_pred": 0.1081,
+          "actual_hit": 0.0987,
+          "error_pp": -0.94
+        },
+        "underdog (15-30%)": {
+          "n": 32729,
+          "mean_pred": 0.2475,
+          "actual_hit": 0.2428,
+          "error_pp": -0.47
+        },
+        "balanced (30-50%)": {
+          "n": 27137,
+          "mean_pred": 0.3758,
+          "actual_hit": 0.3787,
+          "error_pp": 0.29
+        },
+        "mid_fav (50-68%)": {
+          "n": 7264,
+          "mean_pred": 0.5698,
+          "actual_hit": 0.5771,
+          "error_pp": 0.73
+        },
+        "strong_fav (>=68%)": {
+          "n": 1916,
+          "mean_pred": 0.7605,
+          "actual_hit": 0.7912,
+          "error_pp": 3.08
+        }
+      }
+    },
+    "power": {
+      "n_matches": 24319,
+      "n_outcomes": 72957,
+      "log_loss": 1.00713,
+      "brier_score": 0.60279,
+      "ece_10bin_pp": 0.417,
+      "buckets": {
+        "longshot (<15%)": {
+          "n": 4105,
+          "mean_pred": 0.1068,
+          "actual_hit": 0.0999,
+          "error_pp": -0.69
+        },
+        "underdog (15-30%)": {
+          "n": 32677,
+          "mean_pred": 0.2472,
+          "actual_hit": 0.2437,
+          "error_pp": -0.35
+        },
+        "balanced (30-50%)": {
+          "n": 26836,
+          "mean_pred": 0.3761,
+          "actual_hit": 0.3787,
+          "error_pp": 0.26
+        },
+        "mid_fav (50-68%)": {
+          "n": 7343,
+          "mean_pred": 0.5704,
+          "actual_hit": 0.5739,
+          "error_pp": 0.35
+        },
+        "strong_fav (>=68%)": {
+          "n": 1996,
+          "mean_pred": 0.7636,
+          "actual_hit": 0.7871,
+          "error_pp": 2.35
+        }
+      }
+    },
+    "additive": {
+      "n_matches": 24319,
+      "n_outcomes": 72957,
+      "log_loss": 1.00716,
+      "brier_score": 0.60281,
+      "ece_10bin_pp": 0.418,
+      "buckets": {
+        "longshot (<15%)": {
+          "n": 4086,
+          "mean_pred": 0.1066,
+          "actual_hit": 0.1011,
+          "error_pp": -0.55
+        },
+        "underdog (15-30%)": {
+          "n": 32663,
+          "mean_pred": 0.2472,
+          "actual_hit": 0.2434,
+          "error_pp": -0.38
+        },
+        "balanced (30-50%)": {
+          "n": 26867,
+          "mean_pred": 0.376,
+          "actual_hit": 0.3786,
+          "error_pp": 0.25
+        },
+        "mid_fav (50-68%)": {
+          "n": 7369,
+          "mean_pred": 0.5704,
+          "actual_hit": 0.5739,
+          "error_pp": 0.35
+        },
+        "strong_fav (>=68%)": {
+          "n": 1972,
+          "mean_pred": 0.7625,
+          "actual_hit": 0.7896,
+          "error_pp": 2.7
+        }
+      }
+    }
+  },
+  "h3_tier_summary": {
+    "Tier1_Top5": {
+      "n_matches": 11597,
+      "pin_close_vig_pct": 2.728,
+      "move_tv_pp": 2.747,
+      "power_max1x2_under2": {
+        "n": 4137,
+        "avg_odds": 1.578,
+        "clv_beat_rate": 0.5987,
+        "clv": {
+          "n": 4137,
+          "mean": 0.01069,
+          "se": 0.00088,
+          "t_stat": 12.151,
+          "p_value": 0.0
+        },
+        "roi": {
+          "n": 4137,
+          "mean": 0.02498,
+          "se": 0.01176,
+          "t_stat": 2.125,
+          "p_value": 0.0336
+        }
+      },
+      "cleanmax_ah_102": {
+        "n": 647,
+        "purged_glitches": 40,
+        "avg_odds": 2.012,
+        "favorable_close_rate": 0.6862,
+        "clv_same_line": {
+          "n": 360,
+          "mean": 0.02314,
+          "se": 0.00333,
+          "t_stat": 6.949,
+          "p_value": 0.0
+        },
+        "roi": {
+          "n": 647,
+          "mean": 0.0519,
+          "se": 0.03551,
+          "t_stat": 1.461,
+          "p_value": 0.14389
+        }
+      },
+      "cleanmax_ou25_100": {
+        "n": 4254,
+        "purged_glitches": 109,
+        "avg_odds": 1.932,
+        "clv_beat_rate": 0.6025,
+        "clv": {
+          "n": 4254,
+          "mean": 0.013,
+          "se": 0.00096,
+          "t_stat": 13.504,
+          "p_value": 0.0
+        },
+        "roi": {
+          "n": 4254,
+          "mean": 0.01188,
+          "se": 0.01473,
+          "t_stat": 0.806,
+          "p_value": 0.42018
+        }
+      },
+      "cleanmax_ou25_102": {
+        "n": 590,
+        "purged_glitches": 109,
+        "avg_odds": 2.036,
+        "clv_beat_rate": 0.7119,
+        "clv": {
+          "n": 590,
+          "mean": 0.03066,
+          "se": 0.00275,
+          "t_stat": 11.131,
+          "p_value": 0.0
+        },
+        "roi": {
+          "n": 590,
+          "mean": 0.01737,
+          "se": 0.04108,
+          "t_stat": 0.423,
+          "p_value": 0.67236
+        }
+      }
+    },
+    "Tier2_TopDiv": {
+      "n_matches": 8020,
+      "pin_close_vig_pct": 3.416,
+      "move_tv_pp": 3.267,
+      "power_max1x2_under2": {
+        "n": 2037,
+        "avg_odds": 1.551,
+        "clv_beat_rate": 0.597,
+        "clv": {
+          "n": 2037,
+          "mean": 0.00986,
+          "se": 0.00146,
+          "t_stat": 6.73,
+          "p_value": 0.0
+        },
+        "roi": {
+          "n": 2037,
+          "mean": 0.04298,
+          "se": 0.01611,
+          "t_stat": 2.668,
+          "p_value": 0.00762
+        }
+      },
+      "cleanmax_ah_102": {
+        "n": 553,
+        "purged_glitches": 27,
+        "avg_odds": 2.016,
+        "favorable_close_rate": 0.642,
+        "clv_same_line": {
+          "n": 284,
+          "mean": 0.01334,
+          "se": 0.00352,
+          "t_stat": 3.791,
+          "p_value": 0.00015
+        },
+        "roi": {
+          "n": 553,
+          "mean": 0.09605,
+          "se": 0.03888,
+          "t_stat": 2.47,
+          "p_value": 0.01351
+        }
+      },
+      "cleanmax_ou25_100": {
+        "n": 2304,
+        "purged_glitches": 93,
+        "avg_odds": 1.977,
+        "clv_beat_rate": 0.6072,
+        "clv": {
+          "n": 2304,
+          "mean": 0.01538,
+          "se": 0.0014,
+          "t_stat": 10.975,
+          "p_value": 0.0
+        },
+        "roi": {
+          "n": 2304,
+          "mean": 0.00108,
+          "se": 0.0206,
+          "t_stat": 0.052,
+          "p_value": 0.95833
+        }
+      },
+      "cleanmax_ou25_102": {
+        "n": 536,
+        "purged_glitches": 93,
+        "avg_odds": 2.04,
+        "clv_beat_rate": 0.6996,
+        "clv": {
+          "n": 536,
+          "mean": 0.02882,
+          "se": 0.00312,
+          "t_stat": 9.245,
+          "p_value": 0.0
+        },
+        "roi": {
+          "n": 536,
+          "mean": 0.01241,
+          "se": 0.04424,
+          "t_stat": 0.28,
+          "p_value": 0.77914
+        }
+      }
+    },
+    "Tier2_Div2": {
+      "n_matches": 16299,
+      "pin_close_vig_pct": 3.33,
+      "move_tv_pp": 2.923,
+      "power_max1x2_under2": {
+        "n": 2214,
+        "avg_odds": 1.732,
+        "clv_beat_rate": 0.5682,
+        "clv": {
+          "n": 2214,
+          "mean": 0.00862,
+          "se": 0.00139,
+          "t_stat": 6.18,
+          "p_value": 0.0
+        },
+        "roi": {
+          "n": 2214,
+          "mean": 0.00921,
+          "se": 0.01813,
+          "t_stat": 0.508,
+          "p_value": 0.61141
+        }
+      },
+      "cleanmax_ah_102": {
+        "n": 970,
+        "purged_glitches": 25,
+        "avg_odds": 1.999,
+        "favorable_close_rate": 0.6423,
+        "clv_same_line": {
+          "n": 560,
+          "mean": 0.01781,
+          "se": 0.00283,
+          "t_stat": 6.301,
+          "p_value": 0.0
+        },
+        "roi": {
+          "n": 970,
+          "mean": 0.07614,
+          "se": 0.02819,
+          "t_stat": 2.701,
+          "p_value": 0.00691
+        }
+      },
+      "cleanmax_ou25_100": {
+        "n": 4104,
+        "purged_glitches": 10,
+        "avg_odds": 1.948,
+        "clv_beat_rate": 0.6248,
+        "clv": {
+          "n": 4104,
+          "mean": 0.01514,
+          "se": 0.00091,
+          "t_stat": 16.629,
+          "p_value": 0.0
+        },
+        "roi": {
+          "n": 4104,
+          "mean": 0.03076,
+          "se": 0.01524,
+          "t_stat": 2.018,
+          "p_value": 0.04354
+        }
+      },
+      "cleanmax_ou25_102": {
+        "n": 743,
+        "purged_glitches": 10,
+        "avg_odds": 2.009,
+        "clv_beat_rate": 0.7214,
+        "clv": {
+          "n": 743,
+          "mean": 0.03387,
+          "se": 0.0024,
+          "t_stat": 14.136,
+          "p_value": 0.0
+        },
+        "roi": {
+          "n": 743,
+          "mean": 0.0205,
+          "se": 0.03715,
+          "t_stat": 0.552,
+          "p_value": 0.58109
+        }
+      }
+    },
+    "All_Tier2": {
+      "n_matches": 24319,
+      "pin_close_vig_pct": 3.358,
+      "move_tv_pp": 3.037,
+      "power_max1x2_under2": {
+        "n": 4251,
+        "avg_odds": 1.645,
+        "clv_beat_rate": 0.582,
+        "clv": {
+          "n": 4251,
+          "mean": 0.00921,
+          "se": 0.00101,
+          "t_stat": 9.121,
+          "p_value": 0.0
+        },
+        "roi": {
+          "n": 4251,
+          "mean": 0.02539,
+          "se": 0.0122,
+          "t_stat": 2.082,
+          "p_value": 0.03733
+        }
+      },
+      "cleanmax_ah_102": {
+        "n": 1523,
+        "purged_glitches": 52,
+        "avg_odds": 2.005,
+        "favorable_close_rate": 0.6422,
+        "clv_same_line": {
+          "n": 844,
+          "mean": 0.01631,
+          "se": 0.00222,
+          "t_stat": 7.352,
+          "p_value": 0.0
+        },
+        "roi": {
+          "n": 1523,
+          "mean": 0.08337,
+          "se": 0.02283,
+          "t_stat": 3.651,
+          "p_value": 0.00026
+        }
+      },
+      "cleanmax_ou25_100": {
+        "n": 6408,
+        "purged_glitches": 103,
+        "avg_odds": 1.958,
+        "clv_beat_rate": 0.6184,
+        "clv": {
+          "n": 6408,
+          "mean": 0.01523,
+          "se": 0.00077,
+          "t_stat": 19.76,
+          "p_value": 0.0
+        },
+        "roi": {
+          "n": 6408,
+          "mean": 0.02008,
+          "se": 0.01225,
+          "t_stat": 1.639,
+          "p_value": 0.10114
+        }
+      },
+      "cleanmax_ou25_102": {
+        "n": 1279,
+        "purged_glitches": 103,
+        "avg_odds": 2.022,
+        "clv_beat_rate": 0.7123,
+        "clv": {
+          "n": 1279,
+          "mean": 0.03176,
+          "se": 0.00191,
+          "t_stat": 16.629,
+          "p_value": 0.0
+        },
+        "roi": {
+          "n": 1279,
+          "mean": 0.01711,
+          "se": 0.02844,
+          "t_stat": 0.602,
+          "p_value": 0.54748
+        }
+      }
+    },
+    "All_15_Leagues": {
+      "n_matches": 35916,
+      "pin_close_vig_pct": 3.155,
+      "move_tv_pp": 2.943,
+      "power_max1x2_under2": {
+        "n": 8388,
+        "avg_odds": 1.612,
+        "clv_beat_rate": 0.5902,
+        "clv": {
+          "n": 8388,
+          "mean": 0.00994,
+          "se": 0.00067,
+          "t_stat": 14.814,
+          "p_value": 0.0
+        },
+        "roi": {
+          "n": 8388,
+          "mean": 0.02519,
+          "se": 0.00847,
+          "t_stat": 2.972,
+          "p_value": 0.00295
+        }
+      },
+      "cleanmax_ah_102": {
+        "n": 2170,
+        "purged_glitches": 92,
+        "avg_odds": 2.007,
+        "favorable_close_rate": 0.6553,
+        "clv_same_line": {
+          "n": 1204,
+          "mean": 0.01835,
+          "se": 0.00185,
+          "t_stat": 9.931,
+          "p_value": 0.0
+        },
+        "roi": {
+          "n": 2170,
+          "mean": 0.07399,
+          "se": 0.01921,
+          "t_stat": 3.852,
+          "p_value": 0.00012
+        }
+      },
+      "cleanmax_ou25_100": {
+        "n": 10662,
+        "purged_glitches": 212,
+        "avg_odds": 1.948,
+        "clv_beat_rate": 0.6121,
+        "clv": {
+          "n": 10662,
+          "mean": 0.01434,
+          "se": 0.0006,
+          "t_stat": 23.828,
+          "p_value": 0.0
+        },
+        "roi": {
+          "n": 10662,
+          "mean": 0.01681,
+          "se": 0.00942,
+          "t_stat": 1.784,
+          "p_value": 0.0744
+        }
+      },
+      "cleanmax_ou25_102": {
+        "n": 1869,
+        "purged_glitches": 212,
+        "avg_odds": 2.026,
+        "clv_beat_rate": 0.7121,
+        "clv": {
+          "n": 1869,
+          "mean": 0.03141,
+          "se": 0.00157,
+          "t_stat": 20.016,
+          "p_value": 0.0
+        },
+        "roi": {
+          "n": 1869,
+          "mean": 0.01719,
+          "se": 0.02338,
+          "t_stat": 0.735,
+          "p_value": 0.46217
+        }
+      }
+    }
+  },
+  "h3_tier2_cross_era": {
+    "EraA_1920_2122": {
+      "n_matches": 11294,
+      "power_max1x2_under2": {
+        "n": 2357,
+        "avg_odds": 1.659,
+        "clv_beat_rate": 0.5868,
+        "clv": {
+          "n": 2357,
+          "mean": 0.01061,
+          "se": 0.00139,
+          "t_stat": 7.612,
+          "p_value": 0.0
+        },
+        "roi": {
+          "n": 2357,
+          "mean": 0.01624,
+          "se": 0.01662,
+          "t_stat": 0.977,
+          "p_value": 0.32866
+        }
+      },
+      "cleanmax_ah_102": {
+        "n": 991,
+        "purged_glitches": 4,
+        "avg_odds": 2.002,
+        "favorable_close_rate": 0.6438,
+        "clv_same_line": {
+          "n": 552,
+          "mean": 0.01571,
+          "se": 0.0028,
+          "t_stat": 5.611,
+          "p_value": 0.0
+        },
+        "roi": {
+          "n": 991,
+          "mean": 0.08283,
+          "se": 0.02824,
+          "t_stat": 2.933,
+          "p_value": 0.00335
+        }
+      },
+      "cleanmax_ou25_100": {
+        "n": 4043,
+        "purged_glitches": 45,
+        "avg_odds": 1.918,
+        "clv_beat_rate": 0.6305,
+        "clv": {
+          "n": 4043,
+          "mean": 0.01728,
+          "se": 0.00096,
+          "t_stat": 17.995,
+          "p_value": 0.0
+        },
+        "roi": {
+          "n": 4043,
+          "mean": 0.03816,
+          "se": 0.01511,
+          "t_stat": 2.525,
+          "p_value": 0.01157
+        }
+      }
+    },
+    "EraB_2223_2526": {
+      "n_matches": 13025,
+      "power_max1x2_under2": {
+        "n": 1894,
+        "avg_odds": 1.628,
+        "clv_beat_rate": 0.576,
+        "clv": {
+          "n": 1894,
+          "mean": 0.00748,
+          "se": 0.00146,
+          "t_stat": 5.123,
+          "p_value": 0.0
+        },
+        "roi": {
+          "n": 1894,
+          "mean": 0.03679,
+          "se": 0.01793,
+          "t_stat": 2.052,
+          "p_value": 0.04019
+        }
+      },
+      "cleanmax_ah_102": {
+        "n": 532,
+        "purged_glitches": 48,
+        "avg_odds": 2.012,
+        "favorable_close_rate": 0.6391,
+        "clv_same_line": {
+          "n": 292,
+          "mean": 0.01743,
+          "se": 0.00362,
+          "t_stat": 4.812,
+          "p_value": 0.0
+        },
+        "roi": {
+          "n": 532,
+          "mean": 0.08438,
+          "se": 0.03885,
+          "t_stat": 2.172,
+          "p_value": 0.02987
+        }
+      },
+      "cleanmax_ou25_100": {
+        "n": 2365,
+        "purged_glitches": 58,
+        "avg_odds": 2.028,
+        "clv_beat_rate": 0.5979,
+        "clv": {
+          "n": 2365,
+          "mean": 0.01171,
+          "se": 0.00129,
+          "t_stat": 9.1,
+          "p_value": 0.0
+        },
+        "roi": {
+          "n": 2365,
+          "mean": -0.01082,
+          "se": 0.02083,
+          "t_stat": -0.519,
+          "p_value": 0.6036
+        }
+      }
+    }
+  },
+  "h3_tier2_ah_steam_decomposition": {
+    "methodology_note": "Ex-post descriptive stratification conditioned on realized AHCh (not an ex-ante trading filter).",
+    "same_line": {
+      "n": 844,
+      "mean": 0.05344,
+      "se": 0.0307,
+      "t_stat": 1.74,
+      "p_value": 0.0818
+    },
+    "same_line_clv": {
+      "n": 844,
+      "mean": 0.01631,
+      "se": 0.00222,
+      "t_stat": 7.352,
+      "p_value": 0.0
+    },
+    "favorable_steam_move": {
+      "n": 465,
+      "mean": 0.21863,
+      "se": 0.03959,
+      "t_stat": 5.523,
+      "p_value": 0.0
+    },
+    "adverse_line_move": {
+      "n": 214,
+      "mean": -0.09248,
+      "se": 0.06352,
+      "t_stat": -1.456,
+      "p_value": 0.14541
+    },
+    "favorable_move_share": 0.6848
+  },
+  "h4_universal_low_total_spread": {
+    "Tier1_Top5": {
+      "low_total_n": 900,
+      "low_total_anti_rate": 0.7333,
+      "high_total_n": 662,
+      "high_total_anti_rate": 0.6631,
+      "spread_pp": 7.02
+    },
+    "All_Tier2": {
+      "low_total_n": 2100,
+      "low_total_anti_rate": 0.7367,
+      "high_total_n": 766,
+      "high_total_anti_rate": 0.6593,
+      "spread_pp": 7.74
+    },
+    "All_15_Leagues": {
+      "low_total_n": 3000,
+      "low_total_anti_rate": 0.7357,
+      "high_total_n": 1428,
+      "high_total_anti_rate": 0.6611,
+      "spread_pp": 7.46
+    }
+  }
+}

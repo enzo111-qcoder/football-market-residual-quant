@@ -4,11 +4,11 @@ Extends the framework from Tier-1 Top-5 Leagues (N=11,597) across 10 secondary E
 leagues (E1, E2, D2, SP2, I2, F2, N1, P1, B1, T1; N=24,319) to 35,916 matches
 (107,748 outcomes) over 7 consecutive seasons (19/20-25/26, 0 paid API credits).
 
-Tests four falsifiable market-microstructure hypotheses:
+Tests four market-microstructure hypotheses (enforcing one_bet_per_match=True):
   H1. Liquidity Ladder: Pinnacle closing overround & opening-to-closing volatility across 15 leagues.
   H2. Out-of-Domain De-Vig Generalization: 5-method closing calibration on 72,957 unseen Tier-2 outcomes.
-  H3. Cross-Tier Soft-Book Alpha & AH Steam-Move Decomposition (Era A 19-22 vs. Era B 22-26).
-  H4. Universal Football Structural Law: Low-total (<50% O2.5) anti-blowout spread across all 15 leagues.
+  H3. Cross-Tier MarketMax Upper Bound & Ex-Post Closing AHCh Stratification (descriptive only; see v1.4 for clustered SEs & single-book checks).
+  H4. Out-of-Domain Structural Separation: Low-total (<50% O2.5) anti-blowout spread across all 15 leagues.
 """
 
 from __future__ import annotations
@@ -160,8 +160,13 @@ def decompose_ah_steam_moves(
     df: pd.DataFrame,
     ev_threshold: float = 1.02,
     max_ratio_vs_pin: float = MAX_TWO_WAY_RATIO_VS_PIN,
+    one_bet_per_match: bool = True,
 ) -> Dict[str, object]:
-    """Decompose CleanMax AH EV>=threshold bets by subsequent Pinnacle closing handicap shift."""
+    """Ex-post descriptive stratification of CleanMax AH EV>=threshold bets by realized closing line shift.
+
+    Note: Stratifying by realized AHCh is a post-treatment descriptive decomposition (not an
+    ex-ante selection rule). The ex-ante observable statistic is `favorable_move_share`.
+    """
     sub = df.dropna(subset=["AHh", "AHCh", "PAHH", "PAHA", "po_ahh", "po_aha", "MaxAHH", "MaxAHA"])
     same_pnl: List[float] = []
     fav_steam_pnl: List[float] = []
@@ -182,27 +187,35 @@ def decompose_ah_steam_moves(
     ma = sub["MaxAHA"].to_numpy(dtype=float)
 
     for i in range(len(sub)):
+        candidates = []
         for side, (o, ref, p_o, p_c) in enumerate(
             ((mh[i], pahh[i], po_h[i], pc_h[i]), (ma[i], paha[i], po_a[i], pc_a[i]))
         ):
             if not np.isfinite(o) or o <= 1.01 or o > MAX_AH_ODDS or ref <= 1.01 or (o / ref) > max_ratio_vs_pin:
                 continue
-            if o * p_o >= ev_threshold:
-                gd = (hg[i] - ag[i]) if side == 0 else (ag[i] - hg[i])
-                line = ahh[i] if side == 0 else -ahh[i]
-                c_line = ahch[i] if side == 0 else -ahch[i]
-                pnl = settle_asian_handicap(int(gd), float(line), float(o))
-                if abs(c_line - line) < 1e-6:
-                    same_pnl.append(pnl)
-                    if np.isfinite(p_c):
-                        same_clv.append(o * p_c - 1.0)
-                elif c_line < line:
-                    fav_steam_pnl.append(pnl)
-                else:
-                    adv_move_pnl.append(pnl)
+            ev_open = o * p_o
+            if ev_open >= ev_threshold:
+                candidates.append((float(ev_open), side, float(o), float(p_c)))
+        if not candidates:
+            continue
+        selected = [max(candidates, key=lambda x: x[0])] if one_bet_per_match else candidates
+        for _, side, o, p_c in selected:
+            gd = (hg[i] - ag[i]) if side == 0 else (ag[i] - hg[i])
+            line = ahh[i] if side == 0 else -ahh[i]
+            c_line = ahch[i] if side == 0 else -ahch[i]
+            pnl = settle_asian_handicap(int(gd), float(line), float(o))
+            if abs(c_line - line) < 1e-6:
+                same_pnl.append(pnl)
+                if np.isfinite(p_c):
+                    same_clv.append(o * p_c - 1.0)
+            elif c_line < line:
+                fav_steam_pnl.append(pnl)
+            else:
+                adv_move_pnl.append(pnl)
 
     moved_total = len(fav_steam_pnl) + len(adv_move_pnl)
     return {
+        "methodology_note": "Ex-post descriptive stratification conditioned on realized AHCh (not an ex-ante trading filter).",
         "same_line": StatSummary.from_array(same_pnl).to_dict(),
         "same_line_clv": StatSummary.from_array(same_clv).to_dict(),
         "favorable_steam_move": StatSummary.from_array(fav_steam_pnl).to_dict(),

@@ -1,5 +1,5 @@
 cff-version: 1.2.0
-title: "Top-5 European Football Market-Implied Quant Strategy: De-Vigging Microstructure, Anti-Blowout Overlay & CLV Audit"
+title: "European Football Market-Implied Quant Strategy: 15-League Efficiency Frontier, De-Vigging Microstructure & Peer-Reviewed CLV Audit"
 message: "If you use this software, methodology, or empirical findings in your research, please cite it as below."
 type: software
 authors:
@@ -9,8 +9,8 @@ authors:
 repository-code: "https://github.com/enzo111-qcoder/football-market-residual-quant"
 url: "https://github.com/enzo111-qcoder/football-market-residual-quant"
 license: MIT
-version: "1.3.0"
-date-released: "2026-12-09"
+version: "1.4.0"
+date-released: "2026-12-10"
 keywords:
   - sports-analytics
   - quantitative-finance
@@ -21,11 +21,14 @@ keywords:
   - power-devig
   - closing-line-value
   - efficiency-frontier
+  - clustered-inference
   - backtesting
 abstract: >-
   An open-source quantitative research framework investigating European football
   betting market microstructure across 15 European leagues (35,916 opening-to-closing
-  matches / 107,748 outcomes over 19/20-25/26, plus 17,676 Top-5 League 11-season
-  matches). Includes 5-method de-vigging benchmarks, a liquidity-weighted 4-parameter
-  Bivariate Negative Binomial + Draw-Tilt solver, an audited Decision Overlay,
-  and cross-league CLV, soft-book mispricing, and AH steam-move studies.
+  matches / 107,748 outcomes over 19/20-25/26, plus 17,676 Top-5 League matches over
+  11 seasons). Includes nested chronological 5-method de-vigging validation, a
+  liquidity-weighted 4-parameter Bivariate Negative Binomial + Draw-Tilt solver, a
+  Top-5 Decision Overlay, cluster-robust & block-bootstrap inference with BH-FDR
+  multiplicity control, named single-book vs. MarketMax upper-bound execution stress
+  tests, and immutable SHA-256 data manifests driving 100% JSON-reproducible charts.

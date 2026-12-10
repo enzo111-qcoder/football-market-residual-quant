@@ -8,12 +8,13 @@ Zero The Odds API credits consumed.
 
 from __future__ import annotations
 
+import argparse
 import json
 import math
 import time
 import urllib.request
 from pathlib import Path
-from typing import Dict, List, Sequence, Tuple
+from typing import Dict, List, Optional, Sequence, Tuple
 
 import numpy as np
 import pandas as pd
@@ -26,13 +27,13 @@ ERA2_SEASONS = ["2122", "2223", "2324", "2425", "2526"]  # Existing 5 seasons
 ERA3_SEASONS = ["2627"]  # Live current season (Avg opening odds)
 
 
-def _download_seasons(seasons: Sequence[str], cache_dir: Path) -> None:
+def _download_seasons(seasons: Sequence[str], cache_dir: Path, refresh_live: bool = False) -> None:
     for season in seasons:
         sdir = cache_dir / season
         sdir.mkdir(parents=True, exist_ok=True)
         for lg in LEAGUES:
             dest = sdir / f"{lg}.csv"
-            if dest.exists() and dest.stat().st_size > 100 and season != "2627":
+            if dest.exists() and dest.stat().st_size > 100 and not (refresh_live and season == "2627"):
                 continue
             url = BASE_URL.format(season=season, league=lg)
             req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
@@ -52,13 +53,17 @@ def _parse_dates(series: pd.Series) -> pd.Series:
     return parsed
 
 
-def _load_opening_dataset(seasons: Sequence[str], use_avg_fallback: bool = False) -> pd.DataFrame:
-    cache_dir = default_cache_dir()
-    _download_seasons(seasons, cache_dir)
+def _load_opening_dataset(
+    seasons: Sequence[str],
+    use_avg_fallback: bool = False,
+    cache_dir: Optional[Path] = None,
+) -> pd.DataFrame:
+    cdir = cache_dir if cache_dir is not None else default_cache_dir()
+    _download_seasons(seasons, cdir)
     frames: List[pd.DataFrame] = []
     for season in seasons:
         for lg in LEAGUES:
-            path = cache_dir / season / f"{lg}.csv"
+            path = cdir / season / f"{lg}.csv"
             if not path.exists():
                 continue
             df = pd.read_csv(path, encoding="utf-8-sig", on_bad_lines="skip")
@@ -295,11 +300,22 @@ def _run_mixed_parlay_simulation(
 
 
 def main() -> None:
+    parser = argparse.ArgumentParser(description="Run 11-season opening-line factor & 2-fold parlay stress test.")
+    parser.add_argument("--cache-dir", type=Path, default=None, help="Local Football-Data CSV cache directory.")
+    parser.add_argument(
+        "--out-dir",
+        type=Path,
+        default=Path(__file__).resolve().parents[1] / "reports",
+        help="Output directory for external_backtest_ac_report.json.",
+    )
+    args = parser.parse_args()
+
     print("Downloading/loading 10+ seasons of Top-5 European League PRE-MATCH OPENING odds (0 Odds API credits)...")
-    df_e1 = _load_opening_dataset(ERA1_SEASONS, use_avg_fallback=False)
-    df_e2 = _load_opening_dataset(ERA2_SEASONS, use_avg_fallback=False)
-    df_e3 = _load_opening_dataset(ERA3_SEASONS, use_avg_fallback=True)
+    df_e1 = _load_opening_dataset(ERA1_SEASONS, use_avg_fallback=False, cache_dir=args.cache_dir)
+    df_e2 = _load_opening_dataset(ERA2_SEASONS, use_avg_fallback=False, cache_dir=args.cache_dir)
+    df_e3 = _load_opening_dataset(ERA3_SEASONS, use_avg_fallback=True, cache_dir=args.cache_dir)
     df_10y = pd.concat([df_e1, df_e2], ignore_index=True)
+    df_all11 = pd.concat([df_e1, df_e2, df_e3], ignore_index=True)
 
     print(f"Loaded Era 1 (16/17-20/21, pure Pinnacle open): {len(df_e1)} matches (with O/U2.5: {int(df_e1['has_o25'].sum())})")
     print(f"Loaded Era 2 (21/22-25/26, pure Pinnacle open): {len(df_e2)} matches (with O/U2.5: {int(df_e2['has_o25'].sum())})")
@@ -348,9 +364,40 @@ def main() -> None:
     both = df_e2.dropna(subset=["close_fav_prob"])
     op_68 = both[both["fav_prob"] >= 0.68]
     cl_68 = both[both["close_fav_prob"] >= 0.68]
+    open_close_audit = {
+        "era": "Era2_21_26",
+        "open_68_n": len(op_68),
+        "open_68_hit": round(float(np.mean(op_68["fav_margin"] >= 1)), 4) if len(op_68) else None,
+        "close_68_n": len(cl_68),
+        "close_68_hit": round(float(np.mean(cl_68["fav_margin"] >= 1)), 4) if len(cl_68) else None,
+    }
     print("\n[Opening vs Closing Audit on 21/22-25/26]")
     print(f"  #1 >=68% Opening PSH:  n={len(op_68)}, hit={np.mean(op_68['fav_margin']>=1):.2%}")
     print(f"  #1 >=68% Closing PSCH: n={len(cl_68)}, hit={np.mean(cl_68['fav_margin']>=1):.2%}")
+
+    # Per-season factor trajectory for 100% JSON-driven visualization (no hardcoded arrays)
+    per_season: Dict[str, Dict[str, object]] = {}
+    for s in ERA1_SEASONS + ERA2_SEASONS + ERA3_SEASONS:
+        sub = df_all11[df_all11["season"] == s]
+        ou_s = sub[sub["has_o25"]]
+        s_a1 = sub[sub["fav_prob"] >= 0.68]
+        s_a1_75 = sub[sub["fav_prob"] >= 0.75]
+        s_a2_si = ou_s[(ou_s["fav_prob"] >= 0.50) & (ou_s["fav_prob"] < 0.65) & ou_s["league"].isin(["SP1", "I1"]) & (ou_s["p_o25"] < 0.50)]
+        s_mid = sub[(sub["fav_prob"] >= 0.50) & (sub["fav_prob"] < 0.65)]
+        s_dan = ou_s[(ou_s["fav_prob"] >= 0.50) & (ou_s["fav_prob"] < 0.65) & (ou_s["p_o25"] >= 0.65)]
+
+        def _rs(frame: pd.DataFrame, fn) -> Tuple[int, Optional[float]]:
+            return (len(frame), round(float(np.mean(fn(frame))), 4)) if len(frame) else (0, None)
+
+        per_season[s] = {
+            "label": f"{s[:2]}/{s[2:]}" + ("*" if s == "2627" else ""),
+            "total": len(sub),
+            "#1_super_anchor_75": _rs(s_a1_75, lambda x: x["fav_margin"] >= 1),
+            "#1_strong_anchor_68": _rs(s_a1, lambda x: x["fav_margin"] >= 1),
+            "#2_sp1_i1_low_ou_anti": _rs(s_a2_si, lambda x: x["fav_margin"] <= 1),
+            "mid_all_anti": _rs(s_mid, lambda x: x["fav_margin"] <= 1),
+            "danger_high_ou65_anti": _rs(s_dan, lambda x: x["fav_margin"] <= 1),
+        }
 
     # === PART C: 2-FOLD PARLAY BANKROLL & DRAWDOWN STRESS TEST (Full 10Y Pure Pinnacle Opening) ===
     print("\n=== PART C: 2-FOLD PARLAY STRESS TEST (16/17-25/26 PURE PINNACLE OPENING ODDS) ===")
@@ -394,9 +441,24 @@ def main() -> None:
             f"ROI={res['roi']:+.1%} | MaxLose={res['max_lose_streak']:2d} | MaxDD={res['max_drawdown_units']:6.1f}u"
         )
 
-    out_path = default_cache_dir() / "external_backtest_ac_report.json"
+    args.out_dir.mkdir(parents=True, exist_ok=True)
+    out_path = args.out_dir / "external_backtest_ac_report.json"
     out_path.write_text(
-        json.dumps({"part_a": summary_a, "part_c": results_c}, indent=2, ensure_ascii=False),
+        json.dumps(
+            {
+                "data_coverage_caveats": {
+                    "era1_era2_1x2": "Pure Pinnacle opening odds (PSH/PSD/PSA) across 16/17-25/26.",
+                    "era1_ou25_coverage": "Football-Data CSVs for 16/17-18/19 omit Pinnacle P>2.5/P<2.5 columns; O/U 2.5 filters span 19/20-26/27.",
+                    "era3_2627_live": "2026/27 live partial season uses market-average opening lines (AvgH/Avg>2.5) where Pinnacle opening columns are unavailable.",
+                },
+                "opening_vs_closing_audit": open_close_audit,
+                "part_a": summary_a,
+                "per_season": per_season,
+                "part_c": results_c,
+            },
+            indent=2,
+            ensure_ascii=False,
+        ),
         encoding="utf-8",
     )
     print(f"\nSaved full A+C JSON report to: {out_path}")

@@ -1,0 +1,1157 @@
+{
+  "n_matches": 11597,
+  "n_outcomes": 34791,
+  "seasons": [
+    "1920",
+    "2021",
+    "2122",
+    "2223",
+    "2324",
+    "2425",
+    "2526"
+  ],
+  "methods": [
+    "proportional",
+    "shin",
+    "odds_ratio",
+    "power",
+    "additive"
+  ],
+  "methodology_note": "Enforces one_bet_per_match=True (highest EV_open side per match). Downstream CLV ('clv') uses a leave-one-out cross-model Pinnacle closing consensus to eliminate same-model CLV circularity; see v1_4_hardening_report.json for strict nested chronological model selection.",
+  "closing_calibration": {
+    "proportional": {
+      "n_matches": 11597,
+      "n_outcomes": 34791,
+      "log_loss": 0.9687,
+      "brier_score": 0.57569,
+      "ece_10bin_pp": 0.654,
+      "buckets": {
+        "longshot (<15%)": {
+          "n": 3343,
+          "mean_pred": 0.1081,
+          "actual_hit": 0.0984,
+          "error_pp": -0.97
+        },
+        "underdog (15-30%)": {
+          "n": 15763,
+          "mean_pred": 0.2402,
+          "actual_hit": 0.2364,
+          "error_pp": -0.38
+        },
+        "balanced (30-50%)": {
+          "n": 9743,
+          "mean_pred": 0.3794,
+          "actual_hit": 0.3811,
+          "error_pp": 0.17
+        },
+        "mid_fav (50-68%)": {
+          "n": 4191,
+          "mean_pred": 0.5793,
+          "actual_hit": 0.5917,
+          "error_pp": 1.24
+        },
+        "strong_fav (>=68%)": {
+          "n": 1751,
+          "mean_pred": 0.757,
+          "actual_hit": 0.7704,
+          "error_pp": 1.34
+        }
+      }
+    },
+    "shin": {
+      "n_matches": 11597,
+      "n_outcomes": 34791,
+      "log_loss": 0.96854,
+      "brier_score": 0.57558,
+      "ece_10bin_pp": 0.395,
+      "buckets": {
+        "longshot (<15%)": {
+          "n": 3553,
+          "mean_pred": 0.1055,
+          "actual_hit": 0.1016,
+          "error_pp": -0.39
+        },
+        "underdog (15-30%)": {
+          "n": 15646,
+          "mean_pred": 0.2398,
+          "actual_hit": 0.2379,
+          "error_pp": -0.19
+        },
+        "balanced (30-50%)": {
+          "n": 9567,
+          "mean_pred": 0.38,
+          "actual_hit": 0.3803,
+          "error_pp": 0.03
+        },
+        "mid_fav (50-68%)": {
+          "n": 4159,
+          "mean_pred": 0.5801,
+          "actual_hit": 0.5876,
+          "error_pp": 0.75
+        },
+        "strong_fav (>=68%)": {
+          "n": 1866,
+          "mean_pred": 0.7618,
+          "actual_hit": 0.7674,
+          "error_pp": 0.56
+        }
+      }
+    },
+    "odds_ratio": {
+      "n_matches": 11597,
+      "n_outcomes": 34791,
+      "log_loss": 0.96858,
+      "brier_score": 0.5756,
+      "ece_10bin_pp": 0.447,
+      "buckets": {
+        "longshot (<15%)": {
+          "n": 3534,
+          "mean_pred": 0.1062,
+          "actual_hit": 0.1016,
+          "error_pp": -0.46
+        },
+        "underdog (15-30%)": {
+          "n": 15647,
+          "mean_pred": 0.2398,
+          "actual_hit": 0.2375,
+          "error_pp": -0.23
+        },
+        "balanced (30-50%)": {
+          "n": 9590,
+          "mean_pred": 0.3797,
+          "actual_hit": 0.3807,
+          "error_pp": 0.1
+        },
+        "mid_fav (50-68%)": {
+          "n": 4169,
+          "mean_pred": 0.5799,
+          "actual_hit": 0.5872,
+          "error_pp": 0.73
+        },
+        "strong_fav (>=68%)": {
+          "n": 1851,
+          "mean_pred": 0.7621,
+          "actual_hit": 0.7688,
+          "error_pp": 0.66
+        }
+      }
+    },
+    "power": {
+      "n_matches": 11597,
+      "n_outcomes": 34791,
+      "log_loss": 0.96855,
+      "brier_score": 0.57557,
+      "ece_10bin_pp": 0.318,
+      "buckets": {
+        "longshot (<15%)": {
+          "n": 3641,
+          "mean_pred": 0.1047,
+          "actual_hit": 0.1027,
+          "error_pp": -0.2
+        },
+        "underdog (15-30%)": {
+          "n": 15574,
+          "mean_pred": 0.2395,
+          "actual_hit": 0.2385,
+          "error_pp": -0.1
+        },
+        "balanced (30-50%)": {
+          "n": 9511,
+          "mean_pred": 0.3799,
+          "actual_hit": 0.3797,
+          "error_pp": -0.02
+        },
+        "mid_fav (50-68%)": {
+          "n": 4141,
+          "mean_pred": 0.5799,
+          "actual_hit": 0.5856,
+          "error_pp": 0.57
+        },
+        "strong_fav (>=68%)": {
+          "n": 1924,
+          "mean_pred": 0.7642,
+          "actual_hit": 0.7651,
+          "error_pp": 0.08
+        }
+      }
+    },
+    "additive": {
+      "n_matches": 11597,
+      "n_outcomes": 34791,
+      "log_loss": 0.96854,
+      "brier_score": 0.57556,
+      "ece_10bin_pp": 0.33,
+      "buckets": {
+        "longshot (<15%)": {
+          "n": 3616,
+          "mean_pred": 0.1046,
+          "actual_hit": 0.1032,
+          "error_pp": -0.14
+        },
+        "underdog (15-30%)": {
+          "n": 15595,
+          "mean_pred": 0.2396,
+          "actual_hit": 0.2382,
+          "error_pp": -0.14
+        },
+        "balanced (30-50%)": {
+          "n": 9516,
+          "mean_pred": 0.3799,
+          "actual_hit": 0.3796,
+          "error_pp": -0.03
+        },
+        "mid_fav (50-68%)": {
+          "n": 4152,
+          "mean_pred": 0.5799,
+          "actual_hit": 0.5862,
+          "error_pp": 0.63
+        },
+        "strong_fav (>=68%)": {
+          "n": 1912,
+          "mean_pred": 0.7631,
+          "actual_hit": 0.7652,
+          "error_pp": 0.2
+        }
+      }
+    }
+  },
+  "downstream_line_shopping": {
+    "proportional": {
+      "All_1X2_EV>=1.00": {
+        "n": 9636,
+        "avg_odds": 5.295,
+        "clv": {
+          "n": 9636,
+          "mean": 0.00974,
+          "se": 0.00114,
+          "t_stat": 8.543,
+          "p_value": 0.0
+        },
+        "clv_same_method": {
+          "n": 9636,
+          "mean": 0.02789,
+          "se": 0.00115,
+          "t_stat": 24.333,
+          "p_value": 0.0
+        },
+        "roi": {
+          "n": 9636,
+          "mean": -0.01057,
+          "se": 0.02124,
+          "t_stat": -0.498,
+          "p_value": 0.61879
+        }
+      },
+      "All_1X2_EV>=1.02": {
+        "n": 5057,
+        "avg_odds": 6.666,
+        "clv": {
+          "n": 5057,
+          "mean": 0.01597,
+          "se": 0.00187,
+          "t_stat": 8.538,
+          "p_value": 0.0
+        },
+        "clv_same_method": {
+          "n": 5057,
+          "mean": 0.04501,
+          "se": 0.00188,
+          "t_stat": 23.968,
+          "p_value": 0.0
+        },
+        "roi": {
+          "n": 5057,
+          "mean": -0.00167,
+          "se": 0.03389,
+          "t_stat": -0.049,
+          "p_value": 0.96058
+        }
+      },
+      "Odds<2.0_EV>=1.00": {
+        "n": 1153,
+        "avg_odds": 1.671,
+        "clv": {
+          "n": 1153,
+          "mean": 0.02177,
+          "se": 0.00182,
+          "t_stat": 11.953,
+          "p_value": 0.0
+        },
+        "clv_same_method": {
+          "n": 1153,
+          "mean": 0.01093,
+          "se": 0.00177,
+          "t_stat": 6.176,
+          "p_value": 0.0
+        },
+        "roi": {
+          "n": 1153,
+          "mean": 0.07317,
+          "se": 0.02373,
+          "t_stat": 3.083,
+          "p_value": 0.00205
+        }
+      },
+      "Odds>=5.0_EV>=1.00": {
+        "n": 3304,
+        "avg_odds": 9.233,
+        "clv": {
+          "n": 3304,
+          "mean": -0.00498,
+          "se": 0.00283,
+          "t_stat": -1.757,
+          "p_value": 0.07885
+        },
+        "clv_same_method": {
+          "n": 3304,
+          "mean": 0.04491,
+          "se": 0.00288,
+          "t_stat": 15.604,
+          "p_value": 0.0
+        },
+        "roi": {
+          "n": 3304,
+          "mean": -0.02664,
+          "se": 0.05039,
+          "t_stat": -0.529,
+          "p_value": 0.59698
+        }
+      },
+      "Odds>=5.0_EV>=1.02": {
+        "n": 2409,
+        "avg_odds": 10.141,
+        "clv": {
+          "n": 2409,
+          "mean": 0.00159,
+          "se": 0.00354,
+          "t_stat": 0.45,
+          "p_value": 0.65302
+        },
+        "clv_same_method": {
+          "n": 2409,
+          "mean": 0.05903,
+          "se": 0.00358,
+          "t_stat": 16.478,
+          "p_value": 0.0
+        },
+        "roi": {
+          "n": 2409,
+          "mean": -0.02276,
+          "se": 0.06264,
+          "t_stat": -0.363,
+          "p_value": 0.71636
+        }
+      }
+    },
+    "shin": {
+      "All_1X2_EV>=1.00": {
+        "n": 9338,
+        "avg_odds": 3.95,
+        "clv": {
+          "n": 9338,
+          "mean": 0.01887,
+          "se": 0.00099,
+          "t_stat": 19.095,
+          "p_value": 0.0
+        },
+        "clv_same_method": {
+          "n": 9338,
+          "mean": 0.01783,
+          "se": 0.00099,
+          "t_stat": 18.015,
+          "p_value": 0.0
+        },
+        "roi": {
+          "n": 9338,
+          "mean": -0.01182,
+          "se": 0.01742,
+          "t_stat": -0.678,
+          "p_value": 0.49756
+        }
+      },
+      "All_1X2_EV>=1.02": {
+        "n": 3661,
+        "avg_odds": 5.241,
+        "clv": {
+          "n": 3661,
+          "mean": 0.03434,
+          "se": 0.00199,
+          "t_stat": 17.212,
+          "p_value": 0.0
+        },
+        "clv_same_method": {
+          "n": 3661,
+          "mean": 0.0319,
+          "se": 0.002,
+          "t_stat": 15.964,
+          "p_value": 0.0
+        },
+        "roi": {
+          "n": 3661,
+          "mean": -0.01148,
+          "se": 0.03291,
+          "t_stat": -0.349,
+          "p_value": 0.72736
+        }
+      },
+      "Odds<2.0_EV>=1.00": {
+        "n": 3091,
+        "avg_odds": 1.603,
+        "clv": {
+          "n": 3091,
+          "mean": 0.00872,
+          "se": 0.00102,
+          "t_stat": 8.514,
+          "p_value": 0.0
+        },
+        "clv_same_method": {
+          "n": 3091,
+          "mean": 0.0095,
+          "se": 0.00102,
+          "t_stat": 9.272,
+          "p_value": 0.0
+        },
+        "roi": {
+          "n": 3091,
+          "mean": 0.02644,
+          "se": 0.01387,
+          "t_stat": 1.907,
+          "p_value": 0.05657
+        }
+      },
+      "Odds>=5.0_EV>=1.00": {
+        "n": 1853,
+        "avg_odds": 8.867,
+        "clv": {
+          "n": 1853,
+          "mean": 0.02212,
+          "se": 0.00386,
+          "t_stat": 5.727,
+          "p_value": 0.0
+        },
+        "clv_same_method": {
+          "n": 1853,
+          "mean": 0.01572,
+          "se": 0.00387,
+          "t_stat": 4.064,
+          "p_value": 5e-05
+        },
+        "roi": {
+          "n": 1853,
+          "mean": -0.04975,
+          "se": 0.06296,
+          "t_stat": -0.79,
+          "p_value": 0.42943
+        }
+      },
+      "Odds>=5.0_EV>=1.02": {
+        "n": 1131,
+        "avg_odds": 9.82,
+        "clv": {
+          "n": 1131,
+          "mean": 0.03754,
+          "se": 0.00545,
+          "t_stat": 6.888,
+          "p_value": 0.0
+        },
+        "clv_same_method": {
+          "n": 1131,
+          "mean": 0.02957,
+          "se": 0.00546,
+          "t_stat": 5.417,
+          "p_value": 0.0
+        },
+        "roi": {
+          "n": 1131,
+          "mean": -0.06323,
+          "se": 0.08454,
+          "t_stat": -0.748,
+          "p_value": 0.45451
+        }
+      }
+    },
+    "odds_ratio": {
+      "All_1X2_EV>=1.00": {
+        "n": 9368,
+        "avg_odds": 4.341,
+        "clv": {
+          "n": 9368,
+          "mean": 0.01804,
+          "se": 0.00104,
+          "t_stat": 17.29,
+          "p_value": 0.0
+        },
+        "clv_same_method": {
+          "n": 9368,
+          "mean": 0.02008,
+          "se": 0.00104,
+          "t_stat": 19.253,
+          "p_value": 0.0
+        },
+        "roi": {
+          "n": 9368,
+          "mean": -0.00735,
+          "se": 0.01891,
+          "t_stat": -0.389,
+          "p_value": 0.69745
+        }
+      },
+      "All_1X2_EV>=1.02": {
+        "n": 3906,
+        "avg_odds": 5.849,
+        "clv": {
+          "n": 3906,
+          "mean": 0.03172,
+          "se": 0.00205,
+          "t_stat": 15.486,
+          "p_value": 0.0
+        },
+        "clv_same_method": {
+          "n": 3906,
+          "mean": 0.03585,
+          "se": 0.00204,
+          "t_stat": 17.54,
+          "p_value": 0.0
+        },
+        "roi": {
+          "n": 3906,
+          "mean": 0.02326,
+          "se": 0.03559,
+          "t_stat": 0.653,
+          "p_value": 0.51343
+        }
+      },
+      "Odds<2.0_EV>=1.00": {
+        "n": 2853,
+        "avg_odds": 1.595,
+        "clv": {
+          "n": 2853,
+          "mean": 0.01008,
+          "se": 0.00106,
+          "t_stat": 9.502,
+          "p_value": 0.0
+        },
+        "clv_same_method": {
+          "n": 2853,
+          "mean": 0.00968,
+          "se": 0.00106,
+          "t_stat": 9.113,
+          "p_value": 0.0
+        },
+        "roi": {
+          "n": 2853,
+          "mean": 0.02591,
+          "se": 0.01435,
+          "t_stat": 1.806,
+          "p_value": 0.07096
+        }
+      },
+      "Odds>=5.0_EV>=1.00": {
+        "n": 2205,
+        "avg_odds": 9.486,
+        "clv": {
+          "n": 2205,
+          "mean": 0.01613,
+          "se": 0.00363,
+          "t_stat": 4.443,
+          "p_value": 1e-05
+        },
+        "clv_same_method": {
+          "n": 2205,
+          "mean": 0.02585,
+          "se": 0.00363,
+          "t_stat": 7.13,
+          "p_value": 0.0
+        },
+        "roi": {
+          "n": 2205,
+          "mean": -0.01394,
+          "se": 0.06266,
+          "t_stat": -0.222,
+          "p_value": 0.82394
+        }
+      },
+      "Odds>=5.0_EV>=1.02": {
+        "n": 1402,
+        "avg_odds": 10.513,
+        "clv": {
+          "n": 1402,
+          "mean": 0.03031,
+          "se": 0.00499,
+          "t_stat": 6.08,
+          "p_value": 0.0
+        },
+        "clv_same_method": {
+          "n": 1402,
+          "mean": 0.0419,
+          "se": 0.00497,
+          "t_stat": 8.427,
+          "p_value": 0.0
+        },
+        "roi": {
+          "n": 1402,
+          "mean": 0.00678,
+          "se": 0.08342,
+          "t_stat": 0.081,
+          "p_value": 0.9352
+        }
+      }
+    },
+    "power": {
+      "All_1X2_EV>=1.00": {
+        "n": 9589,
+        "avg_odds": 3.417,
+        "clv": {
+          "n": 9589,
+          "mean": 0.01875,
+          "se": 0.0009,
+          "t_stat": 20.828,
+          "p_value": 0.0
+        },
+        "clv_same_method": {
+          "n": 9589,
+          "mean": 0.01789,
+          "se": 0.0009,
+          "t_stat": 19.87,
+          "p_value": 0.0
+        },
+        "roi": {
+          "n": 9589,
+          "mean": 0.00712,
+          "se": 0.01571,
+          "t_stat": 0.453,
+          "p_value": 0.65047
+        }
+      },
+      "All_1X2_EV>=1.02": {
+        "n": 3508,
+        "avg_odds": 4.472,
+        "clv": {
+          "n": 3508,
+          "mean": 0.03494,
+          "se": 0.00186,
+          "t_stat": 18.756,
+          "p_value": 0.0
+        },
+        "clv_same_method": {
+          "n": 3508,
+          "mean": 0.03044,
+          "se": 0.00186,
+          "t_stat": 16.347,
+          "p_value": 0.0
+        },
+        "roi": {
+          "n": 3508,
+          "mean": 0.00098,
+          "se": 0.03044,
+          "t_stat": 0.032,
+          "p_value": 0.97438
+        }
+      },
+      "Odds<2.0_EV>=1.00": {
+        "n": 4137,
+        "avg_odds": 1.578,
+        "clv": {
+          "n": 4137,
+          "mean": 0.00415,
+          "se": 0.00087,
+          "t_stat": 4.792,
+          "p_value": 0.0
+        },
+        "clv_same_method": {
+          "n": 4137,
+          "mean": 0.01069,
+          "se": 0.00088,
+          "t_stat": 12.151,
+          "p_value": 0.0
+        },
+        "roi": {
+          "n": 4137,
+          "mean": 0.02498,
+          "se": 0.01176,
+          "t_stat": 2.125,
+          "p_value": 0.0336
+        }
+      },
+      "Odds>=5.0_EV>=1.00": {
+        "n": 1410,
+        "avg_odds": 8.835,
+        "clv": {
+          "n": 1410,
+          "mean": 0.03586,
+          "se": 0.00453,
+          "t_stat": 7.919,
+          "p_value": 0.0
+        },
+        "clv_same_method": {
+          "n": 1410,
+          "mean": 0.01591,
+          "se": 0.00452,
+          "t_stat": 3.517,
+          "p_value": 0.00044
+        },
+        "roi": {
+          "n": 1410,
+          "mean": -0.01466,
+          "se": 0.07354,
+          "t_stat": -0.199,
+          "p_value": 0.84199
+        }
+      },
+      "Odds>=5.0_EV>=1.02": {
+        "n": 797,
+        "avg_odds": 9.83,
+        "clv": {
+          "n": 797,
+          "mean": 0.04948,
+          "se": 0.00658,
+          "t_stat": 7.516,
+          "p_value": 0.0
+        },
+        "clv_same_method": {
+          "n": 797,
+          "mean": 0.02666,
+          "se": 0.00656,
+          "t_stat": 4.063,
+          "p_value": 5e-05
+        },
+        "roi": {
+          "n": 797,
+          "mean": -0.0593,
+          "se": 0.10002,
+          "t_stat": -0.593,
+          "p_value": 0.55326
+        }
+      }
+    },
+    "additive": {
+      "All_1X2_EV>=1.00": {
+        "n": 9496,
+        "avg_odds": 3.391,
+        "clv": {
+          "n": 9496,
+          "mean": 0.01951,
+          "se": 0.0009,
+          "t_stat": 21.705,
+          "p_value": 0.0
+        },
+        "clv_same_method": {
+          "n": 9496,
+          "mean": 0.0179,
+          "se": 0.0009,
+          "t_stat": 19.903,
+          "p_value": 0.0
+        },
+        "roi": {
+          "n": 9496,
+          "mean": -0.00459,
+          "se": 0.01557,
+          "t_stat": -0.295,
+          "p_value": 0.76818
+        }
+      },
+      "All_1X2_EV>=1.02": {
+        "n": 3438,
+        "avg_odds": 4.372,
+        "clv": {
+          "n": 3438,
+          "mean": 0.03472,
+          "se": 0.00183,
+          "t_stat": 18.962,
+          "p_value": 0.0
+        },
+        "clv_same_method": {
+          "n": 3438,
+          "mean": 0.02917,
+          "se": 0.00184,
+          "t_stat": 15.867,
+          "p_value": 0.0
+        },
+        "roi": {
+          "n": 3438,
+          "mean": -0.00801,
+          "se": 0.03044,
+          "t_stat": -0.263,
+          "p_value": 0.79238
+        }
+      },
+      "Odds<2.0_EV>=1.00": {
+        "n": 3917,
+        "avg_odds": 1.587,
+        "clv": {
+          "n": 3917,
+          "mean": 0.0051,
+          "se": 0.0009,
+          "t_stat": 5.685,
+          "p_value": 0.0
+        },
+        "clv_same_method": {
+          "n": 3917,
+          "mean": 0.01019,
+          "se": 0.00091,
+          "t_stat": 11.247,
+          "p_value": 0.0
+        },
+        "roi": {
+          "n": 3917,
+          "mean": 0.02455,
+          "se": 0.01217,
+          "t_stat": 2.018,
+          "p_value": 0.04363
+        }
+      },
+      "Odds>=5.0_EV>=1.00": {
+        "n": 1399,
+        "avg_odds": 8.379,
+        "clv": {
+          "n": 1399,
+          "mean": 0.03326,
+          "se": 0.00447,
+          "t_stat": 7.446,
+          "p_value": 0.0
+        },
+        "clv_same_method": {
+          "n": 1399,
+          "mean": 0.01056,
+          "se": 0.00448,
+          "t_stat": 2.355,
+          "p_value": 0.0185
+        },
+        "roi": {
+          "n": 1399,
+          "mean": -0.04468,
+          "se": 0.07006,
+          "t_stat": -0.638,
+          "p_value": 0.52363
+        }
+      },
+      "Odds>=5.0_EV>=1.02": {
+        "n": 766,
+        "avg_odds": 9.225,
+        "clv": {
+          "n": 766,
+          "mean": 0.04616,
+          "se": 0.00646,
+          "t_stat": 7.148,
+          "p_value": 0.0
+        },
+        "clv_same_method": {
+          "n": 766,
+          "mean": 0.01936,
+          "se": 0.00647,
+          "t_stat": 2.994,
+          "p_value": 0.00275
+        },
+        "roi": {
+          "n": 766,
+          "mean": -0.06117,
+          "se": 0.10027,
+          "t_stat": -0.61,
+          "p_value": 0.5418
+        }
+      }
+    }
+  },
+  "cross_era_stability": {
+    "proportional": {
+      "EraA_1920_2122": {
+        "n_matches": 5369,
+        "close_ece_pp": 0.585,
+        "max_1x2_under_2_0": {
+          "n": 797,
+          "avg_odds": 1.669,
+          "clv": {
+            "n": 797,
+            "mean": 0.02405,
+            "se": 0.0023,
+            "t_stat": 10.464,
+            "p_value": 0.0
+          },
+          "clv_same_method": {
+            "n": 797,
+            "mean": 0.01333,
+            "se": 0.00223,
+            "t_stat": 5.97,
+            "p_value": 0.0
+          },
+          "roi": {
+            "n": 797,
+            "mean": 0.06818,
+            "se": 0.02855,
+            "t_stat": 2.388,
+            "p_value": 0.01694
+          }
+        }
+      },
+      "EraB_2223_2526": {
+        "n_matches": 6228,
+        "close_ece_pp": 1.011,
+        "max_1x2_under_2_0": {
+          "n": 356,
+          "avg_odds": 1.677,
+          "clv": {
+            "n": 356,
+            "mean": 0.01667,
+            "se": 0.00287,
+            "t_stat": 5.806,
+            "p_value": 0.0
+          },
+          "clv_same_method": {
+            "n": 356,
+            "mean": 0.00557,
+            "se": 0.00279,
+            "t_stat": 1.994,
+            "p_value": 0.04611
+          },
+          "roi": {
+            "n": 356,
+            "mean": 0.08433,
+            "se": 0.04273,
+            "t_stat": 1.973,
+            "p_value": 0.04847
+          }
+        }
+      }
+    },
+    "shin": {
+      "EraA_1920_2122": {
+        "n_matches": 5369,
+        "close_ece_pp": 0.53,
+        "max_1x2_under_2_0": {
+          "n": 1727,
+          "avg_odds": 1.603,
+          "clv": {
+            "n": 1727,
+            "mean": 0.01098,
+            "se": 0.00146,
+            "t_stat": 7.513,
+            "p_value": 0.0
+          },
+          "clv_same_method": {
+            "n": 1727,
+            "mean": 0.01174,
+            "se": 0.00146,
+            "t_stat": 8.028,
+            "p_value": 0.0
+          },
+          "roi": {
+            "n": 1727,
+            "mean": 0.01686,
+            "se": 0.01867,
+            "t_stat": 0.903,
+            "p_value": 0.36663
+          }
+        }
+      },
+      "EraB_2223_2526": {
+        "n_matches": 6228,
+        "close_ece_pp": 0.691,
+        "max_1x2_under_2_0": {
+          "n": 1364,
+          "avg_odds": 1.603,
+          "clv": {
+            "n": 1364,
+            "mean": 0.00585,
+            "se": 0.0014,
+            "t_stat": 4.19,
+            "p_value": 3e-05
+          },
+          "clv_same_method": {
+            "n": 1364,
+            "mean": 0.00666,
+            "se": 0.0014,
+            "t_stat": 4.767,
+            "p_value": 0.0
+          },
+          "roi": {
+            "n": 1364,
+            "mean": 0.03858,
+            "se": 0.02071,
+            "t_stat": 1.863,
+            "p_value": 0.06251
+          }
+        }
+      }
+    },
+    "odds_ratio": {
+      "EraA_1920_2122": {
+        "n_matches": 5369,
+        "close_ece_pp": 0.595,
+        "max_1x2_under_2_0": {
+          "n": 1621,
+          "avg_odds": 1.597,
+          "clv": {
+            "n": 1621,
+            "mean": 0.01209,
+            "se": 0.0015,
+            "t_stat": 8.054,
+            "p_value": 0.0
+          },
+          "clv_same_method": {
+            "n": 1621,
+            "mean": 0.0117,
+            "se": 0.0015,
+            "t_stat": 7.785,
+            "p_value": 0.0
+          },
+          "roi": {
+            "n": 1621,
+            "mean": 0.02067,
+            "se": 0.01917,
+            "t_stat": 1.078,
+            "p_value": 0.28103
+          }
+        }
+      },
+      "EraB_2223_2526": {
+        "n_matches": 6228,
+        "close_ece_pp": 0.757,
+        "max_1x2_under_2_0": {
+          "n": 1232,
+          "avg_odds": 1.592,
+          "clv": {
+            "n": 1232,
+            "mean": 0.00744,
+            "se": 0.00146,
+            "t_stat": 5.1,
+            "p_value": 0.0
+          },
+          "clv_same_method": {
+            "n": 1232,
+            "mean": 0.00702,
+            "se": 0.00146,
+            "t_stat": 4.809,
+            "p_value": 0.0
+          },
+          "roi": {
+            "n": 1232,
+            "mean": 0.03281,
+            "se": 0.02164,
+            "t_stat": 1.516,
+            "p_value": 0.12943
+          }
+        }
+      }
+    },
+    "power": {
+      "EraA_1920_2122": {
+        "n_matches": 5369,
+        "close_ece_pp": 0.526,
+        "max_1x2_under_2_0": {
+          "n": 2177,
+          "avg_odds": 1.584,
+          "clv": {
+            "n": 2177,
+            "mean": 0.0066,
+            "se": 0.00127,
+            "t_stat": 5.186,
+            "p_value": 0.0
+          },
+          "clv_same_method": {
+            "n": 2177,
+            "mean": 0.01289,
+            "se": 0.00129,
+            "t_stat": 9.959,
+            "p_value": 0.0
+          },
+          "roi": {
+            "n": 2177,
+            "mean": 0.01572,
+            "se": 0.01635,
+            "t_stat": 0.961,
+            "p_value": 0.33641
+          }
+        }
+      },
+      "EraB_2223_2526": {
+        "n_matches": 6228,
+        "close_ece_pp": 0.563,
+        "max_1x2_under_2_0": {
+          "n": 1960,
+          "avg_odds": 1.572,
+          "clv": {
+            "n": 1960,
+            "mean": 0.00142,
+            "se": 0.00115,
+            "t_stat": 1.229,
+            "p_value": 0.219
+          },
+          "clv_same_method": {
+            "n": 1960,
+            "mean": 0.00824,
+            "se": 0.00117,
+            "t_stat": 7.029,
+            "p_value": 0.0
+          },
+          "roi": {
+            "n": 1960,
+            "mean": 0.03527,
+            "se": 0.01691,
+            "t_stat": 2.086,
+            "p_value": 0.03701
+          }
+        }
+      }
+    },
+    "additive": {
+      "EraA_1920_2122": {
+        "n_matches": 5369,
+        "close_ece_pp": 0.509,
+        "max_1x2_under_2_0": {
+          "n": 2103,
+          "avg_odds": 1.589,
+          "clv": {
+            "n": 2103,
+            "mean": 0.00746,
+            "se": 0.0013,
+            "t_stat": 5.723,
+            "p_value": 0.0
+          },
+          "clv_same_method": {
+            "n": 2103,
+            "mean": 0.01239,
+            "se": 0.00132,
+            "t_stat": 9.405,
+            "p_value": 0.0
+          },
+          "roi": {
+            "n": 2103,
+            "mean": 0.01484,
+            "se": 0.01671,
+            "t_stat": 0.888,
+            "p_value": 0.37471
+          }
+        }
+      },
+      "EraB_2223_2526": {
+        "n_matches": 6228,
+        "close_ece_pp": 0.594,
+        "max_1x2_under_2_0": {
+          "n": 1814,
+          "avg_odds": 1.585,
+          "clv": {
+            "n": 1814,
+            "mean": 0.00235,
+            "se": 0.00121,
+            "t_stat": 1.951,
+            "p_value": 0.05107
+          },
+          "clv_same_method": {
+            "n": 1814,
+            "mean": 0.00764,
+            "se": 0.00122,
+            "t_stat": 6.259,
+            "p_value": 0.0
+          },
+          "roi": {
+            "n": 1814,
+            "mean": 0.03582,
+            "se": 0.01775,
+            "t_stat": 2.018,
+            "p_value": 0.04361
+          }
+        }
+      }
+    }
+  }
+}

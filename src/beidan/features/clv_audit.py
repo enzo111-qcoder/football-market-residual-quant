@@ -221,6 +221,61 @@ def audit_upstream_glitches(df: pd.DataFrame) -> Dict[str, int]:
     }
 
 
+def extract_upstream_glitch_log(df: pd.DataFrame) -> List[Dict[str, object]]:
+    """Return row-level exclusion records for every anomalous quote purged by 2-way sanity guards."""
+    checks = (
+        ("MaxAHH", "PAHH", MAX_AH_ODDS),
+        ("MaxAHA", "PAHA", MAX_AH_ODDS),
+        ("B365AHH", "PAHH", MAX_AH_ODDS),
+        ("B365AHA", "PAHA", MAX_AH_ODDS),
+        ("Max>2.5", "P>2.5", MAX_OU_ODDS),
+        ("Max<2.5", "P<2.5", MAX_OU_ODDS),
+        ("B365>2.5", "P>2.5", MAX_OU_ODDS),
+        ("B365<2.5", "P<2.5", MAX_OU_ODDS),
+    )
+    records: List[Dict[str, object]] = []
+    for book_col, pin_col, max_odds in checks:
+        if book_col not in df.columns or pin_col not in df.columns:
+            continue
+        b = df[book_col].to_numpy(dtype=float)
+        p = df[pin_col].to_numpy(dtype=float)
+        valid = np.isfinite(b) & np.isfinite(p) & (b > 1.01) & (p > 1.01)
+        safe_ratio = np.divide(b, p, out=np.zeros_like(b), where=valid)
+        bad_idx = np.flatnonzero(valid & ((b > max_odds) | (safe_ratio > MAX_TWO_WAY_RATIO_VS_PIN)))
+        for idx in bad_idx:
+            row = df.iloc[int(idx)]
+            raw_b = float(b[idx])
+            raw_p = float(p[idx])
+            ratio = float(safe_ratio[idx])
+            reasons = []
+            if raw_b > max_odds:
+                reasons.append(f"odds>{max_odds:.2f}")
+            if ratio > MAX_TWO_WAY_RATIO_VS_PIN:
+                reasons.append(f"ratio>{MAX_TWO_WAY_RATIO_VS_PIN:.2f}")
+            date_val = row["date"] if "date" in df.columns else (row["Date"] if "Date" in df.columns else "")
+            if hasattr(date_val, "strftime"):
+                date_str = date_val.strftime("%Y-%m-%d")
+            else:
+                date_str = str(date_val)
+            records.append(
+                {
+                    "season": str(row["season"]) if "season" in df.columns else "",
+                    "league": str(row["league"]) if "league" in df.columns else "",
+                    "date": date_str,
+                    "home_team": str(row["HomeTeam"]) if "HomeTeam" in df.columns else "",
+                    "away_team": str(row["AwayTeam"]) if "AwayTeam" in df.columns else "",
+                    "field": book_col,
+                    "pin_field": pin_col,
+                    "raw_odds": round(raw_b, 4),
+                    "pin_open_odds": round(raw_p, 4),
+                    "ratio_vs_pin": round(ratio, 4),
+                    "reason": ",".join(reasons),
+                }
+            )
+    records.sort(key=lambda r: (r["season"], r["league"], r["date"], r["home_team"], r["field"]))
+    return records
+
+
 def eval_1x2_rule(
     df: pd.DataFrame,
     book_cols: Tuple[str, str, str],
@@ -228,6 +283,7 @@ def eval_1x2_rule(
     side_filter: Optional[str] = None,
     row_mask: Optional[pd.Series] = None,
     odds_band: Optional[Tuple[float, float]] = None,
+    one_bet_per_match: bool = True,
 ) -> Dict[str, object]:
     """Evaluate pre-match opening EV_open >= threshold bets on 1X2 for a bookmaker."""
     sub = df if row_mask is None else df.loc[row_mask]
@@ -242,6 +298,7 @@ def eval_1x2_rule(
     pc_arrs = [sub[c].to_numpy(dtype=float) for c in ("pc_h", "pc_d", "pc_a")]
 
     for i in range(len(sub)):
+        candidates: List[Tuple[float, int, float]] = []
         for side in range(3):
             o = b_arrs[side][i]
             if not np.isfinite(o) or o <= 1.01:
@@ -253,10 +310,17 @@ def eval_1x2_rule(
                 continue
             if side_filter == "underdog_or_draw" and is_fav:
                 continue
-            if o * po_arrs[side][i] >= ev_threshold:
-                clvs.append(o * pc_arrs[side][i] - 1.0)
-                pnls.append((o - 1.0) if y_arr[i] == side else -1.0)
-                odds_taken.append(float(o))
+            ev_open = o * po_arrs[side][i]
+            if ev_open >= ev_threshold:
+                candidates.append((float(ev_open), side, float(o)))
+
+        if not candidates:
+            continue
+        selected = [max(candidates, key=lambda x: x[0])] if one_bet_per_match else candidates
+        for _, side, o in selected:
+            clvs.append(o * pc_arrs[side][i] - 1.0)
+            pnls.append((o - 1.0) if y_arr[i] == side else -1.0)
+            odds_taken.append(o)
 
     clv_s = StatSummary.from_array(clvs)
     roi_s = StatSummary.from_array(pnls)
@@ -276,6 +340,7 @@ def eval_ah_rule(
     underdog_only: bool = False,
     row_mask: Optional[pd.Series] = None,
     apply_sanity_guard: bool = True,
+    one_bet_per_match: bool = True,
 ) -> Dict[str, object]:
     """Evaluate exact Asian Handicap bets on pre-match opening quotes vs Pinnacle closing AH."""
     sub = df if row_mask is None else df.loc[row_mask]
@@ -301,6 +366,7 @@ def eval_ah_rule(
     fav_is_h = sub["fav_is_h"].to_numpy(dtype=int)
 
     for i in range(len(sub)):
+        candidates: List[Tuple[float, int, float]] = []
         for side in (0, 1):
             is_underdog = (side == 1 and fav_is_h[i] == 1) or (side == 0 and fav_is_h[i] == 0)
             if underdog_only and not is_underdog:
@@ -313,20 +379,27 @@ def eval_ah_rule(
             if apply_sanity_guard and (o > MAX_AH_ODDS or (o / pin_o) > MAX_TWO_WAY_RATIO_VS_PIN):
                 purged += 1
                 continue
-            if o * p_open >= ev_threshold:
-                gd = (hg[i] - ag[i]) if side == 0 else (ag[i] - hg[i])
-                line = ahh[i] if side == 0 else -ahh[i]
-                pnls.append(settle_asian_handicap(int(gd), float(line), float(o)))
-                odds_taken.append(float(o))
-                if np.isfinite(ahch[i]):
-                    if abs(ahch[i] - ahh[i]) < 1e-6:
-                        p_close = pc_h[i] if side == 0 else pc_a[i]
-                        if np.isfinite(p_close):
-                            clvs_same_line.append(o * p_close - 1.0)
-                            line_moved_favorable.append(1.0 if (o * p_close - 1.0) > 0 else 0.0)
-                    else:
-                        c_line = ahch[i] if side == 0 else -ahch[i]
-                        line_moved_favorable.append(1.0 if c_line < line else 0.0)
+            ev_open = o * p_open
+            if ev_open >= ev_threshold:
+                candidates.append((float(ev_open), side, float(o)))
+
+        if not candidates:
+            continue
+        selected = [max(candidates, key=lambda x: x[0])] if one_bet_per_match else candidates
+        for _, side, o in selected:
+            gd = (hg[i] - ag[i]) if side == 0 else (ag[i] - hg[i])
+            line = ahh[i] if side == 0 else -ahh[i]
+            pnls.append(settle_asian_handicap(int(gd), float(line), float(o)))
+            odds_taken.append(o)
+            if np.isfinite(ahch[i]):
+                if abs(ahch[i] - ahh[i]) < 1e-6:
+                    p_close = pc_h[i] if side == 0 else pc_a[i]
+                    if np.isfinite(p_close):
+                        clvs_same_line.append(o * p_close - 1.0)
+                        line_moved_favorable.append(1.0 if (o * p_close - 1.0) > 0 else 0.0)
+                else:
+                    c_line = ahch[i] if side == 0 else -ahch[i]
+                    line_moved_favorable.append(1.0 if c_line < line else 0.0)
 
     clv_s = StatSummary.from_array(clvs_same_line)
     roi_s = StatSummary.from_array(pnls)
@@ -345,6 +418,7 @@ def eval_ou25_rule(
     book_cols: Tuple[str, str],
     ev_threshold: float,
     apply_sanity_guard: bool = True,
+    one_bet_per_match: bool = True,
 ) -> Dict[str, object]:
     """Evaluate Over/Under 2.5 mispricing against Shin-devigged Pinnacle opening & closing totals."""
     sub = df.dropna(subset=["P>2.5", "P<2.5", "po_o25", "po_u25", "pc_o25", "pc_u25", book_cols[0], book_cols[1]])
@@ -364,19 +438,27 @@ def eval_ou25_rule(
     bu = sub[book_cols[1]].to_numpy(dtype=float)
 
     for i in range(len(sub)):
+        candidates: List[Tuple[float, float, float, bool]] = []
         for o, p_ref, p_open, p_close, won in (
-            (bo[i], pin_o[i], po_o[i], pc_o[i], tot[i] > 2),
-            (bu[i], pin_u[i], po_u[i], pc_u[i], tot[i] <= 2),
+            (bo[i], pin_o[i], po_o[i], pc_o[i], bool(tot[i] > 2)),
+            (bu[i], pin_u[i], po_u[i], pc_u[i], bool(tot[i] <= 2)),
         ):
             if not np.isfinite(o) or o <= 1.01 or not np.isfinite(p_ref) or p_ref <= 1.01:
                 continue
             if apply_sanity_guard and (o > MAX_OU_ODDS or (o / p_ref) > MAX_TWO_WAY_RATIO_VS_PIN):
                 purged += 1
                 continue
-            if o * p_open >= ev_threshold:
-                clvs.append(o * p_close - 1.0)
-                pnls.append((o - 1.0) if won else -1.0)
-                odds_taken.append(float(o))
+            ev_open = o * p_open
+            if ev_open >= ev_threshold:
+                candidates.append((float(ev_open), float(o), float(p_close), won))
+
+        if not candidates:
+            continue
+        selected = [max(candidates, key=lambda x: x[0])] if one_bet_per_match else candidates
+        for _, o, p_close, won in selected:
+            clvs.append(o * p_close - 1.0)
+            pnls.append((o - 1.0) if won else -1.0)
+            odds_taken.append(o)
 
     clv_s = StatSummary.from_array(clvs)
     roi_s = StatSummary.from_array(pnls)

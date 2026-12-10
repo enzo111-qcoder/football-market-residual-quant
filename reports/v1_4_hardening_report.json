@@ -1,0 +1,400 @@
+{
+  "version": "1.4.0",
+  "n_matches": 35916,
+  "n_outcomes": 107748,
+  "seasons": [
+    "1920",
+    "2021",
+    "2122",
+    "2223",
+    "2324",
+    "2425",
+    "2526"
+  ],
+  "n_leagues": 15,
+  "quote_synchronicity_caveat": "Football-Data.co.uk records summary opening/pre-match quotes (PSH, MaxH, MaxAHH) without millisecond quote timestamps or bookmaker attribution for Max*. Accordingly, all MarketMax strategies represent a frictionless theoretical upper bound rather than guaranteed executable alpha.",
+  "nested_chronological_devig": {
+    "selection_era": [
+      "1920",
+      "2021",
+      "2122"
+    ],
+    "blind_holdout_era": [
+      "2223",
+      "2324",
+      "2425",
+      "2526"
+    ],
+    "frozen_winner": "power",
+    "loo_benchmark_methods": [
+      "proportional",
+      "shin",
+      "odds_ratio",
+      "additive"
+    ],
+    "era_b_blind_loo_4model_clv": 0.00053,
+    "era_b_blind_loo_4model_clv_t": 0.583,
+    "methods": {
+      "proportional": {
+        "era_a_select_ece_pp": 0.557,
+        "era_a_select_ll": 1.00213,
+        "era_b_holdout_ece_pp": 0.915,
+        "era_b_holdout_ll": 0.98887
+      },
+      "shin": {
+        "era_a_select_ece_pp": 0.437,
+        "era_a_select_ll": 1.00203,
+        "era_b_holdout_ece_pp": 0.627,
+        "era_b_holdout_ll": 0.98844
+      },
+      "odds_ratio": {
+        "era_a_select_ece_pp": 0.467,
+        "era_a_select_ll": 1.00199,
+        "era_b_holdout_ece_pp": 0.655,
+        "era_b_holdout_ll": 0.98852
+      },
+      "power": {
+        "era_a_select_ece_pp": 0.396,
+        "era_a_select_ll": 1.00199,
+        "era_b_holdout_ece_pp": 0.53,
+        "era_b_holdout_ll": 0.98835
+      },
+      "additive": {
+        "era_a_select_ece_pp": 0.401,
+        "era_a_select_ll": 1.00203,
+        "era_b_holdout_ece_pp": 0.556,
+        "era_b_holdout_ll": 0.98833
+      }
+    }
+  },
+  "primary_hypothesis_ledger": [
+    {
+      "id": "P1_EraB_Blind_Max1X2_Under2",
+      "category": "upper_bound_blind_holdout",
+      "label": "Era B Blind Holdout: MarketMax 1X2 (<2.0, Frozen Power, Non-Circular Shin CLV)",
+      "n": 3854,
+      "n_matchdays": 689,
+      "n_league_seasons": 60,
+      "non_circular_clv_mean": 0.00268,
+      "non_circular_clv_t": 2.917,
+      "roi_mean": 0.03601,
+      "se_iid": 0.01231,
+      "se_matchday": 0.01197,
+      "se_league_season": 0.01258,
+      "t_matchday": 3.008,
+      "p_matchday": 0.00263,
+      "boot_ci_95": [
+        0.0138,
+        0.05907
+      ],
+      "p_boot": 0.0025,
+      "q_bh_fdr": 0.00597,
+      "p_bonferroni": 0.0237
+    },
+    {
+      "id": "P2_All15_Max1X2_Under2",
+      "category": "upper_bound_pooled",
+      "label": "All-15 Pooled: MarketMax 1X2 (<2.0, Power, Non-Circular Shin CLV)",
+      "n": 8388,
+      "n_matchdays": 1337,
+      "n_league_seasons": 105,
+      "non_circular_clv_mean": 0.00497,
+      "non_circular_clv_t": 7.514,
+      "roi_mean": 0.02519,
+      "se_iid": 0.00847,
+      "se_matchday": 0.00838,
+      "se_league_season": 0.00908,
+      "t_matchday": 3.005,
+      "p_matchday": 0.00266,
+      "boot_ci_95": [
+        0.0089,
+        0.04116
+      ],
+      "p_boot": 0.003,
+      "q_bh_fdr": 0.00597,
+      "p_bonferroni": 0.0239
+    },
+    {
+      "id": "P3_EraB_Blind_CleanMaxAH_102",
+      "category": "upper_bound_blind_holdout",
+      "label": "Era B Blind Holdout: CleanMax AH (EV>=1.02, All-15)",
+      "n": 707,
+      "n_matchdays": 361,
+      "n_league_seasons": 59,
+      "non_circular_clv_mean": 0.01969,
+      "non_circular_clv_t": 6.468,
+      "roi_mean": 0.0789,
+      "se_iid": 0.0338,
+      "se_matchday": 0.03502,
+      "se_league_season": 0.03336,
+      "t_matchday": 2.253,
+      "p_matchday": 0.02426,
+      "boot_ci_95": [
+        0.00884,
+        0.14525
+      ],
+      "p_boot": 0.02599,
+      "q_bh_fdr": 0.04367,
+      "p_bonferroni": 0.21834
+    },
+    {
+      "id": "P4_All15_CleanMaxAH_102",
+      "category": "upper_bound_pooled",
+      "label": "All-15 Pooled: CleanMax AH (EV>=1.02)",
+      "n": 2170,
+      "n_matchdays": 832,
+      "n_league_seasons": 104,
+      "non_circular_clv_mean": 0.01835,
+      "non_circular_clv_t": 9.931,
+      "roi_mean": 0.07399,
+      "se_iid": 0.01921,
+      "se_matchday": 0.02013,
+      "se_league_season": 0.01885,
+      "t_matchday": 3.676,
+      "p_matchday": 0.00024,
+      "boot_ci_95": [
+        0.03554,
+        0.11276
+      ],
+      "p_boot": 0.001,
+      "q_bh_fdr": 0.00174,
+      "p_bonferroni": 0.00213
+    },
+    {
+      "id": "P5_Tier2_CleanMaxAH_102",
+      "category": "upper_bound_tier2",
+      "label": "Tier-2 (10 Leagues): CleanMax AH (EV>=1.02)",
+      "n": 1523,
+      "n_matchdays": 701,
+      "n_league_seasons": 69,
+      "non_circular_clv_mean": 0.01631,
+      "non_circular_clv_t": 7.352,
+      "roi_mean": 0.08337,
+      "se_iid": 0.02283,
+      "se_matchday": 0.02349,
+      "se_league_season": 0.02263,
+      "t_matchday": 3.549,
+      "p_matchday": 0.00039,
+      "boot_ci_95": [
+        0.0361,
+        0.12802
+      ],
+      "p_boot": 0.0005,
+      "q_bh_fdr": 0.00174,
+      "p_bonferroni": 0.00348
+    },
+    {
+      "id": "SB1_Bet365_All15_1X2_Under2",
+      "category": "named_single_book",
+      "label": "Single Book Bet365: All-15 1X2 (<2.0, EV>=1.00)",
+      "n": 451,
+      "n_matchdays": 316,
+      "n_league_seasons": 93,
+      "non_circular_clv_mean": -0.00911,
+      "non_circular_clv_t": -3.955,
+      "roi_mean": -0.01652,
+      "se_iid": 0.03042,
+      "se_matchday": 0.03045,
+      "se_league_season": 0.0318,
+      "t_matchday": -0.542,
+      "p_matchday": 0.58751,
+      "boot_ci_95": [
+        -0.0767,
+        0.04436
+      ],
+      "p_boot": 0.57121,
+      "q_bh_fdr": 0.66095,
+      "p_bonferroni": 1.0
+    },
+    {
+      "id": "SB2_Bet365_All15_AH_100",
+      "category": "named_single_book",
+      "label": "Single Book Bet365: All-15 AH (EV>=1.00)",
+      "n": 647,
+      "n_matchdays": 385,
+      "n_league_seasons": 97,
+      "non_circular_clv_mean": -0.01223,
+      "non_circular_clv_t": -3.897,
+      "roi_mean": 0.02207,
+      "se_iid": 0.03439,
+      "se_matchday": 0.03547,
+      "se_league_season": 0.03897,
+      "t_matchday": 0.622,
+      "p_matchday": 0.53378,
+      "boot_ci_95": [
+        -0.04672,
+        0.09316
+      ],
+      "p_boot": 0.53823,
+      "q_bh_fdr": 0.66095,
+      "p_bonferroni": 1.0
+    },
+    {
+      "id": "SB3_Bwin_All15_1X2_Under2",
+      "category": "named_single_book",
+      "label": "Single Book Bwin: All-15 1X2 (<2.0, EV>=1.00)",
+      "n": 1000,
+      "n_matchdays": 533,
+      "n_league_seasons": 101,
+      "non_circular_clv_mean": -0.00076,
+      "non_circular_clv_t": -0.44,
+      "roi_mean": 0.01663,
+      "se_iid": 0.02243,
+      "se_matchday": 0.02121,
+      "se_league_season": 0.02452,
+      "t_matchday": 0.784,
+      "p_matchday": 0.43297,
+      "boot_ci_95": [
+        -0.02477,
+        0.05791
+      ],
+      "p_boot": 0.43928,
+      "q_bh_fdr": 0.64945,
+      "p_bonferroni": 1.0
+    },
+    {
+      "id": "SB4_WilliamHill_All15_1X2_Under2",
+      "category": "named_single_book",
+      "label": "Single Book William Hill: All-15 1X2 (<2.0, EV>=1.00)",
+      "n": 419,
+      "n_matchdays": 265,
+      "n_league_seasons": 65,
+      "non_circular_clv_mean": 0.00522,
+      "non_circular_clv_t": 1.54,
+      "roi_mean": 0.0147,
+      "se_iid": 0.03877,
+      "se_matchday": 0.03757,
+      "se_league_season": 0.03866,
+      "t_matchday": 0.391,
+      "p_matchday": 0.69554,
+      "boot_ci_95": [
+        -0.06345,
+        0.08695
+      ],
+      "p_boot": 0.68916,
+      "q_bh_fdr": 0.69554,
+      "p_bonferroni": 1.0
+    }
+  ],
+  "slippage_haircut_curve": [
+    {
+      "haircut_bps": 0,
+      "max1x2_under2": {
+        "n": 8388,
+        "roi": 0.02519,
+        "se_matchday": 0.00838,
+        "t_matchday": 3.005,
+        "p_matchday": 0.00266
+      },
+      "cleanmax_ah_102": {
+        "n": 2170,
+        "roi": 0.07399,
+        "se_matchday": 0.02013,
+        "t_matchday": 3.676,
+        "p_matchday": 0.00024
+      }
+    },
+    {
+      "haircut_bps": 50,
+      "max1x2_under2": {
+        "n": 8388,
+        "roi": 0.02006,
+        "se_matchday": 0.00834,
+        "t_matchday": 2.406,
+        "p_matchday": 0.01615
+      },
+      "cleanmax_ah_102": {
+        "n": 2170,
+        "roi": 0.06948,
+        "se_matchday": 0.02002,
+        "t_matchday": 3.47,
+        "p_matchday": 0.00052
+      }
+    },
+    {
+      "haircut_bps": 100,
+      "max1x2_under2": {
+        "n": 8388,
+        "roi": 0.01494,
+        "se_matchday": 0.0083,
+        "t_matchday": 1.8,
+        "p_matchday": 0.07186
+      },
+      "cleanmax_ah_102": {
+        "n": 2170,
+        "roi": 0.06497,
+        "se_matchday": 0.01992,
+        "t_matchday": 3.262,
+        "p_matchday": 0.00111
+      }
+    },
+    {
+      "haircut_bps": 150,
+      "max1x2_under2": {
+        "n": 8388,
+        "roi": 0.00981,
+        "se_matchday": 0.00826,
+        "t_matchday": 1.188,
+        "p_matchday": 0.2347
+      },
+      "cleanmax_ah_102": {
+        "n": 2170,
+        "roi": 0.06047,
+        "se_matchday": 0.01982,
+        "t_matchday": 3.052,
+        "p_matchday": 0.00228
+      }
+    },
+    {
+      "haircut_bps": 200,
+      "max1x2_under2": {
+        "n": 8388,
+        "roi": 0.00469,
+        "se_matchday": 0.00821,
+        "t_matchday": 0.57,
+        "p_matchday": 0.5684
+      },
+      "cleanmax_ah_102": {
+        "n": 2170,
+        "roi": 0.05596,
+        "se_matchday": 0.01971,
+        "t_matchday": 2.839,
+        "p_matchday": 0.00453
+      }
+    }
+  ],
+  "glitch_exclusion_audit": {
+    "tier1": {
+      "MaxAHH_purged": 3,
+      "MaxAHA_purged": 37,
+      "B365AHH_purged": 2,
+      "B365AHA_purged": 0,
+      "MaxOver25_purged": 2,
+      "MaxUnder25_purged": 107,
+      "B365Over25_purged": 0,
+      "B365Under25_purged": 71
+    },
+    "tier2": {
+      "MaxAHH_purged": 9,
+      "MaxAHA_purged": 43,
+      "B365AHH_purged": 3,
+      "B365AHA_purged": 5,
+      "MaxOver25_purged": 11,
+      "MaxUnder25_purged": 92,
+      "B365Over25_purged": 7,
+      "B365Under25_purged": 58
+    },
+    "row_level_log_count": 450,
+    "row_level_log_file": "reports/glitch_exclusion_log.json"
+  },
+  "data_manifest_summary": {
+    "n_files": 105,
+    "total_bytes": 18440359,
+    "combined_sha256": "9ed0aca8c79737aa9e2a8c008eb3bb732bdf27120a28c8d94a7c5fb898977ef9",
+    "verification": {
+      "verified": true,
+      "expected_combined_sha256": "9ed0aca8c79737aa9e2a8c008eb3bb732bdf27120a28c8d94a7c5fb898977ef9",
+      "n_files_verified": 105
+    }
+  }
+}

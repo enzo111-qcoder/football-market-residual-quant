@@ -1,14 +1,25 @@
 #!/usr/bin/env python3
-"""Generate publication-grade 300-DPI English charts for GitHub README & STRATEGY.md."""
+"""Generate publication-grade 300-DPI English charts 100% driven by reports/*.json.
+
+Zero hardcoded empirical arrays: every plotted bar, trajectory, error bar, t-stat,
+and caption metric is loaded directly from the machine-readable JSON study outputs
+produced by scripts/run_*.py.
+"""
 
 from __future__ import annotations
 
+import argparse
+import json
 from pathlib import Path
+from typing import Any, Dict, List
 
 import matplotlib.pyplot as plt
 import numpy as np
+from matplotlib.patches import Patch
 
-ASSETS_DIR = Path(__file__).resolve().parents[1] / "docs" / "assets"
+REPO_ROOT = Path(__file__).resolve().parents[1]
+DEFAULT_REPORTS_DIR = REPO_ROOT / "reports"
+ASSETS_DIR = REPO_ROOT / "docs" / "assets"
 ASSETS_DIR.mkdir(parents=True, exist_ok=True)
 ATTRIBUTION = "Author: Enzo Dong  |  github.com/enzo111-qcoder/football-market-residual-quant"
 
@@ -30,19 +41,45 @@ plt.rcParams.update({
 })
 
 
-def make_factor_backtest_11y() -> None:
-    seasons = ["16/17", "17/18", "18/19", "19/20", "20/21", "21/22", "22/23", "23/24", "24/25", "25/26", "26/27*"]
+def _load_json(reports_dir: Path, filename: str) -> Dict[str, Any]:
+    path = reports_dir / filename
+    if not path.exists():
+        raise FileNotFoundError(
+            f"Required study report missing: {path}. Run the corresponding script in scripts/ first."
+        )
+    return json.loads(path.read_text(encoding="utf-8"))
+
+
+def make_factor_backtest_11y(reports_dir: Path = DEFAULT_REPORTS_DIR, out_dir: Path = ASSETS_DIR) -> Path:
+    """Generate 11-season opening-line factor stability chart from external_backtest_ac_report.json."""
+    rep = _load_json(reports_dir, "external_backtest_ac_report.json")
+    per_season = rep["per_season"]
+    part_a = rep["part_a"]
+
+    season_keys = list(per_season.keys())
+    seasons = [per_season[k]["label"] for k in season_keys]
     x = np.arange(len(seasons))
 
-    a1_75 = [84.3, 80.4, 81.9, 78.2, 74.4, 78.9, 80.2, 80.3, 83.1, 86.4, 86.7]
-    a1_68 = [79.6, 78.5, 79.3, 75.2, 72.2, 73.5, 74.8, 77.8, 79.5, 79.8, 82.4]
-    a2_si = [np.nan, np.nan, np.nan, 71.4, 75.7, 64.9, 74.8, 72.7, 74.2, 74.1, 85.7]
-    mid_all = [64.4, 69.5, 70.2, 71.2, 67.0, 68.3, 69.1, 67.8, 68.1, 67.9, 70.5]
-    danger = [np.nan, np.nan, np.nan, 66.7, 72.7, 72.7, 60.0, 62.5, 67.4, 43.8, 61.8]
+    def _series(metric: str) -> List[float]:
+        out: List[float] = []
+        for k in season_keys:
+            val = per_season[k][metric][1]
+            out.append(float(val) * 100.0 if val is not None else np.nan)
+        return out
+
+    a1_75 = _series("#1_super_anchor_75")
+    a1_68 = _series("#1_strong_anchor_68")
+    a2_si = _series("#2_sp1_i1_low_ou_anti")
+    mid_all = _series("mid_all_anti")
+    danger = _series("danger_high_ou65_anti")
+
+    e1_n = int(part_a["Era1_16_21_PinnacleOpen"]["total"])
+    e2_n = int(part_a["Era2_21_26_PinnacleOpen"]["total"])
+    e3_n = int(part_a["Era3_26_27_LiveAvgOpen"]["total"])
+    total_n = e1_n + e2_n + e3_n
 
     fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(14, 5.2), gridspec_kw={"width_ratios": [1.85, 1.0]})
 
-    # Left panel: 11-season trajectory
     ax1.axvspan(9.5, 10.45, color="#58a6ff", alpha=0.10, zorder=0)
     ax1.axvline(4.5, color="#484f58", linestyle=":", linewidth=1.2)
     ax1.axhline(75.0, color="#30363d", linestyle="-", linewidth=1.0, zorder=1)
@@ -53,26 +90,27 @@ def make_factor_backtest_11y() -> None:
     ax1.plot(x, mid_all, color="#8b949e", marker="^", linestyle="--", linewidth=1.6, markersize=4.5, label="Unfiltered Mid-Fav Anti-Blowout (50–65%)")
     ax1.plot(x, danger, color="#f85149", marker="x", linestyle=":", linewidth=2.1, markersize=6.5, label="High-Total Danger Filter (>=65% O2.5)")
 
-    ax1.text(2.0, 93.8, "Era 1: Historical Out-of-Sample\n(16/17–20/21, n=9,012)", ha="center", va="top", fontsize=8.5, color="#8b949e")
-    ax1.text(7.0, 93.8, "Era 2: Recent 5 Seasons\n(21/22–25/26, n=8,056)", ha="center", va="top", fontsize=8.5, color="#8b949e")
+    ax1.text(2.0, 93.8, f"Era 1: Historical Out-of-Sample\n(16/17–20/21, n={e1_n:,})", ha="center", va="top", fontsize=8.5, color="#8b949e")
+    ax1.text(7.0, 93.8, f"Era 2: Recent 5 Seasons\n(21/22–25/26, n={e2_n:,})", ha="center", va="top", fontsize=8.5, color="#8b949e")
     ax1.text(10.0, 93.8, "26/27*\nLive", ha="center", va="top", fontsize=8.5, color="#58a6ff", fontweight="bold")
 
     ax1.set_xticks(x)
     ax1.set_xticklabels(seasons, fontsize=9)
     ax1.set_ylim(40, 95.5)
     ax1.set_ylabel("Pre-Match Hit Rate (%)", fontsize=10, fontweight="bold")
-    ax1.set_title("11-Season Pre-Match Opening-Line Factor Stability (N = 17,676)", fontsize=11.5, fontweight="bold", pad=10)
+    ax1.set_title(f"11-Season Pre-Match Opening-Line Factor Stability (N = {total_n:,})", fontsize=11.5, fontweight="bold", pad=10)
     ax1.grid(True, axis="y")
     ax1.legend(loc="lower left", fontsize=8.2, frameon=True, facecolor="#0d1117", edgecolor="#30363d")
 
-    # Right panel: 3-Era Grouped Bar Comparison
+    era_keys = ["Era1_16_21_PinnacleOpen", "Era2_21_26_PinnacleOpen", "Era3_26_27_LiveAvgOpen"]
     eras = ["Era 1\n(16–21)", "Era 2\n(21–26)", "Era 3\n(26/27*)"]
     ex = np.arange(len(eras))
     w = 0.20
-    vals_a1 = [77.2, 76.8, 82.4]
-    vals_a2 = [73.4, 72.6, 85.7]
-    vals_mid = [68.4, 68.3, 70.5]
-    vals_dan = [69.2, 63.3, 61.8]
+
+    vals_a1 = [float(part_a[ek]["#1_strong_anchor_68"][1]) * 100.0 for ek in era_keys]
+    vals_a2 = [float(part_a[ek]["#2_sp1_i1_low_ou_anti"][1]) * 100.0 for ek in era_keys]
+    vals_mid = [float(part_a[ek]["mid_all_anti"][1]) * 100.0 for ek in era_keys]
+    vals_dan = [float(part_a[ek]["danger_high_ou65_anti"][1]) * 100.0 for ek in era_keys]
 
     b1 = ax2.bar(ex - 1.5 * w, vals_a1, w, color="#39d353", label="#1 Anchor (>=68%)")
     b2 = ax2.bar(ex - 0.5 * w, vals_a2, w, color="#f0883e", label="#2 SP1/I1 Low-O2.5")
@@ -91,31 +129,49 @@ def make_factor_backtest_11y() -> None:
     ax2.grid(True, axis="y")
     ax2.legend(loc="lower right", fontsize=8.0, frameon=True, facecolor="#0d1117", edgecolor="#30363d")
 
-    fig.suptitle("Top-5 European Leagues: Market-Implied Factor Backtest (Pinnacle Opening Lines, 0 Leakage)", fontsize=13, fontweight="bold", y=0.99)
+    fig.suptitle("Top-5 European Leagues: Market-Implied Factor Backtest (Opening Lines, 0 Leakage)", fontsize=13, fontweight="bold", y=0.99)
     plt.tight_layout(rect=[0, 0.045, 1, 0.94])
-    fig.text(0.5, 0.024, "*26/27 live season (n=608) uses market-average opening lines; 16/17–18/19 CSVs omit Pinnacle O/U 2.5 so #2 & Danger span 8 consecutive seasons (19/20–26/27).", ha="center", fontsize=7.6, color="#8b949e")
+    fig.text(
+        0.5,
+        0.024,
+        f"*26/27 live season (n={e3_n:,}) uses market-average opening lines; 16/17–18/19 CSVs omit Pinnacle O/U 2.5 so #2 & Danger span 8 consecutive seasons (19/20–26/27).",
+        ha="center",
+        fontsize=7.6,
+        color="#8b949e",
+    )
     fig.text(0.985, 0.005, ATTRIBUTION, ha="right", fontsize=7.5, color="#6e7681")
-    out = ASSETS_DIR / "factor_backtest_11y.png"
+    out = out_dir / "factor_backtest_11y.png"
     fig.savefig(out, dpi=300)
     plt.close(fig)
     print(f"Saved {out}")
+    return out
 
 
-def make_parlay_stress_test_10y() -> None:
-    portfolios = [
-        "P1: #1 + #1\n(Dual Anchors)",
-        "P2: #1 + #2\n(Anchor + Anti)",
-        "P3: #2 + #2\n(Dual Anti-Blowout)",
-        "P4: #2 Unb + #2 Anti\n(3x High-Odds)",
+def make_parlay_stress_test_10y(reports_dir: Path = DEFAULT_REPORTS_DIR, out_dir: Path = ASSETS_DIR) -> Path:
+    """Generate 10-year 2-fold parlay stress test chart from external_backtest_ac_report.json."""
+    rep = _load_json(reports_dir, "external_backtest_ac_report.json")
+    part_c = rep["part_c"]
+
+    by_key = {(row["vig"], row["name"]): row for row in part_c}
+    p_names = [
+        ("P1: #1 Anchor + #1 Anchor", "P1: #1 + #1\n(Dual Anchors)"),
+        ("P2: #1 Anchor + #2 SP1/I1 Anti-Blowout", "P2: #1 + #2\n(Anchor + Anti)"),
+        ("P3: #2 Anti-Blowout + #2 Anti-Blowout", "P3: #2 + #2\n(Dual Anti-Blowout)"),
+        ("P4: #2 Underdog Unb + #2 Anti (3x)", "P4: #2 Unb + #2 Anti\n(3x High-Odds)"),
     ]
+    v_pin = "Pinnacle Baseline (~2% vig/leg)"
+    v_sel = "Selective Pricing Filter (0.88/0.94/0.98)"
+    v_blind = "High-Vig Blind Floor (12% vig/leg)"
+
+    portfolios = [lbl for _, lbl in p_names]
+    roi_pin = [float(by_key[(v_pin, k)]["roi"]) * 100.0 for k, _ in p_names]
+    roi_sel = [float(by_key[(v_sel, k)]["roi"]) * 100.0 for k, _ in p_names]
+    roi_blind = [float(by_key[(v_blind, k)]["roi"]) * 100.0 for k, _ in p_names]
+    streaks = [int(by_key[(v_pin, k)]["max_lose_streak"]) for k, _ in p_names]
+    win_rates = [float(by_key[(v_pin, k)]["win_rate"]) * 100.0 for k, _ in p_names]
+
     x = np.arange(len(portfolios))
     w = 0.26
-
-    roi_pin = [-1.1, +1.5, +2.1, -4.9]
-    roi_sel = [-19.8, -12.4, -6.1, -8.8]
-    roi_blind = [-19.8, -18.0, -17.7, -23.3]
-    streaks = [9, 8, 7, 19]
-    win_rates = [60.1, 55.8, 51.6, 30.4]
 
     fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(13.5, 4.8), gridspec_kw={"width_ratios": [1.45, 1.0]})
 
@@ -139,7 +195,6 @@ def make_parlay_stress_test_10y() -> None:
     ax1.grid(True, axis="y")
     ax1.legend(loc="upper right", fontsize=8.2, frameon=True, facecolor="#0d1117", edgecolor="#30363d")
 
-    # Right panel: Win Rate vs Max Consecutive Losing Streak
     bars_wr = ax2.bar(x - 0.17, win_rates, 0.34, color="#58a6ff", label="2-Fold Win Rate (%)")
     ax2_twin = ax2.twinx()
     ax2_twin.spines["top"].set_visible(False)
@@ -169,35 +224,45 @@ def make_parlay_stress_test_10y() -> None:
     fig.suptitle("10-Year 2-Fold Parlay Bankroll & Drawdown Stress Test (Pure Pinnacle Opening Lines)", fontsize=13, fontweight="bold", y=0.99)
     plt.tight_layout(rect=[0, 0.035, 1, 0.94])
     fig.text(0.985, 0.007, ATTRIBUTION, ha="right", fontsize=7.5, color="#6e7681")
-    out = ASSETS_DIR / "parlay_stress_test_10y.png"
+    out = out_dir / "parlay_stress_test_10y.png"
     fig.savefig(out, dpi=300)
     plt.close(fig)
     print(f"Saved {out}")
+    return out
 
 
-def make_clv_softbook_audit_7y() -> None:
-    """Generate v1.1 7-season CLV & Soft-Book Mispricing + Longshot Calibration figure."""
-    from matplotlib.patches import Patch
+def make_clv_softbook_audit_7y(reports_dir: Path = DEFAULT_REPORTS_DIR, out_dir: Path = ASSETS_DIR) -> Path:
+    """Generate v1.1 7-season CLV & Soft-Book Mispricing chart from v1_1_clv_softbook_report.json."""
+    rep = _load_json(reports_dir, "v1_1_clv_softbook_report.json")
+    e1 = rep["exp1_pinnacle_clv"]
+    e2 = rep["exp2_softbook_1x2"]
+    e3 = rep["exp3_softbook_ah"]
+    e4 = rep["exp4_softbook_ou25"]
+    e5_cal = rep["exp5_shin_calibration"]
+    e5_vig = rep["exp5_retail_shading_asymmetry"]
+    n_matches = int(rep["n_matches"])
+    max_aha_purged = int(rep["data_hygiene_audit"]["MaxAHA_purged"])
 
-    labels = [
-        "Pin Open #1\nAnchor (>=68%)",
-        "Pin Open #2\nSP1/I1 AH",
-        "Max 1X2\nOdds <2.0",
-        "CleanMax\nO/U 2.5 >=1.00",
-        "CleanMax AH\nAll >=1.02",
-        "CleanMax AH\nUnderdog >=1.02",
-        "Max 1X2 >=5.0\n(Longshot Trap)",
+    specs = [
+        ("Pin Open #1\nAnchor (>=68%)", e1["Pin_Open_#1_StrongAnchor68_1X2"], "clv"),
+        ("Pin Open #2\nSP1/I1 AH", e1["Pin_Open_#2_SP1_I1_LowO25_UnderdogAH"], "clv_same_line"),
+        ("Max 1X2\nOdds <2.0", e2["MarketMax_1X2_Odds[1.0,2.0)_EV>=1.00"], "clv"),
+        ("CleanMax\nO/U 2.5 >=1.00", e4["CleanMax_OU25_EV>=1.00"], "clv"),
+        ("CleanMax AH\nAll >=1.02", e3["CleanMaxAH_AllAH_EV>=1.02"], "clv_same_line"),
+        ("CleanMax AH\nUnderdog >=1.02", e3["CleanMaxAH_UnderdogAH_EV>=1.02"], "clv_same_line"),
+        ("Max 1X2 >=5.0\n(Longshot Trap)", e2["MarketMax_1X2_Odds[5.0,inf)_EV>=1.00"], "clv"),
     ]
-    clv_vals = [-2.02, -1.43, +0.95, +1.30, +2.41, +3.03, +1.65]
-    clv_ts = ["t=-21.6", "t=-6.4", "t=+9.3", "t=+13.7", "t=+7.2", "t=+6.3", "t=+4.5"]
-    roi_vals = [-1.75, -2.02, +2.64, +1.17, +4.70, +7.28, -5.75]
+
+    labels = [s[0] for s in specs]
+    clv_vals = [float(s[1][s[2]]["mean"]) * 100.0 for s in specs]
+    clv_ts = [f"t={float(s[1][s[2]]['t_stat']):+.1f}" for s in specs]
+    roi_vals = [float(s[1]["roi"]["mean"]) * 100.0 for s in specs]
 
     x = np.arange(len(labels))
     w = 0.36
 
     fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(15.0, 5.5), gridspec_kw={"width_ratios": [1.58, 1.0]})
 
-    # Left panel: Opening-to-Closing CLV vs Realized ROI
     clv_colors = ["#f85149" if v < 0 else "#58a6ff" for v in clv_vals]
     roi_colors = ["#8b949e" if i < 2 else ("#39d353" if v >= 0 else "#f0883e") for i, v in enumerate(roi_vals)]
 
@@ -239,29 +304,35 @@ def make_clv_softbook_audit_7y() -> None:
         )
 
     ax1.text(0.5, 9.7, "Pure Pinnacle\n(Cannot Beat Close)", ha="center", va="top", fontsize=8.2, color="#f85149", fontweight="bold")
-    ax1.text(3.5, 9.7, "Multi-Book Line Shopping\n(Positive CLV & ROI Across Eras)", ha="center", va="top", fontsize=8.2, color="#39d353", fontweight="bold")
+    ax1.text(3.5, 9.7, "Multi-Book Line Shopping\n(MarketMax Upper Bound, 1 Bet/Match)", ha="center", va="top", fontsize=8.0, color="#39d353", fontweight="bold")
     ax1.text(6.0, 9.7, "Tail Drag", ha="center", va="top", fontsize=8.2, color="#f0883e", fontweight="bold")
 
     ax1.set_xticks(x)
     ax1.set_xticklabels(labels, fontsize=8.0)
     ax1.set_ylim(-8.5, 10.6)
     ax1.set_ylabel("CLV / Realized Flat-Stake ROI (%)", fontsize=9.8, fontweight="bold")
-    ax1.set_title("Opening-to-Closing CLV vs. Realized ROI (19/20–25/26, N = 11,597)", fontsize=11.0, fontweight="bold", pad=10)
+    ax1.set_title(f"Opening-to-Closing CLV vs. Realized ROI (19/20–25/26, N = {n_matches:,})", fontsize=11.0, fontweight="bold", pad=10)
     ax1.grid(True, axis="y")
     legend_handles = [
-        Patch(facecolor="#58a6ff", label="Positive CLV (Soft-Book vs. Pin Close)"),
+        Patch(facecolor="#58a6ff", label="Positive CLV (MarketMax vs. Pin Close)"),
         Patch(facecolor="#39d353", label="Positive Realized Flat-Stake ROI"),
         Patch(facecolor="#f85149", label="Negative CLV (Pure Pinnacle Open)"),
         Patch(facecolor="#f0883e", label="Longshot Tail ROI Drag"),
     ]
     ax1.legend(handles=legend_handles, loc="lower left", fontsize=7.6, frameon=True, facecolor="#0d1117", edgecolor="#30363d")
 
-    # Right panel: Why Longshots Fail (Retail Vig Shading + Shin Calibration Error)
-    buckets = ["Strong Fav\n(>=68%)", "Mid Fav\n(50–68%)", "Balanced\n(30–50%)", "Underdog\n(15–30%)", "Longshot\n(<15%)"]
+    bucket_keys = [
+        ("strong_fav (>=68%)", "Strong Fav\n(>=68%)"),
+        ("mid_fav (50-68%)", "Mid Fav\n(50–68%)"),
+        ("balanced (30-50%)", "Balanced\n(30–50%)"),
+        ("underdog (15-30%)", "Underdog\n(15–30%)"),
+        ("longshot (<15%)", "Longshot\n(<15%)"),
+    ]
+    buckets = [lbl for _, lbl in bucket_keys]
     bx = np.arange(len(buckets))
-    b365_vig = [3.12, 3.92, 4.87, 6.26, 13.31]  # (1 - mean_EV) * 100
-    avg_vig = [2.46, 2.82, 4.10, 6.12, 12.19]
-    shin_err = [+0.56, +0.75, +0.03, -0.19, -0.39]  # Actual Hit - Shin Closing (pp)
+    b365_vig = [(1.0 - float(e5_vig["B365"][k]["mean_ev"])) * 100.0 for k, _ in bucket_keys]
+    avg_vig = [(1.0 - float(e5_vig["MarketAvg"][k]["mean_ev"])) * 100.0 for k, _ in bucket_keys]
+    shin_err = [float(e5_cal[k]["diff_pp"]) for k, _ in bucket_keys]
 
     bw = 0.32
     ax2.bar(bx - bw / 2, b365_vig, bw, color="#f85149", alpha=0.82, label="Bet365 Effective Vig (%)")
@@ -305,68 +376,95 @@ def make_clv_softbook_audit_7y() -> None:
     fig.text(
         0.5,
         0.026,
-        "Zero-leakage opening-line audit (19/20–25/26, N=11,597 matches, 34,791 outcomes). Upstream Football-Data.co.uk scraper glitches (e.g., 37 rows with MaxAHA=22.00) explicitly purged.",
+        f"1-bet/match audit (19/20–25/26, N={n_matches:,} matches, {n_matches * 3:,} outcomes). Upstream scraper glitches ({max_aha_purged} MaxAHA rows) purged; MarketMax = theoretical upper bound.",
         ha="center",
         fontsize=7.6,
         color="#8b949e",
     )
     fig.text(0.985, 0.005, ATTRIBUTION, ha="right", fontsize=7.5, color="#6e7681")
-    out = ASSETS_DIR / "clv_softbook_audit_7y.png"
+    out = out_dir / "clv_softbook_audit_7y.png"
     fig.savefig(out, dpi=300)
     plt.close(fig)
     print(f"Saved {out}")
+    return out
 
 
-def make_devig_benchmark_7y() -> None:
-    """Generate v1.2 5-Method De-Vigging Calibration & Downstream Line-Shopping figure."""
-    buckets = ["Longshot\n(<15%)", "Underdog\n(15–30%)", "Balanced\n(30–50%)", "Mid Fav\n(50–68%)", "Strong Fav\n(>=68%)"]
+def make_devig_benchmark_7y(reports_dir: Path = DEFAULT_REPORTS_DIR, out_dir: Path = ASSETS_DIR) -> Path:
+    """Generate v1.2 5-Method De-Vigging Calibration & Downstream Line-Shopping figure from JSON."""
+    rep = _load_json(reports_dir, "v1_2_devig_benchmark_report.json")
+    cal = rep["closing_calibration"]
+    ds = rep["downstream_line_shopping"]
+    n_outcomes = int(rep["n_outcomes"])
+
+    bucket_keys = [
+        ("longshot (<15%)", "Longshot\n(<15%)"),
+        ("underdog (15-30%)", "Underdog\n(15–30%)"),
+        ("balanced (30-50%)", "Balanced\n(30–50%)"),
+        ("mid_fav (50-68%)", "Mid Fav\n(50–68%)"),
+        ("strong_fav (>=68%)", "Strong Fav\n(>=68%)"),
+    ]
+    buckets = [lbl for _, lbl in bucket_keys]
     bx = np.arange(len(buckets))
 
-    # Actual Hit - Mean Fair Prob (pp) on N=34,791 Pinnacle closing outcomes (19/20-25/26)
-    err_prop = [-0.97, -0.38, +0.17, +1.24, +1.34]
-    err_or = [-0.46, -0.23, +0.10, +0.73, +0.66]
-    err_shin = [-0.39, -0.19, +0.03, +0.75, +0.56]
-    err_add = [-0.14, -0.14, -0.03, +0.63, +0.20]
-    err_pow = [-0.20, -0.10, -0.02, +0.57, +0.08]
+    def _errs(m: str) -> List[float]:
+        return [float(cal[m]["buckets"][k]["error_pp"]) for k, _ in bucket_keys]
+
+    err_prop = _errs("proportional")
+    err_or = _errs("odds_ratio")
+    err_shin = _errs("shin")
+    err_add = _errs("additive")
+    err_pow = _errs("power")
 
     fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(15.0, 5.5), gridspec_kw={"width_ratios": [1.18, 1.32]})
 
-    # Left panel: Tail-to-Favorite Calibration Error Curves
     ax1.axhline(0.0, color="#e6edf3", linewidth=1.1, linestyle="-", alpha=0.85, zorder=1)
     ax1.axhspan(-0.25, 0.25, color="#39d353", alpha=0.07, zorder=0)
 
-    ax1.plot(bx, err_prop, color="#f85149", marker="x", linestyle="--", linewidth=2.0, markersize=6.5, label="Proportional (ECE = 0.654pp)")
-    ax1.plot(bx, err_or, color="#d2a8ff", marker="^", linestyle=":", linewidth=1.8, markersize=5.5, label="Odds Ratio / Logit (ECE = 0.447pp)")
-    ax1.plot(bx, err_shin, color="#f0883e", marker="s", linewidth=2.2, markersize=5.5, label="Shin 1993 (ECE = 0.395pp)")
-    ax1.plot(bx, err_add, color="#58a6ff", marker="D", linestyle="-.", linewidth=2.0, markersize=5.2, label="Additive / MWPO (ECE = 0.330pp)")
-    ax1.plot(bx, err_pow, color="#39d353", marker="o", linewidth=2.8, markersize=6.8, label="Power Law (ECE = 0.318pp — Best)")
+    ax1.plot(bx, err_prop, color="#f85149", marker="x", linestyle="--", linewidth=2.0, markersize=6.5, label=f"Proportional (ECE = {cal['proportional']['ece_10bin_pp']:.3f}pp)")
+    ax1.plot(bx, err_or, color="#d2a8ff", marker="^", linestyle=":", linewidth=1.8, markersize=5.5, label=f"Odds Ratio / Logit (ECE = {cal['odds_ratio']['ece_10bin_pp']:.3f}pp)")
+    ax1.plot(bx, err_shin, color="#f0883e", marker="s", linewidth=2.2, markersize=5.5, label=f"Shin 1993 (ECE = {cal['shin']['ece_10bin_pp']:.3f}pp)")
+    ax1.plot(bx, err_add, color="#58a6ff", marker="D", linestyle="-.", linewidth=2.0, markersize=5.2, label=f"Additive / MWPO (ECE = {cal['additive']['ece_10bin_pp']:.3f}pp)")
+    ax1.plot(bx, err_pow, color="#39d353", marker="o", linewidth=2.8, markersize=6.8, label=f"Power Law (ECE = {cal['power']['ece_10bin_pp']:.3f}pp — Best)")
 
-    # Clean endpoint callouts (Proportional vs Power)
-    ax1.annotate("-0.97pp", xy=(0, -0.97), xytext=(0.15, -1.16), fontsize=7.8, color="#ff7b72", fontweight="bold")
-    ax1.annotate("-0.20pp", xy=(0, -0.20), xytext=(0.12, 0.06), fontsize=7.8, color="#39d353", fontweight="bold")
-    ax1.annotate("+1.34pp", xy=(4, 1.34), xytext=(3.35, 1.44), fontsize=7.8, color="#ff7b72", fontweight="bold")
-    ax1.annotate("+0.56pp", xy=(4, 0.56), xytext=(3.35, 0.80), fontsize=7.6, color="#f0883e", fontweight="bold")
-    ax1.annotate("+0.08pp", xy=(4, 0.08), xytext=(3.35, -0.15), fontsize=7.8, color="#39d353", fontweight="bold")
+    ax1.annotate(f"{err_prop[0]:+.2f}pp", xy=(0, err_prop[0]), xytext=(0.15, err_prop[0] - 0.19), fontsize=7.8, color="#ff7b72", fontweight="bold")
+    ax1.annotate(f"{err_pow[0]:+.2f}pp", xy=(0, err_pow[0]), xytext=(0.12, err_pow[0] + 0.26), fontsize=7.8, color="#39d353", fontweight="bold")
+    ax1.annotate(f"{err_prop[4]:+.2f}pp", xy=(4, err_prop[4]), xytext=(3.35, err_prop[4] + 0.10), fontsize=7.8, color="#ff7b72", fontweight="bold")
+    ax1.annotate(f"{err_shin[4]:+.2f}pp", xy=(4, err_shin[4]), xytext=(3.35, err_shin[4] + 0.24), fontsize=7.6, color="#f0883e", fontweight="bold")
+    ax1.annotate(f"{err_pow[4]:+.2f}pp", xy=(4, err_pow[4]), xytext=(3.35, err_pow[4] - 0.23), fontsize=7.8, color="#39d353", fontweight="bold")
 
     ax1.set_xticks(bx)
     ax1.set_xticklabels(buckets, fontsize=8.4)
     ax1.set_ylim(-1.35, 1.70)
     ax1.set_ylabel("Calibration Error: Actual Hit - Fair Prob (pp)", fontsize=9.6, fontweight="bold")
-    ax1.set_title("Pinnacle Closing Calibration Bias Across 5 Models (N = 34,791)", fontsize=10.8, fontweight="bold", pad=10)
+    ax1.set_title(f"Pinnacle Closing Calibration Bias Across 5 Models (N = {n_outcomes:,})", fontsize=10.8, fontweight="bold", pad=10)
     ax1.grid(True, axis="y")
     ax1.legend(loc="upper left", fontsize=7.8, frameon=True, facecolor="#0d1117", edgecolor="#30363d")
 
-    # Right panel: Downstream MarketMax 1X2 Line-Shopping ROI (EV >= 1.00)
-    methods_lbl = ["Proportional", "Odds Ratio", "Shin (1993)", "Additive\n(MWPO)", "Power Law\n(Best ECE)"]
+    method_order = [
+        ("proportional", "Proportional"),
+        ("odds_ratio", "Odds Ratio"),
+        ("shin", "Shin (1993)"),
+        ("additive", "Additive\n(MWPO)"),
+        ("power", "Power Law\n(Best ECE)"),
+    ]
+    methods_lbl = [lbl for _, lbl in method_order]
     mx = np.arange(len(methods_lbl))
     w = 0.25
 
-    roi_all = [-1.28, -0.50, -1.00, +0.11, +0.52]
-    roi_u2 = [+7.32, +2.59, +2.64, +2.46, +2.50]
-    roi_o5 = [-3.84, -1.47, -5.75, -4.03, -1.95]
-    n_u2 = ["n=1.2k", "n=2.9k", "n=3.1k", "n=3.9k\nt=+2.02", "n=4.1k\nt=+2.12*"]
+    roi_all = [float(ds[m]["All_1X2_EV>=1.00"]["roi"]["mean"]) * 100.0 for m, _ in method_order]
+    roi_u2 = [float(ds[m]["Odds<2.0_EV>=1.00"]["roi"]["mean"]) * 100.0 for m, _ in method_order]
+    roi_o5 = [float(ds[m]["Odds>=5.0_EV>=1.00"]["roi"]["mean"]) * 100.0 for m, _ in method_order]
+    n_u2: List[str] = []
+    for m, _ in method_order:
+        row_u2 = ds[m]["Odds<2.0_EV>=1.00"]
+        n_k = row_u2["n"] / 1000.0
+        t_v = float(row_u2["roi"]["t_stat"])
+        if m in ("additive", "power"):
+            n_u2.append(f"n={n_k:.1f}k\nt={t_v:+.2f}")
+        else:
+            n_u2.append(f"n={n_k:.1f}k")
 
-    b_all = ax2.bar(mx - w, roi_all, w, color="#58a6ff", label="All 1X2 Unfiltered (EV >= 1.00)")
+    b_all = ax2.bar(mx - w, roi_all, w, color="#58a6ff", label="All 1X2 Unfiltered (1 Bet/Match)")
     b_u2 = ax2.bar(mx, roi_u2, w, color="#39d353", label="Capped Odds < 2.0 (EV >= 1.00)")
     b_o5 = ax2.bar(mx + w, roi_o5, w, color="#f85149", alpha=0.86, label="Longshot Tail >= 5.0 (EV >= 1.00)")
     ax2.axhline(0.0, color="#e6edf3", linewidth=1.0)
@@ -377,7 +475,7 @@ def make_devig_benchmark_7y() -> None:
         off = 0.22 if h >= 0 else -0.25
         ax2.text(bar.get_x() + bar.get_width() / 2, h + off, f"{h:+.1f}%", ha="center", va=va, fontsize=7.2, color="#79c0ff", fontweight="bold")
 
-    for i, (bar, note) in enumerate(zip(b_u2, n_u2)):
+    for bar, note in zip(b_u2, n_u2):
         h = bar.get_height()
         ax2.text(bar.get_x() + bar.get_width() / 2, h + 0.22, f"{h:+.1f}%\n({note})", ha="center", va="bottom", fontsize=6.9, color="#39d353", fontweight="bold")
 
@@ -389,51 +487,47 @@ def make_devig_benchmark_7y() -> None:
     ax2.set_xticklabels(methods_lbl, fontsize=8.4)
     ax2.set_ylim(-7.5, 10.2)
     ax2.set_ylabel("Realized Flat-Stake ROI (%)", fontsize=9.6, fontweight="bold")
-    ax2.set_title("Downstream Soft-Book 1X2 ROI by De-Vigging Anchor (19/20–25/26)", fontsize=10.8, fontweight="bold", pad=10)
+    ax2.set_title("Downstream MarketMax 1X2 ROI (1 Bet/Match, 19/20–25/26)", fontsize=10.8, fontweight="bold", pad=10)
     ax2.grid(True, axis="y")
     ax2.legend(loc="upper right", fontsize=7.8, frameon=True, facecolor="#0d1117", edgecolor="#30363d")
 
+    pow_u2 = ds["power"]["Odds<2.0_EV>=1.00"]
     fig.suptitle("v1.2 De-Vigging Microstructure Study: Power Law Eliminates Favorite-Longshot Tail Bias vs. Shin", fontsize=12.8, fontweight="bold", y=0.99)
     plt.tight_layout(rect=[0, 0.048, 1, 0.94])
     fig.text(
         0.5,
         0.026,
-        "*Power Law Odds<2.0 achieves +2.50% +/- 1.18pp ROI (t=+2.12, p=0.034, N=4,137; CLV +1.07%, t=+12.15) and beats Shin on ECE in both Era A (19-22) and Era B (22-26).",
+        (
+            f"Power Law Odds<2.0 (1 bet/match): {pow_u2['roi']['mean']*100:+.2f}% +/- {pow_u2['roi']['se']*100:.2f}pp "
+            f"(N={pow_u2['n']:,}; non-circular LOO CLV {pow_u2['clv']['mean']*100:+.2f}%, t={pow_u2['clv']['t_stat']:+.2f}). "
+            "See v1.4 for nested chronological selection & clustered SEs."
+        ),
         ha="center",
-        fontsize=7.6,
+        fontsize=7.5,
         color="#8b949e",
     )
     fig.text(0.985, 0.005, ATTRIBUTION, ha="right", fontsize=7.5, color="#6e7681")
-    out = ASSETS_DIR / "devig_benchmark_7y.png"
+    out = out_dir / "devig_benchmark_7y.png"
     fig.savefig(out, dpi=300)
     plt.close(fig)
     print(f"Saved {out}")
+    return out
 
 
-def make_efficiency_frontier_15leagues() -> None:
-    """Generate v1.3 15-League European Market Efficiency Frontier & AH Steam-Move figure."""
-    # Exact verified numbers from v1_3_efficiency_frontier_report.json (N=35,916, 19/20-25/26)
-    leagues = [
-        ("E0", "Tier1", 2.70, 2.58, 2490),
-        ("F1", "Tier1", 2.71, 2.89, 2182),
-        ("SP1", "Tier1", 2.72, 2.80, 2465),
-        ("I1", "Tier1", 2.75, 2.78, 2475),
-        ("D1", "Tier1", 2.75, 2.70, 1985),
-        ("E1", "Div2", 3.10, 2.46, 3568),
-        ("D2", "Div2", 3.16, 2.78, 1919),
-        ("I2", "Div2", 3.17, 3.24, 2349),
-        ("SP2", "Div2", 3.27, 3.42, 2960),
-        ("T1", "TopDiv2", 3.32, 3.51, 2265),
-        ("P1", "TopDiv2", 3.32, 3.10, 1986),
-        ("N1", "TopDiv2", 3.36, 3.03, 1904),
-        ("E2", "Div2", 3.63, 2.73, 3309),
-        ("F2", "Div2", 3.65, 3.09, 2194),
-        ("B1", "TopDiv2", 3.69, 3.38, 1865),
-    ]
+def make_efficiency_frontier_15leagues(reports_dir: Path = DEFAULT_REPORTS_DIR, out_dir: Path = ASSETS_DIR) -> Path:
+    """Generate v1.3 15-League Efficiency Frontier & Ex-Post AH Stratification figure from JSON."""
+    rep = _load_json(reports_dir, "v1_3_efficiency_frontier_report.json")
+    h1 = rep["h1_league_frontier"]
+    h2 = rep["h2_tier2_ood_devig"]
+    h3 = rep["h3_tier_summary"]
+    steam = rep["h3_tier2_ah_steam_decomposition"]
+    h4 = rep["h4_universal_low_total_spread"]
+    n_total = int(rep["n_matches"])
+
     tier_style = {
-        "Tier1": ("#39d353", "Tier-1 Top-5 Leagues (n=11,597)"),
-        "TopDiv2": ("#58a6ff", "Tier-2 Top Divisions: N1/P1/B1/T1 (n=8,020)"),
-        "Div2": ("#f0883e", "Tier-2 Second Divisions: E1/E2/D2/SP2/I2/F2 (n=16,299)"),
+        "Tier1_Top5": ("#39d353", f"Tier-1 Top-5 Leagues (n={h3['Tier1_Top5']['n_matches']:,})"),
+        "Tier2_TopDiv": ("#58a6ff", f"Tier-2 Top Divisions: N1/P1/B1/T1 (n={h3['Tier2_TopDiv']['n_matches']:,})"),
+        "Tier2_Div2": ("#f0883e", f"Tier-2 Second Divisions: E1/E2/D2/SP2/I2/F2 (n={h3['Tier2_Div2']['n_matches']:,})"),
     }
     label_offsets = {
         "E0": (-0.018, -0.10),
@@ -453,15 +547,23 @@ def make_efficiency_frontier_15leagues() -> None:
         "B1": (-0.025, +0.07),
     }
 
-    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(15.2, 5.6), gridspec_kw={"width_ratios": [1.18, 1.32]})
+    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(15.4, 5.7), gridspec_kw={"width_ratios": [1.16, 1.34]})
 
-    # Left panel: 15-League Efficiency Frontier Scatter (Pin Closing Vig vs Open->Close Move TV)
     ax1.axvspan(2.60, 2.86, color="#39d353", alpha=0.06, zorder=0)
     ax1.axvspan(3.00, 3.80, color="#58a6ff", alpha=0.05, zorder=0)
     ax1.axvline(2.93, color="#484f58", linestyle=":", linewidth=1.2)
 
     plotted_tiers = set()
-    for code, tier, vig, tv, n_m in leagues:
+    xs_list: List[float] = []
+    ys_list: List[float] = []
+    for row in h1:
+        code = row["league"]
+        tier = row["tier"]
+        vig = float(row["pin_close_vig_pct"])
+        tv = float(row["move_tv_pp"])
+        n_m = int(row["n_matches"])
+        xs_list.append(vig)
+        ys_list.append(tv)
         color, lbl = tier_style[tier]
         ax1.scatter(
             vig,
@@ -475,13 +577,10 @@ def make_efficiency_frontier_15leagues() -> None:
             label=lbl if tier not in plotted_tiers else None,
         )
         plotted_tiers.add(tier)
-        dx, dy = label_offsets[code]
+        dx, dy = label_offsets.get(code, (0.0, 0.05))
         ax1.text(vig + dx, tv + dy, code, fontsize=8.0, fontweight="bold", color="#e6edf3", ha="center", va="center", zorder=5)
 
-    # Trend line across all 15 leagues
-    xs = np.array([x[2] for x in leagues])
-    ys = np.array([x[3] for x in leagues])
-    slope, intercept = np.polyfit(xs, ys, 1)
+    slope, intercept = np.polyfit(np.array(xs_list), np.array(ys_list), 1)
     x_line = np.linspace(2.66, 3.74, 50)
     ax1.plot(x_line, slope * x_line + intercept, color="#8b949e", linestyle="--", linewidth=1.3, alpha=0.85, zorder=2)
 
@@ -492,24 +591,34 @@ def make_efficiency_frontier_15leagues() -> None:
     ax1.set_ylim(2.26, 3.88)
     ax1.set_xlabel("Pinnacle Closing Overround / Vig (%, Inverse Liquidity Proxy)", fontsize=9.4, fontweight="bold")
     ax1.set_ylabel("Mean Opening-to-Closing Prob Shift (TV, pp)", fontsize=9.4, fontweight="bold")
-    ax1.set_title("H1: 15-League European Efficiency Frontier (N = 35,916)", fontsize=10.8, fontweight="bold", pad=10)
+    ax1.set_title(f"H1: 15-League European Efficiency Frontier (N = {n_total:,})", fontsize=10.8, fontweight="bold", pad=10)
     ax1.grid(True, linestyle="--", alpha=0.5)
     ax1.legend(loc="lower right", fontsize=7.4, frameon=True, facecolor="#0d1117", edgecolor="#30363d", markerscale=0.75)
 
-    # Right panel: Cross-Tier Alpha & Tier-2 AH Steam-Move Mechanism
-    cats = [
-        "All-15 1X2\n<2.0 (8.4k)",
-        "Tier-1 AH\n(N=651)",
-        "Tier-2 AH\n(N=1,528)",
-        "All-15 AH\n(N=2,179)",
-        "T2 Same\nLine (848)",
-        "T2 Steam!\n68.4% (465)",
-        "T2 Adverse\nMove (215)",
+    a15_1x2 = h3["All_15_Leagues"]["power_max1x2_under2"]
+    t1_ah = h3["Tier1_Top5"]["cleanmax_ah_102"]
+    t2_ah = h3["All_Tier2"]["cleanmax_ah_102"]
+    a15_ah = h3["All_15_Leagues"]["cleanmax_ah_102"]
+    st_same = steam["same_line"]
+    st_fav = steam["favorable_steam_move"]
+    st_adv = steam["adverse_line_move"]
+    fav_share_pct = float(steam["favorable_move_share"]) * 100.0
+
+    bar_specs = [
+        (f"All-15 1X2\n<2.0 ({a15_1x2['n']/1000:.1f}k)", a15_1x2["roi"], "#58a6ff"),
+        (f"Tier-1 AH\n(N={t1_ah['n']:,})", t1_ah["roi"], "#8b949e"),
+        (f"Tier-2 AH\n(N={t2_ah['n']:,})", t2_ah["roi"], "#39d353"),
+        (f"All-15 AH\n(N={a15_ah['n']:,})", a15_ah["roi"], "#39d353"),
+        (f"T2 Same\nLine ({st_same['n']})", st_same, "#79c0ff"),
+        (f"T2 Favorable\n{fav_share_pct:.1f}% ({st_fav['n']})", st_fav, "#f0883e"),
+        (f"T2 Adverse\nMove ({st_adv['n']})", st_adv, "#f85149"),
     ]
-    rois = [+2.52, +4.70, +8.05, +7.05, +4.96, +21.86, -9.67]
-    ses = [0.85, 3.54, 2.28, 1.92, 3.06, 3.96, 6.34]
-    notes = ["t=+2.97*", "t=+1.33", "t=+3.53*", "t=+3.68*", "t=+1.62", "t=+5.52*", "t=-1.53"]
-    colors = ["#58a6ff", "#8b949e", "#39d353", "#39d353", "#79c0ff", "#f0883e", "#f85149"]
+
+    cats = [b[0] for b in bar_specs]
+    rois = [float(b[1]["mean"]) * 100.0 for b in bar_specs]
+    ses = [float(b[1]["se"]) * 100.0 for b in bar_specs]
+    notes = [f"t={float(b[1]['t_stat']):+.2f}" for b in bar_specs]
+    colors = [b[2] for b in bar_specs]
 
     cx = np.arange(len(cats))
     bars = ax2.bar(cx, rois, width=0.58, color=colors, alpha=0.92, yerr=ses, capsize=3.5, error_kw={"ecolor": "#c9d1d9", "lw": 1.1})
@@ -534,36 +643,186 @@ def make_efficiency_frontier_15leagues() -> None:
             color="#e6edf3",
         )
 
-    ax2.text(1.5, 35.0, "Cross-Tier Realized Alpha\n(Power 1X2 & CleanMax AH >=1.02)", ha="center", va="top", fontsize=8.0, color="#39d353", fontweight="bold")
-    ax2.text(5.0, 35.0, "Tier-2 AH Steam Decomposition\n(68.4% Favorable Line Shifts)", ha="center", va="top", fontsize=8.0, color="#f0883e", fontweight="bold")
+    ax2.text(1.5, 35.0, "Cross-Tier MarketMax Upper Bound\n(1 Bet/Match, Power 1X2 & CleanMax AH)", ha="center", va="top", fontsize=7.9, color="#39d353", fontweight="bold")
+    ax2.text(5.0, 35.0, f"Ex-Post Closing AHCh Stratification\n(Descriptive Only; {fav_share_pct:.1f}% Favorable)", ha="center", va="top", fontsize=7.9, color="#f0883e", fontweight="bold")
 
     ax2.set_xticks(cx)
-    ax2.set_xticklabels(cats, fontsize=7.8)
+    ax2.set_xticklabels(cats, fontsize=7.7)
     ax2.set_ylim(-21.5, 36.8)
-    ax2.set_ylabel("Realized Flat-Stake ROI +/- 1 SE (%)", fontsize=9.4, fontweight="bold")
-    ax2.set_title("H3: Cross-Tier Multi-Book Alpha & AH Steam-Move Decomposition", fontsize=10.8, fontweight="bold", pad=10)
+    ax2.set_ylabel("Realized Flat-Stake ROI +/- 1 iid SE (%)", fontsize=9.4, fontweight="bold")
+    ax2.set_title("H3: Cross-Tier Upper Bound & Ex-Post AH Closing Stratification", fontsize=10.6, fontweight="bold", pad=10)
     ax2.grid(True, axis="y")
 
-    fig.suptitle("v1.3 European Football Market Efficiency Frontier: 15 Leagues, 35,916 Matches (19/20–25/26)", fontsize=12.8, fontweight="bold", y=0.99)
+    fig.suptitle(f"v1.3 European Football Market Efficiency Frontier: 15 Leagues, {n_total:,} Matches (19/20–25/26)", fontsize=12.8, fontweight="bold", y=0.99)
     plt.tight_layout(rect=[0, 0.048, 1, 0.94])
     fig.text(
         0.5,
         0.026,
-        "*p < 0.005 (two-sided). H2 Out-of-Domain (72,957 Tier-2 outcomes): Power Law wins LL/Brier/ECE (0.417pp vs Shin 0.481pp). H4 Low-Total Spread: +7.02pp (T1) & +7.74pp (T2).",
+        (
+            f"H2 Out-of-Domain ({h3['All_Tier2']['n_matches']*3:,} Tier-2 outcomes): Power Law wins ECE ({h2['power']['ece_10bin_pp']:.3f}pp vs Shin {h2['shin']['ece_10bin_pp']:.3f}pp). "
+            f"H4 Low-Total Spread: +{h4['Tier1_Top5']['spread_pp']:.2f}pp (T1) & +{h4['All_Tier2']['spread_pp']:.2f}pp (T2). Right 3 bars stratify ex-post by realized AHCh."
+        ),
+        ha="center",
+        fontsize=7.4,
+        color="#8b949e",
+    )
+    fig.text(0.985, 0.005, ATTRIBUTION, ha="right", fontsize=7.5, color="#6e7681")
+    out = out_dir / "efficiency_frontier_15leagues.png"
+    fig.savefig(out, dpi=300)
+    plt.close(fig)
+    print(f"Saved {out}")
+    return out
+
+
+def make_hardening_audit_v14(reports_dir: Path = DEFAULT_REPORTS_DIR, out_dir: Path = ASSETS_DIR) -> Path:
+    """Generate v1.4 Peer-Review Hardening figure from v1_4_hardening_report.json.
+
+    Left panel: Confirmatory Hypothesis Ledger forest plot (MarketMax Theoretical Upper Bound
+    vs. Named Single Bookmakers) with 2,000-rep Matchday Block-Bootstrap 95% CIs & BH-FDR q-values.
+    Right panel: Quote-Slippage / Non-Synchronicity Haircut Stress Test (0 to -200 bps) with
+    +/- 1.96 Matchday-Clustered SE bands.
+    """
+    rep = _load_json(reports_dir, "v1_4_hardening_report.json")
+    ledger = rep["primary_hypothesis_ledger"]
+    curve = rep["slippage_haircut_curve"]
+    nested = rep["nested_chronological_devig"]
+    n_matches = int(rep["n_matches"])
+    manifest_hash = str(rep["data_manifest_summary"]["combined_sha256"])[:12]
+
+    short_labels = {
+        "P1_EraB_Blind_Max1X2_Under2": "P1: Era-B Blind Max1X2 <2.0",
+        "P2_All15_Max1X2_Under2": "P2: All-15 Max1X2 <2.0",
+        "P3_EraB_Blind_CleanMaxAH_102": "P3: Era-B Blind CleanMax AH",
+        "P4_All15_CleanMaxAH_102": "P4: All-15 CleanMax AH >=1.02",
+        "P5_Tier2_CleanMaxAH_102": "P5: Tier-2 CleanMax AH >=1.02",
+        "SB1_Bet365_All15_1X2_Under2": "SB1: Bet365 1X2 <2.0 (Single)",
+        "SB2_Bet365_All15_AH_100": "SB2: Bet365 AH >=1.00 (Single)",
+        "SB3_Bwin_All15_1X2_Under2": "SB3: Bwin 1X2 <2.0 (Single)",
+        "SB4_WilliamHill_All15_1X2_Under2": "SB4: WmHill 1X2 <2.0 (Single)",
+    }
+
+    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(15.6, 6.1), gridspec_kw={"width_ratios": [1.32, 1.0]})
+
+    # Left panel: Forest plot with clean vertical separation between Upper Bound (P1-P5) and Single Books (SB1-SB4)
+    y_pos = np.array([9.0, 8.0, 7.0, 6.0, 5.0, 3.0, 2.0, 1.0, 0.0], dtype=float)
+    ax1.axvline(0.0, color="#e6edf3", linewidth=1.1, linestyle="--", alpha=0.85, zorder=1)
+    ax1.axhline(4.35, color="#484f58", linestyle=":", linewidth=1.2)
+    ax1.axhspan(4.35, 10.4, color="#39d353", alpha=0.05, zorder=0)
+    ax1.axhspan(-0.7, 4.35, color="#f85149", alpha=0.05, zorder=0)
+
+    for idx, row in enumerate(ledger):
+        y = y_pos[idx]
+        roi = float(row["roi_mean"]) * 100.0
+        ci_lo = float(row["boot_ci_95"][0]) * 100.0
+        ci_hi = float(row["boot_ci_95"][1]) * 100.0
+        q_fdr = float(row["q_bh_fdr"])
+        is_sb = row["category"] == "named_single_book"
+        is_blind = row["category"] == "upper_bound_blind_holdout"
+        color = "#f85149" if is_sb else ("#58a6ff" if is_blind else "#39d353")
+
+        ax1.errorbar(
+            roi,
+            y,
+            xerr=[[roi - ci_lo], [ci_hi - roi]],
+            fmt="o",
+            color=color,
+            ecolor=color,
+            elinewidth=2.1,
+            capsize=4.0,
+            markersize=6.5,
+            zorder=4,
+        )
+        txt = f"{roi:+.2f}%  (q={q_fdr:.4f}, n={row['n']:,})" if q_fdr < 0.05 else f"{roi:+.2f}%  (q={q_fdr:.2f}, NS)"
+        ax1.text(ci_hi + 0.45, y, txt, va="center", ha="left", fontsize=7.6, color="#e6edf3", fontweight="bold")
+
+    ax1.text(-8.8, 10.1, "Theoretical Multi-Book Upper Bound (MarketMax, All 5 q_FDR < 0.05)", fontsize=8.0, color="#39d353", fontweight="bold", va="top")
+    ax1.text(-8.8, 4.08, "Single-Bookmaker Benchmarks (3 Named Books, q_FDR >= 0.65)", fontsize=8.0, color="#ff7b72", fontweight="bold", va="top")
+
+    ax1.set_yticks(y_pos)
+    ax1.set_yticklabels([short_labels.get(r["id"], r["id"]) for r in ledger], fontsize=8.3)
+    ax1.set_xlim(-9.3, 25.8)
+    ax1.set_ylim(-0.7, 10.4)
+    ax1.set_xlabel("Realized Flat-Stake ROI (%) with 2,000-Rep Matchday Block-Bootstrap 95% CI", fontsize=9.1, fontweight="bold")
+    ax1.set_title("Primary Hypothesis Ledger: Clustered Inference & BH-FDR Multiplicity", fontsize=10.6, fontweight="bold", pad=10)
+    ax1.grid(True, axis="x")
+
+    # Right panel: Quote-Slippage Haircut Curve
+    bps = np.array([int(r["haircut_bps"]) for r in curve], dtype=float)
+    ah_roi = np.array([float(r["cleanmax_ah_102"]["roi"]) * 100.0 for r in curve])
+    ah_se = np.array([float(r["cleanmax_ah_102"]["se_matchday"]) * 100.0 for r in curve])
+    ah_t = [float(r["cleanmax_ah_102"]["t_matchday"]) for r in curve]
+
+    x2_roi = np.array([float(r["max1x2_under2"]["roi"]) * 100.0 for r in curve])
+    x2_se = np.array([float(r["max1x2_under2"]["se_matchday"]) * 100.0 for r in curve])
+    x2_t = [float(r["max1x2_under2"]["t_matchday"]) for r in curve]
+
+    ax2.axhline(0.0, color="#e6edf3", linewidth=1.1, linestyle="--", alpha=0.85)
+    ax2.fill_between(bps, ah_roi - 1.96 * ah_se, ah_roi + 1.96 * ah_se, color="#39d353", alpha=0.14)
+    ax2.plot(bps, ah_roi, color="#39d353", marker="o", linewidth=2.6, markersize=6.5, label=f"CleanMax AH >=1.02 (N={curve[0]['cleanmax_ah_102']['n']:,}) ± 1.96 SE_day")
+
+    ax2.fill_between(bps, x2_roi - 1.96 * x2_se, x2_roi + 1.96 * x2_se, color="#58a6ff", alpha=0.14)
+    ax2.plot(bps, x2_roi, color="#58a6ff", marker="s", linewidth=2.4, markersize=6.0, label=f"Power Max1X2 <2.0 (N={curve[0]['max1x2_under2']['n']:,}) ± 1.96 SE_day")
+
+    for b, r, tv in zip(bps, ah_roi, ah_t):
+        ax2.text(b, r + 0.55, f"{r:+.1f}%\n(t={tv:+.2f})", ha="center", va="bottom", fontsize=7.4, color="#39d353", fontweight="bold")
+    for b, r, tv in zip(bps, x2_roi, x2_t):
+        ax2.text(b, r + 0.48, f"{r:+.1f}%\n(t={tv:+.2f})", ha="center", va="bottom", fontsize=7.3, color="#79c0ff", fontweight="bold")
+
+    ax2.set_xticks(bps)
+    ax2.set_xticklabels([f"-{int(b)} bps" if b > 0 else "0 bps\n(Raw)" for b in bps], fontsize=8.4)
+    ax2.set_xlim(-18, 222)
+    ax2.set_ylim(-2.8, 13.5)
+    ax2.set_xlabel("Simulated Quote-Slippage / Non-Synchronicity Haircut (bps)", fontsize=9.1, fontweight="bold")
+    ax2.set_ylabel("Realized ROI (%) +/- 1.96 Matchday-Clustered SE", fontsize=9.1, fontweight="bold")
+    ax2.set_title("Execution Friction Stress Test (Matchday-Clustered SE)", fontsize=10.6, fontweight="bold", pad=10)
+    ax2.grid(True, axis="y")
+    ax2.legend(loc="upper right", fontsize=7.8, frameon=True, facecolor="#0d1117", edgecolor="#30363d")
+
+    winner = nested["frozen_winner"]
+    w_a = nested["methods"][winner]["era_a_select_ece_pp"]
+    w_b = nested["methods"][winner]["era_b_holdout_ece_pp"]
+    s_b = nested["methods"]["shin"]["era_b_holdout_ece_pp"]
+    fig.suptitle(f"v1.4 Peer-Review Hardening Audit: Clustered SEs, BH-FDR Multiplicity & Slippage Stress (N = {n_matches:,})", fontsize=12.6, fontweight="bold", y=0.99)
+    plt.tight_layout(rect=[0, 0.048, 1, 0.94])
+    fig.text(
+        0.5,
+        0.026,
+        (
+            f"Nested De-Vig Selection: '{winner}' wins Era A (ECE={w_a:.3f}pp) & blind Era B holdout ({w_b:.3f}pp vs Shin {s_b:.3f}pp). "
+            f"All 9 endpoints enforce 1 bet/match + non-circular CLV. Data SHA-256: {manifest_hash}."
+        ),
         ha="center",
         fontsize=7.5,
         color="#8b949e",
     )
     fig.text(0.985, 0.005, ATTRIBUTION, ha="right", fontsize=7.5, color="#6e7681")
-    out = ASSETS_DIR / "efficiency_frontier_15leagues.png"
+    out = out_dir / "hardening_audit_v14.png"
     fig.savefig(out, dpi=300)
     plt.close(fig)
     print(f"Saved {out}")
+    return out
+
+
+def generate_all(reports_dir: Path = DEFAULT_REPORTS_DIR, out_dir: Path = ASSETS_DIR) -> List[Path]:
+    """Generate all 6 publication charts directly from machine-readable JSON reports."""
+    out_dir.mkdir(parents=True, exist_ok=True)
+    return [
+        make_factor_backtest_11y(reports_dir, out_dir),
+        make_parlay_stress_test_10y(reports_dir, out_dir),
+        make_clv_softbook_audit_7y(reports_dir, out_dir),
+        make_devig_benchmark_7y(reports_dir, out_dir),
+        make_efficiency_frontier_15leagues(reports_dir, out_dir),
+        make_hardening_audit_v14(reports_dir, out_dir),
+    ]
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser(description="Generate all 6 300-DPI charts directly from reports/*.json.")
+    parser.add_argument("--reports-dir", type=Path, default=DEFAULT_REPORTS_DIR, help="Directory containing study JSON reports.")
+    parser.add_argument("--out-dir", type=Path, default=ASSETS_DIR, help="Output directory for rendered PNG charts.")
+    args = parser.parse_args()
+    generate_all(args.reports_dir, args.out_dir)
 
 
 if __name__ == "__main__":
-    make_factor_backtest_11y()
-    make_parlay_stress_test_10y()
-    make_clv_softbook_audit_7y()
-    make_devig_benchmark_7y()
-    make_efficiency_frontier_15leagues()
+    main()
